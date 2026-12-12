@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JUDU API — Try it out</title>
+    <meta
+      name="description"
+      content="Unofficial, evidence-backed JUDU API reference with live request testing."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --banner-bg: #fff7e6;
+        --banner-border: #f0c36d;
+        --banner-text: #5c4300;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      .judu-banner {
+        padding: 0.75rem 1rem;
+        background: var(--banner-bg);
+        border-bottom: 1px solid var(--banner-border);
+        color: var(--banner-text);
+        font-size: 0.875rem;
+        line-height: 1.45;
+      }
+      .judu-banner strong {
+        font-weight: 650;
+      }
+      .judu-banner a {
+        color: inherit;
+      }
+      #app {
+        min-height: calc(100vh - 3.5rem);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="judu-banner">
+      <strong>Try it out:</strong> requests go through Scalar's public CORS proxy
+      because <code>core.judu.lt</code> does not allow the GitHub Pages origin.
+      Use a short-lived test token, not a production credential. The
+      <code>mtis2</code> host allows this origin directly. See the
+      <a href="https://github.com/Woyken/judu-api">repository</a> for scope and
+      limitations.
+    </div>
+    <div id="app"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+    <script>
+      Scalar.createApiReference("#app", {
+        url: "./openapi.json",
+        proxyUrl: "https://proxy.scalar.com",
+        metaData: {
+          title: "JUDU API — Try it out",
+          description: "Unofficial, evidence-backed JUDU API reference.",
+        },
+        hideDownloadButton: false,
+        searchHotKey: "k",
+      });
+    </script>
+  </body>
+</html>

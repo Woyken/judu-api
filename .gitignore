@@ -1,5 +1,6 @@
 node_modules/
 tsp-output/
+docs/openapi.json
 coverage/
 *.log
 .env

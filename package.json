@@ -26,6 +26,7 @@
   "scripts": {
     "build": "tsp compile .",
     "check": "npm run build && node scripts/check.mjs",
+    "pages": "npm run build && node scripts/build-pages.mjs",
     "format": "tsp format **/*.tsp"
   },
   "devDependencies": {

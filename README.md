@@ -2,6 +2,7 @@
 
 [![check](https://github.com/Woyken/judu-api/actions/workflows/check.yml/badge.svg)](https://github.com/Woyken/judu-api/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Try it out](https://img.shields.io/badge/Try%20it%20out-GitHub%20Pages-2ea44f)](https://woyken.github.io/judu-api/)
 ![TypeSpec](https://img.shields.io/badge/TypeSpec-1.19-4B5563)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0-6BA539)
 
@@ -67,6 +68,25 @@ npm run check      # compile + verify catalog/OpenAPI coverage
 The compiled document is written to `tsp-output/openapi/openapi.yaml` and is not
 committed.
 
+## Try it out
+
+A hosted API reference with live request testing is deployed to GitHub Pages:
+
+**https://woyken.github.io/judu-api/**
+
+`core.judu.lt` does not allow the GitHub Pages origin through CORS, so the UI
+routes test requests through Scalar's public CORS proxy. Use a **short-lived test
+token**, not a production credential. The `mtis2.m-transportas.lt` host allows the
+Pages origin directly. Requests are sent to each operation's observed `x-host`,
+not to the global server list.
+
+To build the Pages artifact locally:
+
+```bash
+npm run pages
+# writes docs/openapi.json for docs/index.html
+```
+
 ## Repository layout
 
 | Path | Purpose |
@@ -75,7 +95,8 @@ committed.
 | `routes/` | operations grouped by domain |
 | `models/` | shared request and response models |
 | `evidence/` | provenance catalog, APK/runtime metadata, gateway targets |
-| `scripts/` | coverage check, string extraction, route probing |
+| `scripts/` | coverage check, string extraction, route probing, Pages build |
+| `docs/` | GitHub Pages Scalar API reference |
 | `.github/workflows/` | CI |
 
 ## How it was built

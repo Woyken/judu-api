@@ -5,7 +5,7 @@ namespace Judu;
 
 @route("/api-xml/")
 @get
-@tag("User")
+@tag("External")
 @summary("Look up Lithuanian company details by company code")
 @extension("x-host", "https://rekvizitai.vz.lt")
 @extension(
@@ -36,7 +36,7 @@ op GetCompanyData(
 
 @route("/styles/bright/style.json")
 @get
-@tag("Mobility")
+@tag("External")
 @summary("Fetch the vector map style document")
 @extension("x-host", "https://maps.judu.lt")
 @extension(
