@@ -1,0 +1,2925 @@
+{
+  "application": {
+    "package": "com.judu",
+    "versionName": "1.10.0",
+    "versionCode": 148
+  },
+  "operations": [
+    {
+      "operationId": "ApplicationLogin",
+      "method": "post",
+      "path": "/api/application-login",
+      "tag": "Authentication",
+      "summary": "Log in with email and password",
+      "auth": "none",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_login",
+        "addr": "0xb6b224"
+      },
+      "evidence": "pal_api.dart _login (0xb6b224) builds Options(method POST) for /api/application-login and merges the argument map into the request data; auth_repository.login (0xb6b080) constructs {email, password}. _login supplies the request option extra {'useAuth': false} (0xb6b260), so AuthInterceptor does not attach an Authorization header even when a token is stored. Response is decoded by Token.fromJson (token, refresh_token). Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Constructed by auth_repository.login at 0xb6b0f0 as the value of key 'email'."
+            },
+            "password": {
+              "type": "string",
+              "evidence": "Constructed by auth_repository.login at 0xb6b104 as the value of key 'password'."
+            }
+          },
+          "evidence": "Body map keys 'email' and 'password' are inserted at auth_repository.login 0xb6b0f0/0xb6b104 and passed to _AppApi.login; _login adds them to the Dio data map before POST."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "auth_repository.login awaits _AppApi.login, whose InitAsync type is Future<Token> (0xb6b248); the decoded map is passed to Token.fromJson (0xb6b430) and returned to the repository."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data"
+      }
+    },
+    {
+      "operationId": "GoogleMobileLogin",
+      "method": "post",
+      "path": "/api/auth/google/mobile",
+      "tag": "Authentication",
+      "summary": "Log in with a Google mobile credential",
+      "auth": "none",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/logic/repositories/auth_repository.dart",
+        "symbol": "loginWithGoogle",
+        "addr": "0xb6a6bc"
+      },
+      "evidence": "auth_repository.loginWithGoogle (0xb6a6bc) builds {id_token} and calls _publicDio.post('/api/auth/google/mobile'); response keys token and refresh_token are read directly. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "id_token": {
+              "type": "string",
+              "evidence": "Body map key 'id_token' inserted at 0xb6a774 from GoogleSignInAuthentication.idToken."
+            }
+          },
+          "evidence": "Map literal with key 'id_token' at auth_repository.loginWithGoogle 0xb6a774, passed to _publicDio.post."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "loginWithGoogle reads response keys 'token' (0xb6a81c) and 'refresh_token' (0xb6a87c) directly from the decoded map."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "RequestPasswordReset",
+      "method": "post",
+      "path": "/api/app-password-reset",
+      "tag": "Authentication",
+      "summary": "Request a password reset verification code",
+      "auth": "unknown",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiRequestPasswordReset",
+        "addr": "0xbb35fc"
+      },
+      "evidence": "pal_api.dart _apiRequestPasswordReset (0xbb35fc) posts a caller map; forgot_password_email_step and forgot_password_code_step construct {email}. The call goes through _AppApi, which always uses the authenticated Dio instance ApiClient._dio (load at 0x71bc7c) and has no useAuth opt-out for this path, so a stored token would be attached. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at forgot_password_email_step 0xbb41f8 and forgot_password_code_step 0xbb34d8."
+            }
+          },
+          "evidence": "Map literal key 'email' at both password-reset call sites; passed to _AppApi.apiRequestPasswordReset."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiRequestPasswordReset returns Dio response.data but forgot_password_email_step and forgot_password_code_step await the call only for completion; no response key is read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
+      }
+    },
+    {
+      "operationId": "CheckPasswordResetCode",
+      "method": "post",
+      "path": "/api/app-password-reset-check-code",
+      "tag": "Authentication",
+      "summary": "Check a password reset verification code",
+      "auth": "unknown",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiCheckResetCode",
+        "addr": "0xbb318c"
+      },
+      "evidence": "pal_api.dart _apiCheckResetCode (0xbb318c) posts a caller map; forgot_password_code_step constructs {email, password_reset_code}. The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xbb3038."
+            },
+            "password_reset_code": {
+              "type": "string",
+              "evidence": "Key 'password_reset_code' inserted at 0xbb305c."
+            }
+          },
+          "evidence": "Map literal keys at forgot_password_code_step 0xbb3038/0xbb305c."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiCheckResetCode returns Dio response.data; forgot_password_code_step awaits it only for completion; no response key is read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
+      }
+    },
+    {
+      "operationId": "CompletePasswordReset",
+      "method": "post",
+      "path": "/api/app-password-reset-verification",
+      "tag": "Authentication",
+      "summary": "Set a new password after reset verification",
+      "auth": "unknown",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSetNewPassword",
+        "addr": "0xbb4d1c"
+      },
+      "evidence": "pal_api.dart _apiSetNewPassword (0xbb4d1c) posts a caller map; forgot_password_password_step constructs {email, password_reset_code, new_password}. The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xbb4bb8."
+            },
+            "password_reset_code": {
+              "type": "string",
+              "evidence": "Key 'password_reset_code' inserted at 0xbb4bdc."
+            },
+            "new_password": {
+              "type": "string",
+              "evidence": "Key 'new_password' inserted at 0xbb4bf4."
+            }
+          },
+          "evidence": "Map literal keys at forgot_password_password_step 0xbb4bb8/0xbb4bdc/0xbb4bf4."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiSetNewPassword returns Dio response.data; forgot_password_password_step awaits it only for completion; no response key is read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
+      }
+    },
+    {
+      "operationId": "RefreshToken",
+      "method": "post",
+      "path": "/api/token/refresh",
+      "tag": "Authentication",
+      "summary": "Refresh an expired access token",
+      "auth": "none",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/logic/services/api_client.dart",
+        "symbol": "AuthInterceptor._performTokenRefresh",
+        "addr": "0xd23ba4"
+      },
+      "evidence": "api_client.dart AuthInterceptor._performTokenRefresh (0xd23ba4) posts {refresh_token} with _publicDio. Runtime probe: OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "refresh_token": {
+              "type": "string",
+              "evidence": "Key 'refresh_token' inserted at 0xd23bf8 from the stored token."
+            }
+          },
+          "evidence": "Map literal key 'refresh_token' at 0xd23bf8, passed to Dio.post('/api/token/refresh')."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "AuthInterceptor._performTokenRefresh posts the refresh token and decodes the reply with Token.fromJson (token/refresh_token keys)."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token"
+      }
+    },
+    {
+      "operationId": "RegisterMtisAuthorization",
+      "method": "post",
+      "path": "/mtis-authorization",
+      "tag": "Authentication",
+      "summary": "Create an MTIS-linked application account",
+      "auth": "unknown",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiPalRegister",
+        "addr": "0xb6f388"
+      },
+      "evidence": "pal_api.dart _apiPalRegister (0xb6f388) posts a RegisterRequest; registration_page and registration_legal_page build RegisterRequest(type:'natural', ...). The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "type": {
+              "type": "string",
+              "evidence": "Key 'type' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "userEmail": {
+              "type": "string",
+              "evidence": "Key 'userEmail' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "password": {
+              "type": "string",
+              "evidence": "Key 'password' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "firstName": {
+              "type": "string",
+              "evidence": "Key 'firstName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "lastName": {
+              "type": "string",
+              "evidence": "Key 'lastName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "companyCode": {
+              "type": "string",
+              "evidence": "Key 'companyCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "companyName": {
+              "type": "string",
+              "evidence": "Key 'companyName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "vatCode": {
+              "type": "string",
+              "evidence": "Key 'vatCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "country": {
+              "type": "string",
+              "evidence": "Key 'country' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "city": {
+              "type": "string",
+              "evidence": "Key 'city' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "address": {
+              "type": "string",
+              "evidence": "Key 'address' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "selfEmploymentCertificateNumber": {
+              "type": "string",
+              "evidence": "Key 'selfEmploymentCertificateNumber' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "mtisUserId": {
+              "type": "string",
+              "evidence": "Key 'mtisUserId' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "newsletter1": {
+              "type": "boolean",
+              "evidence": "Key 'newsletter1' emitted by RegisterRequest.toJson at 0xaec460; the same key is read back as bool by User.fromJson at 0xa3aef8."
+            },
+            "personalizedAds": {
+              "type": "boolean",
+              "evidence": "Key 'personalizedAds' emitted by RegisterRequest.toJson at 0xaec478; the same key is read back as bool by User.fromJson at 0xa3af84."
+            }
+          },
+          "evidence": "RegisterRequest.toJson inserts exactly these keys (register_request.dart 0xaec32c-0xaec478); registration_page 0xb6f1f0 constructs the request and sets type='natural'."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiPalRegister returns Dio response.data and guardedSubmitHookRequest's onSuccess callback ignores it (registration_page 0xb6edec only navigates)."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required"
+      }
+    },
+    {
+      "operationId": "AddFcmToken",
+      "method": "post",
+      "path": "/api/add-fcm-token",
+      "tag": "User",
+      "summary": "Register a Firebase Cloud Messaging token",
+      "auth": "unknown",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiAddFcmToken",
+        "addr": "0xbb7b30"
+      },
+      "evidence": "pal_api.dart _apiAddFcmToken (0xbb7b30) posts a caller map through the authenticated _AppApi client (Dio instance ApiClient._dio, so 'Authorization: Bearer <token>' is attached when a token is stored); push_notification_service constructs {fcmToken} at 0xbb78a4. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data. No auth challenge was observed, so the server-side auth requirement stays unknown and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "fcmToken": {
+              "type": "string",
+              "evidence": "Key 'fcmToken' inserted at push_notification_service 0xbb78a4."
+            }
+          },
+          "evidence": "Map literal key 'fcmToken' at push_notification_service 0xbb78a4."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "push_notification_service calls FutureExtensions.ignore() on the apiAddFcmToken future at 0xbb78dc; the body is not read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)"
+      }
+    },
+    {
+      "operationId": "UpdateUserData",
+      "method": "patch",
+      "path": "/api/app-updated-user-data",
+      "tag": "User",
+      "summary": "Update the current user profile",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiUpdateUserData",
+        "addr": "0xb9cffc"
+      },
+      "evidence": "pal_api.dart _apiUpdateUserData (0xb9cffc) patches UserUpdateRequest.toJson(); update_details_page 0xb9cec8 and user_profile 0xb9e574 build _UserUpdateRequest. Runtime probe: OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "firstName": {
+              "type": "string",
+              "evidence": "Key 'firstName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "lastName": {
+              "type": "string",
+              "evidence": "Key 'lastName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "phoneNumber": {
+              "type": "string",
+              "evidence": "Key 'phoneNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "companyCode": {
+              "type": "string",
+              "evidence": "Key 'companyCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "companyName": {
+              "type": "string",
+              "evidence": "Key 'companyName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "vatCode": {
+              "type": "string",
+              "evidence": "Key 'vatCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "country": {
+              "type": "string",
+              "evidence": "Key 'country' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "city": {
+              "type": "string",
+              "evidence": "Key 'city' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "address": {
+              "type": "string",
+              "evidence": "Key 'address' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "selfEmploymentCertificateNumber": {
+              "type": "string",
+              "evidence": "Key 'selfEmploymentCertificateNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "newsletter1": {
+              "type": "boolean",
+              "evidence": "Key 'newsletter1' emitted by UserUpdateRequest.toJson at 0xaec784; the same key is read back as bool by User.fromJson at 0xa3aef8."
+            },
+            "personalizedAds": {
+              "type": "boolean",
+              "evidence": "Key 'personalizedAds' emitted by UserUpdateRequest.toJson at 0xaec79c; the same key is read back as bool by User.fromJson at 0xa3af84."
+            }
+          },
+          "evidence": "UserUpdateRequest.toJson inserts exactly these keys (user_update_request.dart 0xaec694-0xaec7a8)."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "update_details_page and user_profile await apiUpdateUserData and then only update local flags; no response key is read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ListUserVehicles",
+      "method": "get",
+      "path": "/api/user-car/user-vehicles",
+      "tag": "User",
+      "summary": "List the current user's saved vehicles",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getUserVehicles",
+        "addr": "0xba92d8"
+      },
+      "evidence": "pal_api.dart _getUserVehicles (0xba92d8) issues GET /api/user-car/user-vehicles; license_plates_provider reads response key 'vehicles'. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "UserVehiclesResponse",
+        "fields": {
+          "vehicles": {
+            "type": "array<UserVehicle>",
+            "evidence": "Response key 'vehicles' read at license_plates_provider 0xba79b4 and iterated as a List at 0xba7a44."
+          }
+        },
+        "nested": [
+          {
+            "model": "UserVehicle",
+            "fields": {
+              "isActive": {
+                "type": "boolean",
+                "evidence": "Key 'isActive' read at 0xba7b88 (bool check)."
+              },
+              "mtisVehicleTypeId": {
+                "type": "integer",
+                "evidence": "Key 'mtisVehicleTypeId' read at 0xba7c04; the value is stored without a type check and used as the MTIS vehicle type id. The value is compared to integer values at 0xba9494."
+              },
+              "numberPlate": {
+                "type": "string",
+                "evidence": "Key 'numberPlate' read at 0xba7c4c (String check)."
+              }
+            },
+            "evidence": "LicensePlatesProvider.loadPlates builds LicensePlate from each 'vehicles' element."
+          }
+        ],
+        "evidence": "getUserVehicles returns Dio response.data; LicensePlatesProvider.loadPlates casts it to Map<String, dynamic> at 0xba7994 and reads 'vehicles'."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session"
+      }
+    },
+    {
+      "operationId": "CreateUserVehicle",
+      "method": "post",
+      "path": "/api/user-car/create-from-app",
+      "tag": "User",
+      "summary": "Create a saved vehicle",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_addUserVehicle",
+        "addr": "0xba957c"
+      },
+      "evidence": "pal_api.dart _addUserVehicle (0xba957c) posts a caller map; license_plates_provider constructs {numberPlate, vehicleType}. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "numberPlate": {
+              "type": "string",
+              "evidence": "Key 'numberPlate' inserted at license_plates_provider 0xba7718."
+            },
+            "vehicleType": {
+              "type": "string",
+              "evidence": "Key 'vehicleType' inserted at license_plates_provider 0xba7734 from a VehicleType enum selected at 0xba75f4; LicensePlate.fromJson maps the same kind of value from a string 'type' via EnumByName.byName at 0x9fa10c, so the wire form is a scalar string."
+            }
+          },
+          "evidence": "Map literal keys at license_plates_provider 0xba7718/0xba7734."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "LicensePlatesProvider.addPlate awaits addUserVehicle and then reloads from local state; the response body is not read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 302 redirect"
+      }
+    },
+    {
+      "operationId": "RemoveUserVehicle",
+      "method": "delete",
+      "path": "/api/user-car/remove",
+      "tag": "User",
+      "summary": "Remove a saved vehicle",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_removeUserVehicle",
+        "addr": "0xbd2c3c"
+      },
+      "evidence": "pal_api.dart _removeUserVehicle (0xbd2c3c) sends DELETE /api/user-car/remove with a caller map; license_plates_provider constructs {numberPlate}. Runtime probe: OPTIONS -> 405 Allow: DELETE.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "numberPlate": {
+              "type": "string",
+              "evidence": "Key 'numberPlate' inserted at license_plates_provider 0xbd2a04."
+            }
+          },
+          "evidence": "Map literal key 'numberPlate' at license_plates_provider 0xbd2a04."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "LicensePlatesProvider.removePlate awaits removeUserVehicle and then reloads from local state; the response body is not read."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: DELETE; DELETE empty body -> 302 redirect"
+      }
+    },
+    {
+      "operationId": "GetMtisUserData",
+      "method": "post",
+      "path": "/api/mtis-user-data",
+      "tag": "User",
+      "summary": "Fetch MTIS account linkage data for the current user",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getUserData",
+        "addr": "0xa3a518"
+      },
+      "evidence": "pal_api.dart _getUserData (0xa3a518) posts a caller map; mtis_repository.getUserData (0xa3a35c) constructs {DeviceId}. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "DeviceId": {
+              "type": "string",
+              "evidence": "Key 'DeviceId' inserted at mtis_repository.getUserData 0xa3a3cc."
+            }
+          },
+          "evidence": "Map literal key 'DeviceId' at 0xa3a3cc."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "User",
+        "fields": {
+          "user": {
+            "type": "UserDetails",
+            "evidence": "Top-level key 'user' read at 0xa3a708 as Map<String, dynamic>?."
+          },
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' read at 0xa3a750 (int check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0xa3a7ac (String? check)."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read at 0xa3a808 (String? check)."
+          },
+          "email": {
+            "type": "string",
+            "evidence": "Key 'email' read at 0xa3a864 (String check)."
+          },
+          "firstName": {
+            "type": "string",
+            "evidence": "Key 'firstName' read at 0xa3a8c4 (String? check)."
+          },
+          "lastName": {
+            "type": "string",
+            "evidence": "Key 'lastName' read at 0xa3a924 (String? check)."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "Key 'address' read at 0xa3a984 (String? check)."
+          },
+          "companyCode": {
+            "type": "string",
+            "evidence": "Key 'companyCode' read at 0xa3a9e0 (String? check)."
+          },
+          "companyName": {
+            "type": "string",
+            "evidence": "Key 'companyName' read at 0xa3aa40 (String? check)."
+          },
+          "vatCode": {
+            "type": "string",
+            "evidence": "Key 'vatCode' read at 0xa3aaa0 (String? check)."
+          },
+          "country": {
+            "type": "string",
+            "evidence": "Key 'country' read at 0xa3ab00 (String? check)."
+          },
+          "city": {
+            "type": "string",
+            "evidence": "Key 'city' read at 0xa3ab60 (String? check)."
+          },
+          "phoneCountryCode": {
+            "type": "string",
+            "evidence": "Key 'phoneCountryCode' read at 0xa3abc0 (String? check)."
+          },
+          "phoneNumber": {
+            "type": "string",
+            "evidence": "Key 'phoneNumber' read at 0xa3ac20 (String? check)."
+          },
+          "selfEmployedCertificateNumber": {
+            "type": "string",
+            "evidence": "Key 'selfEmployedCertificateNumber' read at 0xa3ac80 (String? check)."
+          },
+          "mtis_user_id": {
+            "type": "string",
+            "evidence": "Key 'mtis_user_id' read at 0xa3ace0 (String check)."
+          },
+          "fcmToken": {
+            "type": "string",
+            "evidence": "Key 'fcmToken' read at 0xa3ad40 (String? check)."
+          },
+          "gtfsVersion": {
+            "type": "string",
+            "evidence": "Key 'gtfsVersion' read at 0xa3ada0 (String check)."
+          },
+          "legacyPhoneNumber": {
+            "type": "string",
+            "evidence": "Key 'legacyPhoneNumber' read at 0xa3adfc (String? check)."
+          },
+          "hasLegacyUserId": {
+            "type": "boolean",
+            "evidence": "Key 'hasLegacyUserId' read at 0xa3ae6c (bool? check)."
+          },
+          "newsletter1": {
+            "type": "boolean",
+            "evidence": "Key 'newsletter1' read at 0xa3aef8 (bool? check)."
+          },
+          "personalizedAds": {
+            "type": "boolean",
+            "evidence": "Key 'personalizedAds' read at 0xa3af84 (bool? check)."
+          }
+        },
+        "nested": [
+          {
+            "model": "UserDetails",
+            "fields": {
+              "legal": {
+                "type": "boolean",
+                "evidence": "Nested key 'legal' read at 0xa3b134 (bool? check)."
+              },
+              "legalName": {
+                "type": "string",
+                "evidence": "Nested key 'legalName' read at 0xa3b1f0 (String? check)."
+              },
+              "registryNumber": {
+                "type": "string",
+                "evidence": "Nested key 'registryNumber' read at 0xa3b268 (String? check)."
+              },
+              "country": {
+                "type": "string",
+                "evidence": "Nested key 'country' read at 0xa3b2e0 (String? check)."
+              },
+              "city": {
+                "type": "string",
+                "evidence": "Nested key 'city' read at 0xa3b358 (String? check)."
+              },
+              "address": {
+                "type": "string",
+                "evidence": "Nested key 'address' read at 0xa3b3d0 (String? check)."
+              },
+              "vatCode": {
+                "type": "string",
+                "evidence": "Nested key 'vatCode' read at 0xa3b444 (String? check)."
+              },
+              "selfEmployedCertificateNumber": {
+                "type": "string",
+                "evidence": "Nested key 'selfEmployedCertificateNumber' read at 0xa3b4bc (String? check)."
+              },
+              "phoneNumber": {
+                "type": "string",
+                "evidence": "Nested key 'phoneNumber' read at 0xa3b534 (String? check)."
+              },
+              "legacyPhoneNumber": {
+                "type": "string",
+                "evidence": "Nested key 'legacyPhoneNumber' read at 0xa3b5ac (String? check)."
+              },
+              "hasLegacyUserId": {
+                "type": "boolean",
+                "evidence": "Nested key 'hasLegacyUserId' read at 0xa3b624 (bool? check)."
+              },
+              "newsletter1": {
+                "type": "boolean",
+                "evidence": "Nested key 'newsletter1' read at 0xa3b6b0 (bool? check)."
+              },
+              "personalizedAds": {
+                "type": "boolean",
+                "evidence": "Nested key 'personalizedAds' read at 0xa3b738 (bool? check)."
+              }
+            },
+            "evidence": "User.fromJson reads these keys from the nested 'user' map stored at 0xa3a72c."
+          }
+        ],
+        "evidence": "pal_api._getUserData has InitAsync type Future<User> (0xa3a53c) and calls User.fromJson at 0xa3a6a4."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetEmailLinkage",
+      "method": "post",
+      "path": "/api/judu/user/legacy-email",
+      "tag": "User",
+      "summary": "Look up legacy e-mail linkage status",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getEmailLinkageStatus",
+        "addr": "0xa69e3c"
+      },
+      "evidence": "algo_api.dart getEmailLinkageStatus (0xa69e3c) posts {email} directly to https://mtis2.m-transportas.lt/api/judu/user/legacy-email. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xa69eac."
+            }
+          },
+          "evidence": "Map literal key 'email' at 0xa69eac."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "EmailLinkageStatus",
+        "fields": {
+          "requiresConfirmation": {
+            "type": "boolean",
+            "evidence": "EmailLinkageStatus.fromJson key 'requiresConfirmation' at 0xa69f8c (bool check)."
+          },
+          "oldAccountMtisUserId": {
+            "type": "integer",
+            "evidence": "Key 'oldAccountMtisUserId' at 0xa69fe8 (int? check)."
+          },
+          "mticketLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mticketLegacy' at 0xa6a03c (bool check)."
+          },
+          "mparkingLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mparkingLegacy' at 0xa6a094 (bool check)."
+          }
+        },
+        "evidence": "algo_api.getEmailLinkageStatus has InitAsync type Future<EmailLinkageStatus> (0xa69e5c) and calls EmailLinkageStatus.fromJson at 0xa69f44."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ConfirmEmailPin",
+      "method": "post",
+      "path": "/api/judu/user/legacy-email/confirm",
+      "tag": "User",
+      "summary": "Confirm a legacy e-mail PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "confirmEmailPin",
+        "addr": "0xa6b028"
+      },
+      "evidence": "algo_api.dart confirmEmailPin (0xa6b028) posts {email, pin} directly to https://mtis2.m-transportas.lt/api/judu/user/legacy-email/confirm. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xa6b09c."
+            },
+            "pin": {
+              "type": "string",
+              "evidence": "Key 'pin' inserted at 0xa6b0b0."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6b09c/0xa6b0b0."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "EmailLinkageStatus",
+        "fields": {
+          "requiresConfirmation": {
+            "type": "boolean",
+            "evidence": "EmailLinkageStatus.fromJson key 'requiresConfirmation' at 0xa69f8c (bool check)."
+          },
+          "oldAccountMtisUserId": {
+            "type": "integer",
+            "evidence": "Key 'oldAccountMtisUserId' at 0xa69fe8 (int? check)."
+          },
+          "mticketLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mticketLegacy' at 0xa6a03c (bool check)."
+          },
+          "mparkingLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mparkingLegacy' at 0xa6a094 (bool check)."
+          }
+        },
+        "evidence": "algo_api.confirmEmailPin has InitAsync type Future<EmailLinkageStatus> (0xa6b04c) and calls EmailLinkageStatus.fromJson at 0xa6b148."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "SendPhonePin",
+      "method": "post",
+      "path": "/api/judu/user/SendPin",
+      "tag": "User",
+      "summary": "Send a phone-number verification PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "sendPhoneVerificationPin",
+        "addr": "0xa69910"
+      },
+      "evidence": "algo_api.dart sendPhoneVerificationPin (0xa69910) posts {phoneNumberToConfirm, phoneNumberType:'ParkRide'} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "phoneNumberToConfirm": {
+              "type": "string",
+              "evidence": "Key 'phoneNumberToConfirm' inserted at 0xa6993c."
+            },
+            "phoneNumberType": {
+              "type": "string",
+              "evidence": "Constant 'ParkRide' inserted at 0xa69950/0xa6995c."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6993c and 0xa69950 with constant value 'ParkRide'."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "sendPhoneVerificationPin returns the Dio Response; the entry and verification steps await it only for completion (0xa698f0, 0xa6a798)."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ConfirmPhonePin",
+      "method": "post",
+      "path": "/api/judu/user/ConfirmPin",
+      "tag": "User",
+      "summary": "Confirm a phone-number verification PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "confirmPhoneVerificationPin",
+        "addr": "0xa6ab24"
+      },
+      "evidence": "algo_api.dart confirmPhoneVerificationPin (0xa6ab24) posts {phoneNumber, phoneNumberType:'ParkRide', pin} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "phoneNumber": {
+              "type": "string",
+              "evidence": "Key 'phoneNumber' inserted at 0xa6ab58."
+            },
+            "phoneNumberType": {
+              "type": "string",
+              "evidence": "Constant 'ParkRide' inserted at 0xa6ab6c/0xa6ab78."
+            },
+            "pin": {
+              "type": "string",
+              "evidence": "Key 'pin' inserted at 0xa6ab84."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6ab58/0xa6ab6c/0xa6ab84."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "confirmPhoneVerificationPin returns the Dio Response; _submitVerification awaits it and only navigates (0xa6aa20)."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "DeactivatePhoneNumber",
+      "method": "post",
+      "path": "/api/judu/user/phone-numbers/deactivate",
+      "tag": "User",
+      "summary": "Deactivate a linked phone number",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "removePhoneNumber",
+        "addr": "0xa60d64"
+      },
+      "evidence": "algo_api.dart removePhoneNumber (0xa60d64) posts {id} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "id": {
+              "type": "integer",
+              "evidence": "Key 'id' inserted at 0xa60d94; value is BoxInt64."
+            }
+          },
+          "evidence": "Map literal key 'id' at 0xa60d94 with an integer value."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "algo_api.removePhoneNumber returns the Dio Response and the caller awaits it only for completion."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "SubmitFeedback",
+      "method": "post",
+      "path": "/api/judu/user/feedback",
+      "tag": "User",
+      "summary": "Submit in-app user feedback",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/logic/providers/feedback_provider.dart",
+        "symbol": "submit",
+        "addr": "0xa60008"
+      },
+      "evidence": "feedback_provider.submit (0xa60008) posts {score, feedback, service, appversion, acceptance} directly to https://mtis2.m-transportas.lt/api/judu/user/feedback. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "score": {
+              "type": "integer",
+              "evidence": "Key 'score' inserted at 0xa60068; value is BoxInt64."
+            },
+            "feedback": {
+              "type": "string",
+              "evidence": "Key 'feedback' inserted at 0xa600b4."
+            },
+            "service": {
+              "type": "string",
+              "evidence": "Key 'service' inserted at 0xa600ec."
+            },
+            "appversion": {
+              "type": "string",
+              "evidence": "Key 'appversion' inserted at 0xa60124; value is an interpolated string."
+            },
+            "acceptance": {
+              "type": "boolean",
+              "evidence": "Key 'acceptance' inserted at 0xa60208 from the contact-consent value passed to FeedbackContactConsentBottomSheet; stored in a Map<String, Object> and sent without a runtime type check."
+            }
+          },
+          "evidence": "Map literal keys at 0xa60068-0xa60208."
+        }
+      },
+      "response": {
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "FeedbackProvider.submit has return type Future<void> (0xa6004c) and the caller awaits it for completion."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetDisabledParking",
+      "method": "get",
+      "path": "/api/disabled-parking",
+      "tag": "Mobility",
+      "summary": "Fetch disabled-person parking locations",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getDisabledParking",
+        "addr": "0x9ac094"
+      },
+      "evidence": "pal_api.dart _getDisabledParking (0x9ac094) issues GET /api/disabled-parking. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "DisabledPersonParking",
+        "fields": {
+          "adresas": {
+            "type": "string",
+            "evidence": "Key 'adresas' read at 0x9ac31c (String check)."
+          },
+          "tipas": {
+            "type": "string",
+            "evidence": "Key 'tipas' read at 0x9ac37c (String check)."
+          },
+          "vietu_skaicius": {
+            "type": "float64",
+            "evidence": "Key 'vietu_skaicius' read at 0x9ac3d4 (num check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0x9ac460 (num check)."
+          },
+          "lon": {
+            "type": "float64",
+            "evidence": "Key 'lon' read at 0x9ac4e8 (num check)."
+          }
+        },
+        "evidence": "pal_api._getDisabledParking has InitAsync type Future<List<DisabledPersonParking>> (0x9ac0b4) and maps elements with DisabledPersonParking.fromJson."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "ListShelters",
+      "method": "get",
+      "path": "/api/shelters",
+      "tag": "Mobility",
+      "summary": "Fetch public transport shelters",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getShelters",
+        "addr": "0x9721d8"
+      },
+      "evidence": "pal_api.dart _getShelters (0x9721d8) issues GET /api/shelters. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "Shelter",
+        "fields": {
+          "adresas": {
+            "type": "string",
+            "evidence": "Key 'adresas' read at 0x972460 (String check)."
+          },
+          "pavadinimas": {
+            "type": "string",
+            "evidence": "Key 'pavadinimas' read at 0x9724c0 (String? check)."
+          },
+          "talpa": {
+            "type": "float64",
+            "evidence": "Key 'talpa' read at 0x972520 (num? check)."
+          },
+          "pritaikyta_neigaliesiems": {
+            "type": "boolean",
+            "evidence": "Key 'pritaikyta_neigaliesiems' read at 0x9725c8 (bool? check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0x972624 (num check)."
+          },
+          "lon": {
+            "type": "float64",
+            "evidence": "Key 'lon' read at 0x9726ac (num check)."
+          }
+        },
+        "evidence": "pal_api._getShelters has InitAsync type Future<List<Shelter>> (0x9721f8) and maps elements with Shelter.fromJson."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "GetParkAndRide",
+      "method": "get",
+      "path": "/api-algo/park-and-ride",
+      "tag": "Mobility",
+      "summary": "Fetch park-and-ride lots",
+      "auth": "bearer",
+      "host": "http://core.judu.lt",
+      "source": {
+        "file": "package:judu/logic/providers/park_and_ride_lots_provider.dart",
+        "symbol": "fetchLots",
+        "addr": "0xbbac1c"
+      },
+      "evidence": "park_and_ride_lots_provider.fetchLots (0xbbac1c) calls Uri.http('core.judu.lt','/api-algo/park-and-ride') and Dio.getUri. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "ParkAndRideLot",
+        "fields": {
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' read at 0xbbaeec (int check)."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read at 0xbbaf48 (String check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0xbbafa4 (double check)."
+          },
+          "lng": {
+            "type": "float64",
+            "evidence": "Key 'lng' read at 0xbbb000 (double check)."
+          },
+          "price": {
+            "type": "float64",
+            "evidence": "Key 'price' read at 0xbbb088 (num check)."
+          },
+          "workingHours": {
+            "type": "string",
+            "evidence": "Key 'workingHours' read at 0xbbb114 (String check)."
+          },
+          "description": {
+            "type": "string",
+            "evidence": "Key 'description' read at 0xbbb174 (String check)."
+          },
+          "instructions": {
+            "type": "string",
+            "evidence": "Key 'instructions' read at 0xbbb1d4 (String check)."
+          },
+          "note": {
+            "type": "string",
+            "evidence": "Key 'note' read at 0xbbb230 (String check)."
+          }
+        },
+        "evidence": "park_and_ride_lots_provider.fetchLots maps the decoded list with ParkAndRideLot.fromJson at 0xbbaea8."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "SearchRoute",
+      "method": "post",
+      "path": "/api-algo/search-route",
+      "tag": "Mobility",
+      "summary": "Plan a public transport route",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSearchRoute",
+        "addr": "0x6d8a48"
+      },
+      "evidence": "pal_api.dart _apiSearchRoute (0x6d8a48) posts Options(method POST) to /api-algo/search-route; route_planner_repository builds the body at 0x6d7b0c-0x6d7d4c. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "numItineraries": {
+              "type": "integer",
+              "evidence": "Key 'numItineraries' with constant 2 at 0x6d7b0c."
+            },
+            "fromLat": {
+              "type": "float64",
+              "evidence": "Key 'fromLat' at 0x6d7b20; value is a double."
+            },
+            "fromLng": {
+              "type": "float64",
+              "evidence": "Key 'fromLng' at 0x6d7b88; value is a double."
+            },
+            "toLat": {
+              "type": "float64",
+              "evidence": "Key 'toLat' at 0x6d7bec; value is a double."
+            },
+            "toLng": {
+              "type": "float64",
+              "evidence": "Key 'toLng' at 0x6d7c54; value is a double."
+            },
+            "depart": {
+              "type": "boolean",
+              "evidence": "Key 'depart' with constant true at 0x6d7cb8."
+            },
+            "dateTime": {
+              "type": "string",
+              "evidence": "Key 'dateTime' at 0x6d7ccc; value is DateTime.toIso8601String()."
+            },
+            "routeMode": {
+              "type": "string",
+              "evidence": "Key 'routeMode' with constant 'WALK' at 0x6d7d38."
+            }
+          },
+          "evidence": "Map literal keys and values at route_planner_repository 0x6d7b0c-0x6d7d4c."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "RouteSegment",
+        "fields": {
+          "arrival": {
+            "type": "string",
+            "evidence": "Key 'arrival' read at 0x6e6b5c (String check)."
+          },
+          "departure": {
+            "type": "string",
+            "evidence": "Key 'departure' read at 0x6e6bbc (String check)."
+          },
+          "duration": {
+            "type": "integer",
+            "evidence": "Key 'duration' read at 0x6e6c1c (int check)."
+          },
+          "instructions": {
+            "type": "array<RouteInstruction>",
+            "evidence": "Key 'instructions' read at 0x6e6c74 (List check) and mapped to Instruction.fromJson."
+          },
+          "polylines": {
+            "type": "array<RoutePolyline>",
+            "evidence": "Key 'polylines' read at 0x6e6d50 (List check) and mapped to ApiPolyline.fromJson."
+          },
+          "route_type": {
+            "type": "string",
+            "evidence": "Key 'route_type' read at 0x6e6e2c (String? check)."
+          },
+          "infrastructure": {
+            "type": "BikeInfrastructure",
+            "evidence": "Key 'infrastructure' parsed by BikeInfrastructure.fromJson at 0x6e6f64."
+          },
+          "infrastructure_segments": {
+            "type": "BikeInfrastructureSegment[]",
+            "evidence": "Key 'infrastructure_segments' mapped with BikeInfrastructureSegment.fromJson at 0x6e7310."
+          }
+        },
+        "nested": [
+          {
+            "model": "RouteInstruction",
+            "fields": {
+              "duration": {
+                "type": "integer",
+                "evidence": "Key 'duration' read at 0x6e7694 (int check)."
+              },
+              "travel_mode": {
+                "type": "string",
+                "evidence": "Key 'travel_mode' read at 0x6e76ec (String check)."
+              },
+              "distance": {
+                "type": "integer",
+                "evidence": "Key 'distance' read at 0x6e774c (int? check)."
+              },
+              "last": {
+                "type": "boolean",
+                "evidence": "Key 'last' read at 0x6e77a8 (bool? check)."
+              },
+              "route_id": {
+                "type": "string",
+                "evidence": "Key 'route_id' read at 0x6e77fc (String? check)."
+              },
+              "departure_stop_id": {
+                "type": "string",
+                "evidence": "Key 'departure_stop_id' read at 0x6e785c (String? check)."
+              },
+              "arrival_stop_id": {
+                "type": "string",
+                "evidence": "Key 'arrival_stop_id' read at 0x6e78bc (String? check)."
+              },
+              "departure_time": {
+                "type": "string",
+                "evidence": "Key 'departure_time' read at 0x6e791c (String? check)."
+              },
+              "arrival_time": {
+                "type": "string",
+                "evidence": "Key 'arrival_time' read at 0x6e797c (String? check)."
+              },
+              "headsign": {
+                "type": "string",
+                "evidence": "Key 'headsign' read at 0x6e79dc (String? check)."
+              },
+              "intermediate_stops": {
+                "type": "array<RouteIntermediateStop>",
+                "evidence": "Key 'intermediate_stops' read at 0x6e7a3c (List? check)."
+              },
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x6e7b50 (String? check)."
+              }
+            },
+            "evidence": "Instruction.fromJson parses each element of RouteSegment.instructions."
+          },
+          {
+            "model": "RouteIntermediateStop",
+            "fields": {
+              "id": {
+                "type": "string",
+                "evidence": "Key 'id' read at 0x6e7c9c (String check)."
+              }
+            },
+            "evidence": "IntermediateStop.fromJson parses each element of Instruction.intermediate_stops."
+          },
+          {
+            "model": "RoutePolyline",
+            "fields": {
+              "encoded": {
+                "type": "string",
+                "evidence": "Key 'encoded' read at 0x6e7550 (String check)."
+              },
+              "color": {
+                "type": "string",
+                "evidence": "Key 'color' read at 0x6e75ac (String check)."
+              }
+            },
+            "evidence": "ApiPolyline.fromJson parses each element of RouteSegment.polylines."
+          },
+          {
+            "model": "BikeInfrastructure",
+            "fields": {
+              "total_distance": {
+                "type": "float64",
+                "evidence": "Key 'total_distance' read with a num check at 0x6e715c."
+              },
+              "bike": {
+                "type": "BikeInfrastructureSummary",
+                "evidence": "Key 'bike' read as Map<String,dynamic> and passed to BikeInfrastructureSummary.fromJson at 0x6e71d8."
+              }
+            },
+            "evidence": "BikeInfrastructure.fromJson at 0x6e7120."
+          },
+          {
+            "model": "BikeInfrastructureSummary",
+            "fields": {
+              "percent": {
+                "type": "float64",
+                "evidence": "Key 'percent' read with a num check at 0x6e7268."
+              }
+            },
+            "evidence": "BikeInfrastructureSummary.fromJson at 0x6e722c."
+          },
+          {
+            "model": "BikeInfrastructureSegment",
+            "fields": {
+              "encoded": {
+                "type": "string",
+                "evidence": "Key 'encoded' read at 0x6e73c0."
+              },
+              "category": {
+                "type": "string",
+                "evidence": "category is compared as a String by BikeInfrastructureSegment.fromJson."
+              }
+            },
+            "evidence": "BikeInfrastructureSegment.fromJson at 0x6e7328."
+          }
+        ],
+        "evidence": "pal_api._apiSearchRoute has InitAsync type Future<List<RouteSegment>> (0x6d8a6c) and maps elements with RouteSegment.fromJson."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetStopBoard",
+      "method": "post",
+      "path": "/api-algo/stop-board",
+      "tag": "Mobility",
+      "summary": "Fetch the departure board for a stop",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getStopDepartures",
+        "addr": "0x6e98d8"
+      },
+      "evidence": "pal_api.dart _getStopDepartures (0x6e98d8) posts Options(method POST) to /api-algo/stop-board; dashboard_provider builds the body at 0x6e96f4-0x6e974c. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "stop": {
+              "type": "integer",
+              "evidence": "Key 'stop' at 0x6e96f4; value is BoxInt64."
+            },
+            "minutes": {
+              "type": "integer",
+              "evidence": "Key 'minutes' with constant 120 at 0x6e9728."
+            },
+            "limit": {
+              "type": "integer",
+              "evidence": "Key 'limit' with constant 100 at 0x6e973c."
+            }
+          },
+          "evidence": "Map literal keys at dashboard_provider 0x6e96f4/0x6e9728/0x6e973c."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "StopDashboardResponse",
+        "fields": {
+          "departures": {
+            "type": "array<StopDeparture>",
+            "evidence": "StopDashboardResponse.fromJson key 'departures' at 0x6e9abc (List? check) mapped to StopDeparture.fromJson."
+          }
+        },
+        "nested": [
+          {
+            "model": "StopDeparture",
+            "fields": {
+              "route": {
+                "type": "string",
+                "evidence": "Key 'route' read at 0x6e9c48 (String check)."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Key 'type' read at 0x6e9cc0 (String check)."
+              },
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x6e9d34 (String check)."
+              },
+              "direction": {
+                "type": "string",
+                "evidence": "Key 'direction' read at 0x6e9dac (String check)."
+              },
+              "secondsUntilDeparture": {
+                "type": "integer",
+                "evidence": "Key 'secondsUntilDeparture' read at 0x6e9e24 (int check)."
+              },
+              "realtime": {
+                "type": "boolean",
+                "evidence": "Key 'realtime' read at 0x6e9e98 (bool check)."
+              },
+              "status": {
+                "type": "string",
+                "evidence": "Key 'status' read at 0x6e9f0c and compared to scheduled/on_time/delayed/early/canceled at 0x6e9f34-0x6e9fcc."
+              },
+              "tripId": {
+                "type": "string",
+                "evidence": "Key 'tripId' read at 0x6e9fe8 (String check)."
+              }
+            },
+            "evidence": "StopDeparture.fromJson parses each element of StopDashboardResponse.departures."
+          }
+        ],
+        "evidence": "pal_api._getStopDepartures has InitAsync type Future<StopDashboardResponse> (0x6e98fc) and calls StopDashboardResponse.fromJson at 0x6e9a64."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetBikeLockers",
+      "method": "get",
+      "path": "/api-algo/bike-lockers",
+      "tag": "Mobility",
+      "summary": "Fetch bike locker locations",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getBikeLockers",
+        "addr": "0x9aa80c"
+      },
+      "evidence": "pal_api.dart _getBikeLockers (0x9aa80c) issues GET /api-algo/bike-lockers. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "BikeLocker",
+        "fields": {
+          "locker_number": {
+            "type": "integer",
+            "evidence": "Key 'locker_number' read at 0x9aaa94 (int check)."
+          },
+          "locker_name": {
+            "type": "string",
+            "evidence": "Key 'locker_name' read at 0x9aaaf0 (String check)."
+          },
+          "latitude": {
+            "type": "float64",
+            "evidence": "Key 'latitude' read at 0x9aab50 (num check)."
+          },
+          "longitude": {
+            "type": "float64",
+            "evidence": "Key 'longitude' read at 0x9aabd8 (num check)."
+          }
+        },
+        "evidence": "pal_api._getBikeLockers has InitAsync type Future<List<BikeLocker>> (0x9aa82c) and maps elements with BikeLocker.fromJson."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "SearchAddress",
+      "method": "post",
+      "path": "/api-algo/search-address",
+      "tag": "Mobility",
+      "summary": "Search addresses by text",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSearchArcGisAddress",
+        "addr": "0xa7531c"
+      },
+      "evidence": "pal_api.dart _apiSearchArcGisAddress (0xa7531c) posts Options(method POST) to /api-algo/search-address; route_planner_repository builds the body at 0xa75164-0xa75194. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "search": {
+              "type": "string",
+              "evidence": "Key 'search' at 0xa75164."
+            },
+            "limit": {
+              "type": "integer",
+              "evidence": "Key 'limit' with constant 20 at 0xa75178."
+            },
+            "language": {
+              "type": "string",
+              "evidence": "Key 'language' at 0xa7518c."
+            }
+          },
+          "evidence": "Map literal keys at route_planner_repository 0xa75164/0xa75178/0xa7518c."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "AddressSearchResult",
+        "fields": {
+          "placeId": {
+            "type": "string",
+            "evidence": "Key 'placeId' read at 0xa755cc (String? check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0xa75624 (String check)."
+          },
+          "subtitle": {
+            "type": "string",
+            "evidence": "Key 'subtitle' read at 0xa75680 (String check)."
+          },
+          "lat": {
+            "type": "string",
+            "evidence": "Key 'lat' read at 0xa756dc (String check); parsed with double.parse at 0xa75854."
+          },
+          "lng": {
+            "type": "string",
+            "evidence": "Key 'lng' read at 0xa7573c (String check); parsed with double.parse at 0xa75868."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0xa75798 (String check)."
+          }
+        },
+        "evidence": "pal_api._apiSearchArcGisAddress has InitAsync type Future<List<AddressSearchResult>> (0xa75340) and maps elements with AddressSearchResult.fromJson."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetBusStops",
+      "method": "post",
+      "path": "/api-algo/get-stops",
+      "tag": "Mobility",
+      "summary": "Fetch bus stops near a location",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getStops",
+        "addr": "0xbcbbe8"
+      },
+      "evidence": "pal_api.dart _getStops (0xbcbbe8) sends the POST with an empty JSON object as the data argument to /api-algo/get-stops. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {},
+          "evidence": "An empty Map<String,dynamic> is stored as the Dio data argument before Options.compose (0xbcbc70 for get-stops, 0xbcc4c8 for get-bus-list)."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "BusStop",
+        "fields": {
+          "stopId": {
+            "type": "integer",
+            "evidence": "Key 'stopId' read at 0x5f70bc (int check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0x5f7118, null-coalesced to \"\"."
+          },
+          "lat": {
+            "type": "float64 | string",
+            "evidence": "Key 'lat' read at 0x5f718c; the client calls toString() then double._parse at 0x5f71f0, so the wire value may be a number or numeric string."
+          },
+          "lng": {
+            "type": "float64 | string",
+            "evidence": "Key 'lng' read at 0x5f721c; the client calls toString() then double._parse at 0x5f7280, so the wire value may be a number or numeric string."
+          },
+          "direction": {
+            "type": "string",
+            "evidence": "Key 'direction' read at 0x5f72ac."
+          },
+          "buses": {
+            "type": "Record<StopBus>",
+            "evidence": "Key 'buses' read at 0x5f7334 (Map? check) and mapped to Map<String, StopBus> at 0x5f73a4."
+          }
+        },
+        "nested": [
+          {
+            "model": "StopBus",
+            "fields": {
+              "bus": {
+                "type": "string",
+                "evidence": "Key 'bus' read at 0x5f9308 (String check)."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Key 'type' read at 0x5f9364 (String check)."
+              }
+            },
+            "evidence": "StopBus.fromMap parses each element of BusStop.buses."
+          }
+        ],
+        "evidence": "pal_api._getStops returns Dio response.data; MtisRepository.getUpdatedBusStops caches the list and local_data_storage.getCachedBusStops maps elements with BusStop.fromMap at 0x5f7078."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetBusList",
+      "method": "post",
+      "path": "/api-algo/get-bus-list",
+      "tag": "Mobility",
+      "summary": "Fetch the list of buses for a stop",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getBuses",
+        "addr": "0xbcc440"
+      },
+      "evidence": "pal_api.dart _getBuses (0xbcc440) sends the POST with an empty JSON object as the data argument to /api-algo/get-bus-list. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {},
+          "evidence": "An empty Map<String,dynamic> is stored as the Dio data argument before Options.compose (0xbcbc70 for get-stops, 0xbcc4c8 for get-bus-list)."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "Bus",
+        "fields": {
+          "id": {
+            "type": "string",
+            "evidence": "Key 'id' read at 0x711270 (String check)."
+          },
+          "bus": {
+            "type": "string",
+            "evidence": "Key 'bus' read at 0x7112d0 (String check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0x711330 (String check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0x71138c (String check)."
+          },
+          "sides": {
+            "type": "array<BusRouteSide>",
+            "evidence": "Key 'sides' read at 0x7113f4 (List check) and mapped to List<BusRouteSide>."
+          }
+        },
+        "nested": [
+          {
+            "model": "BusRouteSide",
+            "fields": {
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x711580 (String check)."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Key 'name' read at 0x7115dc (String check)."
+              }
+            },
+            "evidence": "BusRouteSide.fromMap parses each element of Bus.sides."
+          }
+        ],
+        "evidence": "pal_api._getBuses returns Dio response.data; MtisRepository.getUpdatedBuses iterates the list, reads title at 0xbcc03c and type at 0xbcc1e8, groups by type, caches the grouping, and local_data_storage.getCachedBuses maps elements with Bus.fromMap at 0x71122c."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetRoutes",
+      "method": "post",
+      "path": "/api-algo/get-routes",
+      "tag": "Mobility",
+      "summary": "Fetch available transport routes",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetRoutes",
+        "addr": "0x718738"
+      },
+      "evidence": "algo_api.dart apiGetRoutes (0x718738) maps a List<GetRoutesRequest> and posts {routes: [...]} via _post to api-algo/get-routes. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "routes": {
+              "type": "array<GetRoutesRequest>",
+              "evidence": "Key 'routes' at 0x718774; value is ListBase.map(...).toList() of GetRoutesRequest.toJson()."
+            }
+          },
+          "evidence": "apiGetRoutes builds a map with key 'routes' at 0x718774 and encodes it before _post."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "GetRoutesResponse",
+        "fields": {
+          "bus": {
+            "type": "string",
+            "evidence": "GetRoutesResponse.fromJson key 'bus' at 0x718a50 (String check)."
+          },
+          "side": {
+            "type": "string",
+            "evidence": "Key 'side' at 0x718ab0 (String check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' at 0x718b10 (String check)."
+          },
+          "shape_encoded": {
+            "type": "string",
+            "evidence": "Key 'shape_encoded' at 0x718b78 (String check)."
+          }
+        },
+        "evidence": "algo_api.apiGetRoutes has InitAsync type Future<List<GetRoutesResponse>> (0x718758) and maps elements with _$GetRoutesResponseFromJson at 0x718a0c."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetSingleRoute",
+      "method": "post",
+      "path": "/api-algo/get-single-route",
+      "tag": "Mobility",
+      "summary": "Fetch a single transport route",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetSingleRoute",
+        "addr": "0x9876fc"
+      },
+      "evidence": "algo_api.dart apiGetSingleRoute (0x9876fc) posts {bus, side, type, lat, lng} via _post to api-algo/get-single-route. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "bus": {
+              "type": "string",
+              "evidence": "Key 'bus' at 0x987740; string route descriptor supplied by SingleRouteProvider.loadRoute."
+            },
+            "side": {
+              "type": "string",
+              "evidence": "Key 'side' at 0x987754; string route side supplied by SingleRouteProvider.loadRoute."
+            },
+            "type": {
+              "type": "string",
+              "evidence": "Key 'type' at 0x987768; string transport type supplied by SingleRouteProvider.loadRoute."
+            },
+            "lat": {
+              "type": "float64",
+              "evidence": "Key 'lat' at 0x987778."
+            },
+            "lng": {
+              "type": "float64",
+              "evidence": "Key 'lng' at 0x98778c."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x987740-0x98778c."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "SingleRouteResponse",
+        "fields": {
+          "route": {
+            "type": "SingleRouteDetails",
+            "evidence": "Response key 'route' read at 0x9872c8 (Map check)."
+          },
+          "positions": {
+            "type": "array<Record<unknown>>",
+            "evidence": "Top-level key 'positions' read at 0x9875b8; List check at 0x987624, cast to List<Map> at 0x987650; element keys are not read."
+          }
+        },
+        "nested": [
+          {
+            "model": "SingleRouteDetails",
+            "fields": {
+              "shape_encoded": {
+                "type": "string",
+                "evidence": "Key 'shape_encoded' read from the route map at 0x98730c (String check) and decoded at 0x987360."
+              },
+              "stops": {
+                "type": "array<SingleRouteStop>",
+                "evidence": "Key 'stops' read from the route map at 0x987378 (List check), each element converted to a Map."
+              }
+            },
+            "evidence": "SingleRouteProvider.loadRoute reads shape_encoded and stops from the object under the route key (0x9872fc-0x98738c)."
+          },
+          {
+            "model": "SingleRouteStop",
+            "fields": {
+              "id": {
+                "type": "string",
+                "evidence": "Key 'id' read with a String check at 0x9879ac and parsed with int.parse at 0x987a04."
+              }
+            },
+            "evidence": "SingleRouteProvider's stops closure reads id as a String and parses it to int at 0x9879ac-0x987a04."
+          }
+        ],
+        "evidence": "algo_api.apiGetSingleRoute returns response.data without a generated model; SingleRouteProvider.loadRoute reads route, route.shape_encoded, route.stops and the top-level positions list."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetStopSchedule",
+      "method": "post",
+      "path": "/api-algo/stop-schedule",
+      "tag": "Mobility",
+      "summary": "Fetch a stop timetable",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetStopBusScheduleByDay",
+        "addr": "0x987e24"
+      },
+      "evidence": "algo_api.dart apiGetStopBusScheduleByDay (0x987e24) posts {bus, stop, type, day} via _post to api-algo/stop-schedule. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "bus": {
+              "type": "string",
+              "evidence": "Key 'bus' at 0x987e6c; provider field_23 passed from the selected route at single_stop_schedule 0xa306e4."
+            },
+            "stop": {
+              "type": "integer",
+              "evidence": "Key 'stop' at 0x987e80; BoxInt64Instr at 0x987e90 boxes the provider's stop id."
+            },
+            "type": {
+              "type": "string",
+              "evidence": "Key 'type' at 0x987ea8; provider field_27 passed from the selected route at single_stop_schedule 0xa306dc."
+            },
+            "day": {
+              "type": "string",
+              "evidence": "Key 'day' at 0x987eb8; constant 'sunday' at 0x990e78 and sibling day literals."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x987e6c-0x987eb8."
+        }
+      },
+      "response": {
+        "kind": "array",
+        "model": "ScheduleItem",
+        "fields": {
+          "departure": {
+            "type": "string",
+            "evidence": "Key 'departure' read at 0x9881c0 (String check)."
+          },
+          "tripId": {
+            "type": "string",
+            "evidence": "Key 'tripId' read at 0x98822c (String check)."
+          },
+          "direction": {
+            "type": "string",
+            "evidence": "Key 'direction' read at 0x988298 (String check)."
+          },
+          "serviceDate": {
+            "type": "string",
+            "evidence": "Key 'serviceDate' read at 0x988304 (String check)."
+          },
+          "scheduledDeparture": {
+            "type": "string",
+            "evidence": "Key 'scheduledDeparture' read at 0x988370 (String check)."
+          },
+          "realtime": {
+            "type": "boolean",
+            "evidence": "Key 'realtime' read at 0x9883dc (bool check)."
+          },
+          "status": {
+            "type": "string",
+            "evidence": "Key 'status' read at 0x988444; the canceled flag is derived client-side."
+          },
+          "side": {
+            "type": "string",
+            "evidence": "Key 'side' read at 0x988494 (String check)."
+          }
+        },
+        "evidence": "algo_api.apiGetStopBusScheduleByDay has InitAsync type Future<List<ScheduleItem>> (0x987e50) and maps elements with ScheduleItem.fromJson at 0x988184."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetTripSchedule",
+      "method": "post",
+      "path": "/api-algo/trip-schedule",
+      "tag": "Mobility",
+      "summary": "Fetch a trip timetable",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetTripSchedule",
+        "addr": "0x9887f8"
+      },
+      "evidence": "algo_api.dart apiGetTripSchedule (0x9887f8) posts {tripId, serviceDate} via _post to api-algo/trip-schedule. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "tripId": {
+              "type": "string",
+              "evidence": "Key 'tripId' at 0x988834; the same identifier is read as String by ScheduleItem.fromJson at 0x98822c."
+            },
+            "serviceDate": {
+              "type": "string",
+              "evidence": "Key 'serviceDate' at 0x988848; the same identifier is read as String by ScheduleItem.fromJson at 0x988304."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x988834/0x988848."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "TripScheduleResponse",
+        "fields": {
+          "stops": {
+            "type": "array<TripScheduleItem>",
+            "evidence": "Key 'stops' read as a List at 0x9888d0/0x988910 and mapped with TripScheduleItem.fromJson at 0x9889d4."
+          }
+        },
+        "nested": [
+          {
+            "model": "TripScheduleItem",
+            "fields": {
+              "stopId": {
+                "type": "integer | string",
+                "evidence": "Key 'stopId' read at 0x988a18; the client calls toString() then int.parse at 0x988a60, so the wire value may be an integer or numeric string."
+              },
+              "departure": {
+                "type": "string",
+                "evidence": "Key 'departure' read at 0x988a7c (String check)."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Key 'name' read at 0x988adc (String check)."
+              },
+              "scheduledDeparture": {
+                "type": "string",
+                "evidence": "Key 'scheduledDeparture' read at 0x988b30 (String check)."
+              },
+              "realtime": {
+                "type": "boolean",
+                "evidence": "Key 'realtime' read at 0x988b90 (bool check)."
+              },
+              "status": {
+                "type": "string",
+                "evidence": "Key 'status' read at 0x988be8; canceled is derived client-side at 0x988c0c."
+              }
+            },
+            "evidence": "TripScheduleItem.fromJson parses each stops element."
+          }
+        ],
+        "evidence": "apiGetTripSchedule casts response.data to Map at 0x9888b4, reads key stops at 0x9888d0 and maps each element with TripScheduleItem.fromJson at 0x9889d4."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "GetLocationAddress",
+      "method": "post",
+      "path": "/api-algo/get-location-address",
+      "tag": "Mobility",
+      "summary": "Reverse-geocode a coordinate to an address",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetClosestAdressByCoordinates",
+        "addr": "0xa45bb4"
+      },
+      "evidence": "algo_api.dart apiGetClosestAdressByCoordinates (0xa45bb4) posts {lat, lng, language} via _post to api-algo/get-location-address. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "lat": {
+              "type": "float64",
+              "evidence": "Key 'lat' at 0xa45bf0."
+            },
+            "lng": {
+              "type": "float64",
+              "evidence": "Key 'lng' at 0xa45c30."
+            },
+            "language": {
+              "type": "string",
+              "evidence": "Key 'language' at 0xa45c70."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa45bf0/0xa45c30/0xa45c70."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "LocationAddressResponse",
+        "fields": {},
+        "evidence": "algo_api.apiGetClosestAdressByCoordinates has InitAsync type Future<String> (0xa45bdc) and returns response.data after a FutureOr<String> test at 0xa45cdc. LocationAddressResponse is a string model."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
+      }
+    },
+    {
+      "operationId": "AppCurlGateway",
+      "method": "post",
+      "path": "/api/app-curl-gateway",
+      "tag": "Gateway",
+      "summary": "Proxy a partner API request through the application gateway",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "makeGatewayRequest",
+        "addr": "0x6feb60"
+      },
+      "evidence": "api_actions.makeGatewayRequest (0x6feb60) and pal_api._makeGatewayRequest (0x990338) post to /api/app-curl-gateway. Repository call sites build GatewayRequest objects with url/body/method/authenticated (e.g. mtis_repository 0x98ffcc). pal_api._getPartnerTicket/_getPartnerTicketExpired and migration_repository.getMigrationResults (0x9a7654)/unlinkAccount (0xa387dc) post GatewayRequest.toJson bodies to the same path directly on the authenticated Dio. Runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "url": {
+              "type": "string",
+              "evidence": "Key 'url' at 0x6febbc and GatewayRequest.toJson 0x99055c."
+            },
+            "body": {
+              "type": "string",
+              "evidence": "Key 'body' at 0x6febd0; callers pass a jsonEncode(...) result or an empty string."
+            },
+            "method": {
+              "type": "string",
+              "evidence": "Key 'method' at 0x6febe0; repository callers map HttpMethod enum to 'GET'/'POST'."
+            },
+            "authenticated": {
+              "type": "integer",
+              "evidence": "Key 'authenticated' at 0x6febf0; api_actions always writes 2, repository-built GatewayRequest writes 1."
+            }
+          },
+          "evidence": "Map literal in makeGatewayRequest 0x6febbc-0x6fec00 and GatewayRequest.toJson 0x99055c-0x990608."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "GatewayResponse",
+        "fields": {},
+        "open": true,
+        "evidence": "makeGatewayRequest returns Dio response.data; each caller decodes its own target shape (for example PartnerTicketResponse.fromJson), so only an open JSON object is established."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetNotifications",
+      "method": "get",
+      "path": "/api/notifications/{fcmToken}",
+      "tag": "Notifications",
+      "summary": "Fetch app notifications for an FCM token",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetNotifications",
+        "addr": "0x99e250"
+      },
+      "evidence": "api_actions.apiGetNotifications (0x99e250) awaits FirebaseMessaging.getToken() (0x99e288), interpolates the token after the literal 'api/notifications/' (0x99e2a8) and issues Dio.getUri (authenticated _dio) against https://mtis2.m-transportas.lt (0x99e2c8-0x99e300). Runtime probe on mtis2: GET -> 401.",
+      "request": {
+        "pathParams": [
+          {
+            "name": "fcmToken",
+            "type": "string",
+            "evidence": "The path segment is the Firebase Cloud Messaging token returned by FirebaseMessaging.getToken() at 0x99e288 and interpolated at 0x99e2a8."
+          }
+        ],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "NotificationsResponse",
+        "fields": {
+          "notifications": {
+            "type": "array<JuduNotification>",
+            "evidence": "NotificationsResponse.fromJson key 'notifications' at 0x99e3b8 (List? check) mapped with JuduNotification.fromJson at 0x99e500."
+          }
+        },
+        "nested": [
+          {
+            "model": "JuduNotification",
+            "fields": {
+              "imageUrl": {
+                "type": "string",
+                "evidence": "Key 'imageUrl' read at 0x99e544 (String? check)."
+              },
+              "clickUrl": {
+                "type": "string",
+                "evidence": "Key 'clickUrl' read at 0x99e5a0 (String? check)."
+              },
+              "dateTime": {
+                "type": "string",
+                "evidence": "Key 'dateTime' read at 0x99e600 (String check)."
+              },
+              "title": {
+                "type": "string",
+                "evidence": "Key 'title' read at 0x99e688 (String check)."
+              },
+              "body": {
+                "type": "string",
+                "evidence": "Key 'body' read at 0x99e6f8 (String check)."
+              }
+            },
+            "evidence": "JuduNotification.fromJson parses each element of NotificationsResponse.notifications."
+          }
+        ],
+        "evidence": "api_actions.apiGetNotifications decodes the reply with NotificationsResponse.fromJson."
+      },
+      "runtime": {
+        "probe": "GET -> 401"
+      }
+    },
+    {
+      "operationId": "DetectPhoneNumber",
+      "method": "get",
+      "path": "/api/partner/user/PhoneNumberDetect",
+      "tag": "User",
+      "summary": "Detect the current user's phone number via MTIS",
+      "auth": "unknown",
+      "host": "http://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiDetectNumber",
+        "addr": "0x990660"
+      },
+      "evidence": "api_actions.apiDetectNumber (0x990660) calls Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect') (0x990684-0x990694) and Dio.getUri on the authenticated ApiClient._dio (LoadStaticField 0x17dc, 0x99069c), so the client attaches 'Authorization: Bearer <token>' when a token is stored. An unauthenticated GET returned 400 JSON userPhoneDetectFailed rather than 401, so the server-side auth requirement is not proven and @useAuth is not claimed.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "PhoneDetectResponse",
+        "fields": {
+          "mobileToken": {
+            "type": "string",
+            "evidence": "Response key 'mobileToken' read at 0x990714."
+          }
+        },
+        "evidence": "api_actions.apiDetectNumber reads response key 'mobileToken' directly from the decoded map."
+      },
+      "runtime": {
+        "probe": "GET -> 400 JSON userPhoneDetectFailed (route exists; no auth challenge observed)"
+      }
+    },
+    {
+      "operationId": "GetUserConfig",
+      "method": "post",
+      "path": "/api/judu/user/config",
+      "tag": "User",
+      "summary": "Fetch MTIS user configuration",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getUserConfig",
+        "addr": "0xa39cc8"
+      },
+      "evidence": "algo_api.dart getUserConfig (0xa39cc8) posts {deviceId, locale} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "deviceId": {
+              "type": "string",
+              "evidence": "Key 'deviceId' at 0xa39d00."
+            },
+            "locale": {
+              "type": "string",
+              "evidence": "Key 'locale' at 0xa39d44."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa39d00/0xa39d44."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "UserConfig",
+        "fields": {
+          "phoneNumbers": {
+            "type": "array<PhoneNumberModel>",
+            "evidence": "UserConfig.fromJson key 'phoneNumbers' at 0xa39e74 (List? check) mapped with PhoneNumberModel.fromJson."
+          },
+          "serviceSettings": {
+            "type": "ServiceSettings",
+            "evidence": "Key 'serviceSettings' at 0xa39f7c (Map check) passed to ServiceSettings.fromJson at 0xa39fb4."
+          }
+        },
+        "nested": [
+          {
+            "model": "PhoneNumberModel",
+            "fields": {
+              "id": {
+                "type": "float64",
+                "evidence": "Key 'id' is checked as num at 0xa3a130 and converted to int at 0xa3a15c."
+              },
+              "phoneNumber": {
+                "type": "string",
+                "evidence": "Key 'phoneNumber' read at 0xa3a180 (String check)."
+              },
+              "phoneNumberType": {
+                "type": "string | integer",
+                "evidence": "PhoneNumberType.fromJson compares both a String field (0xa3a2f4) and an int field (0xa3a320), so the wire value may be either."
+              }
+            },
+            "evidence": "PhoneNumberModel.fromJson parses each element of UserConfig.phoneNumbers."
+          },
+          {
+            "model": "ServiceSettings",
+            "fields": {
+              "boatSeasonClosed": {
+                "type": "integer",
+                "evidence": "Key 'boatSeasonClosed' is compared to Smi 1 at 0xa3a040; the client stores the derived bool locally."
+              }
+            },
+            "evidence": "ServiceSettings.fromJson parses UserConfig.serviceSettings."
+          }
+        ],
+        "evidence": "algo_api.getUserConfig has InitAsync type Future<UserConfig> (0xa39ce4) and calls UserConfig.fromJson at 0xa39e34."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetParkingFare",
+      "method": "post",
+      "path": "/api/judu/parking/fare",
+      "tag": "Mobility",
+      "summary": "Fetch the parking fare for a zone and vehicle",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getParkingFareInfo",
+        "addr": "0xa645e4"
+      },
+      "evidence": "algo_api.dart getParkingFareInfo (0xa645e4) posts {zoneId, autoNumber, vehicleTypeId} directly to https://mtis2.m-transportas.lt/api/judu/parking/fare. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "zoneId": {
+              "type": "integer",
+              "evidence": "Key 'zoneId' at 0xa64628; value is BoxInt64."
+            },
+            "autoNumber": {
+              "type": "string",
+              "evidence": "Key 'autoNumber' at 0xa64650."
+            },
+            "vehicleTypeId": {
+              "type": "integer",
+              "evidence": "Key 'vehicleTypeId' at 0xa64664; value is BoxInt64."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa64628-0xa64664."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "ParkingFareInfo",
+        "fields": {
+          "fareStructure": {
+            "type": "Record<unknown>",
+            "evidence": "ParkingFareInfo.fromJson key 'fareStructure' at 0xa64794 (Map<String, dynamic> check)."
+          },
+          "accountingIntervalMinutes": {
+            "type": "integer",
+            "evidence": "Key 'accountingIntervalMinutes' at 0xa647d4 (int check)."
+          },
+          "type": {
+            "type": "integer",
+            "evidence": "Key 'type' at 0xa64830 (int check)."
+          },
+          "fares": {
+            "type": "array<ParkingFare>",
+            "evidence": "Key 'fares' at 0xa648a0 (List check) mapped with ParkingFare.fromJson."
+          }
+        },
+        "nested": [
+          {
+            "model": "ParkingFare",
+            "fields": {
+              "durationMinutes": {
+                "type": "integer",
+                "evidence": "Key 'durationMinutes' read at 0xa64a34 (int? check)."
+              },
+              "ratePerInterval": {
+                "type": "float64",
+                "evidence": "Key 'ratePerInterval' read at 0xa64a90 (num check)."
+              },
+              "pricePerHour": {
+                "type": "float64",
+                "evidence": "Key 'pricePerHour' read at 0xa64b18 (num check)."
+              }
+            },
+            "evidence": "ParkingFare.fromJson parses each element of ParkingFareInfo.fares."
+          }
+        ],
+        "evidence": "algo_api.getParkingFareInfo has InitAsync type Future<ParkingFareInfo> (0xa6460c)."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetCompanyData",
+      "method": "get",
+      "path": "/api-xml/",
+      "tag": "User",
+      "summary": "Look up Lithuanian company details by company code",
+      "auth": "none",
+      "host": "https://rekvizitai.vz.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getCompanyData",
+        "addr": "0xb964a0"
+      },
+      "evidence": "algo_api.getCompanyData (0xb964a0) inserts the query keys apiKey (hardcoded, redacted), clientId '1', method 'companyDetails' and code at 0xb964d8-0xb96528, then calls Uri._makeHttpUri('https', 'rekvizitai.vz.lt', 'api-xml/', <the query map>) at 0xb96540-0xb96554 and Dio.getUri on the unauthenticated ApiClient._publicDio (LoadStaticField 0x17e0 at 0xb9655c). registration_legal_page's company-code lookup closure (0xb9645c) passes the code typed by the user. The response is parsed as XML by XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb965fc).",
+      "request": {
+        "pathParams": [],
+        "query": [
+          {
+            "name": "apiKey",
+            "type": "string",
+            "evidence": "Key 'apiKey' inserted at 0xb964d8 with a hardcoded literal credential, redacted here."
+          },
+          {
+            "name": "clientId",
+            "type": "string",
+            "evidence": "Key 'clientId' inserted at 0xb964f0 with constant '1'."
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "evidence": "Key 'method' inserted at 0xb96508 with constant 'companyDetails'."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "evidence": "Key 'code' inserted at 0xb9651c from the company-code argument supplied by the registration page closure 0xb9645c."
+          }
+        ],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "CompanyData",
+        "fields": {
+          "country": {
+            "type": "string",
+            "evidence": "XML tag 'country' looked up by CompanyData._find at 0xb9665c."
+          },
+          "code": {
+            "type": "string",
+            "evidence": "XML tag 'code' looked up at 0xb96680."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "XML tag 'title' looked up at 0xb9668c."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "XML tag 'address' looked up at 0xb96698."
+          },
+          "postCode": {
+            "type": "string",
+            "evidence": "XML tag 'postCode' looked up at 0xb966a8."
+          },
+          "email": {
+            "type": "string",
+            "evidence": "XML tag 'email' looked up at 0xb966b8."
+          },
+          "pvmCode": {
+            "type": "string",
+            "evidence": "XML tag 'pvmCode' looked up at 0xb966c8."
+          },
+          "mobile": {
+            "type": "string",
+            "evidence": "XML tag 'mobile' looked up at 0xb966d8 and spaces removed at 0xb966f4."
+          },
+          "city": {
+            "type": "string",
+            "evidence": "XML tag 'city' looked up at 0xb966fc."
+          },
+          "street": {
+            "type": "string",
+            "evidence": "XML tag 'street' looked up at 0xb9670c."
+          },
+          "houseNo": {
+            "type": "string",
+            "evidence": "XML tag 'houseNo' looked up at 0xb96720."
+          }
+        },
+        "evidence": "algo_api.getCompanyData has InitAsync type Future<CompanyData?> (0xb964c0); the body is parsed with XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb96638)."
+      },
+      "runtime": {
+        "probe": "GET /api-xml/ without query parameters -> 404 HTML; OPTIONS -> 404 HTML (the route demands the hardcoded apiKey/clientId parameters, so no credentialed probe was made)"
+      }
+    },
+    {
+      "operationId": "GetMapStyle",
+      "method": "get",
+      "path": "/styles/bright/style.json",
+      "tag": "Mobility",
+      "summary": "Fetch the vector map style document",
+      "auth": "none",
+      "host": "https://maps.judu.lt",
+      "source": {
+        "file": "package:judu/main.dart",
+        "symbol": "MapStyleProvider closure",
+        "addr": "0xbf472c"
+      },
+      "evidence": "main.dart's MapStyleProvider closure (0xbf472c) builds flutter_map_vector_tiles StyleReader(url: 'https://maps.judu.lt/styles/bright/style.json', headers: const {}, ...) at 0xbf474c-0xbf4764. StyleReader.read (0xbf4e1c) performs the fetch through package:http (_Loader._fetch 0xbf6c04 -> BaseClient._sendUnstreamed), i.e. a GET with no Authorization header. The body is a Mapbox GL style document that points at further https://maps.judu.lt assets (data/lithuania.json source, sprite, glyphs).",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "MapStyleDocument",
+        "fields": {
+          "version": {
+            "type": "integer | string",
+            "evidence": "Key 'version' read by ThemeReader at 0xbf9cb4 without a type check; the served Mapbox style uses numeric 8."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read by StyleReader at 0xbf5e88."
+          },
+          "center": {
+            "type": "array<float64>",
+            "evidence": "Key 'center' read by StyleReader at 0xbf5adc and checked as a List of nums at 0xbf5b8c."
+          },
+          "zoom": {
+            "type": "float64",
+            "evidence": "Key 'zoom' read by StyleReader at 0xbf5dc8 and checked as num? at 0xbf5e08."
+          },
+          "modified": {
+            "type": "string",
+            "evidence": "Key 'modified' read by ThemeReader at 0xbf9d18 and interpolated with a default empty string."
+          },
+          "sprite": {
+            "type": "string",
+            "evidence": "Key 'sprite' read by StyleReader at 0xbf59a8."
+          },
+          "sources": {
+            "type": "Record<unknown>",
+            "evidence": "Key 'sources' read by StyleReader at 0xbf4f58."
+          },
+          "layers": {
+            "type": "array<Record<unknown>>",
+            "evidence": "Key 'layers' read by ThemeReader at 0xbf9d84; layer-level keys remain open."
+          }
+        },
+        "evidence": "MapStyleDocument fields are read by the bundled flutter_map_vector_tiles style/theme readers."
+      },
+      "runtime": {
+        "probe": "GET -> 200 application/json"
+      }
+    }
+  ],
+  "notes": [
+    "Unresolved dynamic URL: parking_zones_service._fetchParkingZonesFromUrl (0xbbd784) parses a URL that comes from the api/partner/parking/config response (getUpdatedZonesData 0xbbb8bc reads a per-zone field and calls ParkingZonesService.getParkingZones with it, 0xbbbdd4-0xbbbe08). The host and path are server-controlled, so no static endpoint is claimed.",
+    "Unresolved dynamic URLs: the map style document served by maps.judu.lt references https://maps.judu.lt/data/lithuania.json, /styles/bright/sprite and /fonts/{fontstack}/{range}.pbf. These are data in the style document, not client string literals, so they are not catalogued as operations.",
+    "Out of scope: Firebase SDK endpoints (FirebaseOptions databaseURL https://sisp-m-transportas.firebaseio.com, storage bucket sisp-m-transportas.appspot.com, FCM and Analytics transports) are managed inside the Firebase plugins and are not app-level routes.",
+    "Gateway target host resolution is server-side and unknown; see evidence/gateway-operations.json."
+  ],
+  "channels": [
+    {
+      "name": "LiveVehiclePositions",
+      "protocol": "websocket",
+      "url": "wss://avl.judu.lt:5001/ws/vehicles",
+      "tag": "Realtime",
+      "source": {
+        "file": "package:judu/logic/services/bus_websocket_service.dart",
+        "symbol": "BusWebSocketService"
+      },
+      "evidence": "bus_websocket_service.dart connect (0x6ebe84) parses the literal 'wss://avl.judu.lt:5001/ws/vehicles' at 0x6ebee4 and calls AdapterWebSocketChannel.connect at 0x6ebef8 with one positional argument, so no headers or credentials are attached. LiveBusLocationProvider sends a JSON subscribe text frame after connecting and _handleMessage accepts only binary frames, which it decodes as protobuf Envelope. The socket is opened on demand by LiveBusLocationProvider (locators 0x7130e4 constructs the service).",
+      "messages": {
+        "kind": "protobuf",
+        "evidence": "Generated message classes in package:judu/logic/data_models/protos/realtime.pb.dart. Field numbers and names are read from each class's BuilderInfo initializer: Envelope._i 0xab6ce0, SnapshotMessage._i 0xab7018, ControlMessage._i 0xab6f58, VehicleSnapshot._i 0xab7164. Scalar kinds are taken from the generated accessor used by app code ($_getIZ for int, $_getSZ for String, $_getI64 for Int64) and from the BuilderInfo registration method (aI, aOS, aInt64, aOM, pPM).",
+        "framing": {
+          "clientToServer": {
+            "encoding": "text",
+            "format": "json",
+            "evidence": "BusWebSocketService.sendSubscribe (0x6eb2c0) builds a map, encodes it with jsonEncode at 0x6eb93c and writes it to the WebSocket sink at 0x6eb948."
+          },
+          "serverToClient": {
+            "encoding": "binary",
+            "format": "protobuf",
+            "evidence": "_handleMessage (0x6f14c0) logs '[LiveBus] Received non-binary message: ' (0x6f1594) for text frames and parses binary payloads with Envelope.fromBuffer (0x6f15e0). Parse failures are logged as '[LiveBus] Error parsing message: ' (0x6f17f4)."
+          }
+        },
+        "clientMessages": [
+          {
+            "name": "Subscribe",
+            "encoding": "json",
+            "evidence": "sendSubscribe 0x6eb2c0-0x6eb948; invoked by LiveBusLocationProvider._sendSubscribe (0x6eb134) after the socket connects.",
+            "fields": {
+              "type": {
+                "type": "string",
+                "constant": "subscribe",
+                "evidence": "Keys 'type'/'subscribe' inserted at 0x6eb46c/0x6eb484."
+              },
+              "viewport": {
+                "type": "object",
+                "evidence": "Map inserted under key 'viewport' at 0x6eb6ec; literal is typed Map<String, num> at 0x6eb6d4.",
+                "fields": {
+                  "minLat": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb4a0; value boxed as a double."
+                  },
+                  "maxLat": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb510; value boxed as a double."
+                  },
+                  "minLon": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb578; value boxed as a double."
+                  },
+                  "maxLon": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb5e4; value boxed as a double."
+                  },
+                  "zoom": {
+                    "type": "integer",
+                    "evidence": "Key at 0x6eb64c; the client rounds the camera zoom with round() at 0x6eb664 before encoding, so the field is an integer."
+                  }
+                }
+              },
+              "routefilter": {
+                "type": "array<object>",
+                "optional": true,
+                "evidence": "Key 'routefilter' at 0x6eb90c; value is a growable List<Map<String, String>> (type argument at 0x6eb720). The key is omitted when the caller supplies no route filters (null check at 0x6eb718 jumps straight to jsonEncode).",
+                "itemFields": {
+                  "route": {
+                    "type": "string",
+                    "evidence": "Key 'route' at 0x6eb82c."
+                  },
+                  "side": {
+                    "type": "string",
+                    "evidence": "Key 'side' at 0x6eb848."
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "serverMessages": [
+          {
+            "name": "Envelope",
+            "evidence": "Envelope._i 0xab6ce0; parsed by Envelope.fromBuffer at 0x6f15e0 and dispatched with whichPayload at 0x6f15ec.",
+            "oneof": "payload",
+            "oneofEvidence": "Envelope_Payload is a 3-entry enum mapping (0x6f2520); only a control or snapshot payload is handled, an empty payload logs '[LiveBus] Empty envelope received' (0x6f17c0).",
+            "fields": [
+              {
+                "number": 1,
+                "name": "protocolVersion",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab6d88; exact integer declaration (int32/sint32/uint32) is not proven."
+              },
+              {
+                "number": 2,
+                "name": "serverTimestampMs",
+                "type": "int64",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aInt64 at 0xab6d9c; read as Int64 via $_getI64 at 0x6f1644 and compared with the last accepted timestamp."
+              },
+              {
+                "number": 3,
+                "name": "control",
+                "type": "ControlMessage",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOM<ControlMessage> at 0xab6dd0; Envelope.control getter at 0x6f2498, decoded into BusWsControl at 0x6f1604."
+              },
+              {
+                "number": 4,
+                "name": "snapshot",
+                "type": "SnapshotMessage",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOM<SnapshotMessage> at 0xab6e04; Envelope.snapshot getter at 0x6f1848, decoded into BusWsSnapshot at 0x6f1780."
+              }
+            ]
+          },
+          {
+            "name": "SnapshotMessage",
+            "evidence": "SnapshotMessage._i 0xab7018.",
+            "fields": [
+              {
+                "number": 1,
+                "name": "vehicles",
+                "type": "repeated VehicleSnapshot",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo pPM<VehicleSnapshot> at 0xab7088; read through SnapshotMessage.vehicles at 0x718e78 (LiveBusLocationProvider 0x713fe8)."
+              }
+            ]
+          },
+          {
+            "name": "ControlMessage",
+            "evidence": "ControlMessage._i 0xab6f58; wrapped in BusWsControl at 0x6f1604.",
+            "fields": [
+              {
+                "number": 1,
+                "name": "type",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab6fa4; getter uses $_getSZ(0) at 0x713f38."
+              },
+              {
+                "number": 2,
+                "name": "message",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab6fb4; getter uses $_getSZ(1) at 0x713e4c."
+              }
+            ]
+          },
+          {
+            "name": "VehicleSnapshot",
+            "evidence": "VehicleSnapshot._i 0xab7164; elements of SnapshotMessage.vehicles, read by LiveBusLocationProvider (0x714110-0x714160) and GetRoutesRequest.fromVehicleSnapshot (0x718de4).",
+            "fields": [
+              {
+                "number": 1,
+                "name": "vehicleId",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab71c4; read with $_getIZ(0) at 0x714118 and used as the live-vehicle key."
+              },
+              {
+                "number": 2,
+                "name": "transportType",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab71d8; read with $_getSZ(1) at 0x718e28 and passed to BusType.fromSnapshot."
+              },
+              {
+                "number": 3,
+                "name": "route",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab71ec; read with $_getSZ(2) at 0x718e08."
+              },
+              {
+                "number": 4,
+                "name": "latitudeE6",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab7204; read with $_getIZ(3) at 0x714128 and divided by 1e6 at 0x714130, so the unit is micro-degrees."
+              },
+              {
+                "number": 5,
+                "name": "longitudeE6",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab721c; read with $_getIZ(4) at 0x714144 and divided by 1e6 at 0x71414c."
+              },
+              {
+                "number": 6,
+                "name": "heading",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab7234; no read of this field was located in the reachable app code, so its unit is unknown."
+              },
+              {
+                "number": 7,
+                "name": "side",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab7248; read with $_getSZ(6) at 0x718e18."
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "No client unsubscribe message was found: the only message type literal in the live-bus service is 'subscribe'.",
+          "The WebSocket handshake is opened with a single Uri argument, so the client sends no Authorization header on this channel."
+        ]
+      }
+    }
+  ]
+}

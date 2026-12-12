@@ -1,0 +1,34 @@
+{
+  "package": "com.judu",
+  "versionName": "1.10.0",
+  "versionCode": 148,
+  "minSdk": 32,
+  "targetSdk": 36,
+  "installedSplitTypes": ["base", "config.arm64_v8a", "config.en", "config.lt", "config.ru", "config.xxhdpi"],
+  "hashes": {
+    "base.apk": "2ea9b9bef17f1a84207a70b216acdf745b2c3ea7a56137255562aa50363e96b4",
+    "split_config.arm64_v8a.apk": "8599b6a52f5b010ecb968791bb733d67285adb7770fd957d0400b10f84f3b095",
+    "libapp.so": "69774ba782af6cf0fc1c9fc2942b1d66c62ac97f65cfbfe450676f07215d08e4"
+  },
+  "runtime": {
+    "dartVersion": "3.13.4",
+    "flutterTarget": "android arm64",
+    "snapshotFlags": [
+      "product",
+      "no-asan",
+      "no-msan",
+      "no-tsan",
+      "no-shared_data",
+      "no-code_comments",
+      "no-dwarf_stack_traces",
+      "arm64",
+      "android",
+      "compressed-pointers"
+    ],
+    "snapshotHash": "0451907c2eaa8467e848c0067bfe8ed4"
+  },
+  "sources": {
+    "httpBase": "https://core.judu.lt",
+    "websocket": "wss://avl.judu.lt:5001/ws/vehicles"
+  }
+}

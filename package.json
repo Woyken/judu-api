@@ -1,0 +1,19 @@
+{
+  "name": "judu-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-backed description of the JUDU 1.10.0 Android client's HTTP and WebSocket behavior",
+  "scripts": {
+    "build": "tsp compile .",
+    "check": "npm run build && node scripts/check.mjs",
+    "format": "tsp format **/*.tsp"
+  },
+  "devDependencies": {
+    "@typespec/compiler": "1.19.0",
+    "@typespec/http": "1.19.0",
+    "@typespec/openapi": "1.19.0",
+    "@typespec/openapi3": "1.19.0",
+    "yaml": "2.9.1"
+  }
+}
