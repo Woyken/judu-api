@@ -75,4 +75,4 @@ URL and parses the body into `ParsedResponse.fromJson`; the models live in
 - `Info`: `serviceAgreementVersion` float64, `serviceAgreement` string,
   `infoVersion` float64, `infoNumber` string, `websiteVersion` float64,
   `website` string.
-- `Owner`: `id` float64, `name` string, `locations` `Location[]`.
+- `Owner`: `id` float64, `name` string, `locations` `integer[]` (location ids; `_$OwnerFromJson` maps with `TypeArguments: <int>` at 0xbcb708 and `toInt()` at 0xbcb7ac).

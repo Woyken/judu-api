@@ -234,8 +234,8 @@ op GetStopSchedule(@body body?: GetStopScheduleRequest): ScheduleItem[];
     evidence: "Body keys tripId/serviceDate at 0x988834/0x988848; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the trip id and service date. The response is a list decoded element-wise by TripScheduleItem.fromJson.")
-op GetTripSchedule(@body body?: GetTripScheduleRequest): TripScheduleItem[];
+@doc("Request body contains the trip id and service date. The response object carries a stops list decoded element-wise by TripScheduleItem.fromJson.")
+op GetTripSchedule(@body body?: GetTripScheduleRequest): TripScheduleResponse;
 
 @route("/api-algo/get-location-address")
 @post

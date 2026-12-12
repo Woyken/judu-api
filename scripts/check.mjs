@@ -369,17 +369,26 @@ for (const target of targets) {
   assert.ok(responseKinds.includes(target.response.kind), `${target.id}: invalid response kind`);
   assert.ok(target.response.model, `${target.id}: missing response model`);
   assert.ok(target.response.evidence, `${target.id}: missing response evidence`);
+  assert.ok(target.repositoryReturn, `${target.id}: missing repository return type`);
   if (!builtinResponses.has(target.response.model)) {
     assert.ok(responseModels[target.response.model], `${target.id}: response model ${target.response.model} is not declared`);
   }
+  assert.ok(gatewayDoc.includes(`| ${target.id} |`), `${target.id}: missing response row in GATEWAY.md`);
+  assert.ok(
+    gatewayDoc.includes(`\`${target.response.model}\``),
+    `${target.id}: response model ${target.response.model} is not referenced in GATEWAY.md`,
+  );
 }
 for (const [name, model] of Object.entries(responseModels)) {
   assert.ok(model.evidence, `gateway response model ${name}: missing evidence`);
-  for (const [fieldName, field] of Object.entries(model.fields ?? {})) {
+  const fields = Object.entries(model.fields ?? {});
+  if (!model.open) assert.ok(fields.length > 0, `gateway response model ${name}: no fields traced`);
+  for (const [fieldName, field] of fields) {
     assert.ok(field.type, `gateway response model ${name}.${fieldName}: missing type`);
     assert.notEqual(field.type, "unknown", `gateway response model ${name}.${fieldName}: type is unknown`);
     assert.ok(field.evidence, `gateway response model ${name}.${fieldName}: missing evidence`);
   }
+  assert.ok(gatewayDoc.includes(`### \`${name}\``), `gateway response model ${name}: missing section in GATEWAY.md`);
 }
 
 const messageCount = channels.reduce((total, channel) => total + (channel.messages?.serverMessages?.length ?? 0), 0);

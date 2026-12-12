@@ -1969,6 +1969,10 @@
           "route": {
             "type": "SingleRouteDetails",
             "evidence": "Response key 'route' read at 0x9872c8 (Map check)."
+          },
+          "positions": {
+            "type": "array<Record<unknown>>",
+            "evidence": "Top-level key 'positions' read at 0x9875b8; List check at 0x987624, cast to List<Map> at 0x987650; element keys are not read."
           }
         },
         "nested": [
@@ -1997,7 +2001,7 @@
             "evidence": "SingleRouteProvider's stops closure reads id as a String and parses it to int at 0x9879ac-0x987a04."
           }
         ],
-        "evidence": "algo_api.apiGetSingleRoute has InitAsync type Future<Map> (0x98772c) and returns response.data without a generated model; SingleRouteProvider.loadRoute reads only route/shape_encoded/stops."
+        "evidence": "algo_api.apiGetSingleRoute returns response.data without a generated model; SingleRouteProvider.loadRoute reads route, route.shape_encoded, route.stops and the top-level positions list."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
@@ -2119,35 +2123,47 @@
         }
       },
       "response": {
-        "kind": "array",
-        "model": "TripScheduleItem",
+        "kind": "model",
+        "model": "TripScheduleResponse",
         "fields": {
-          "stopId": {
-            "type": "integer | string",
-            "evidence": "Key 'stopId' read at 0x988a18; the client calls toString() then int.parse at 0x988a60, so the wire value may be an integer or numeric string."
-          },
-          "departure": {
-            "type": "string",
-            "evidence": "Key 'departure' read at 0x988a7c (String check)."
-          },
-          "name": {
-            "type": "string",
-            "evidence": "Key 'name' read at 0x988adc (String check)."
-          },
-          "scheduledDeparture": {
-            "type": "string",
-            "evidence": "Key 'scheduledDeparture' read at 0x988b30 (String check)."
-          },
-          "realtime": {
-            "type": "boolean",
-            "evidence": "Key 'realtime' read at 0x988b90 (bool check)."
-          },
-          "status": {
-            "type": "string",
-            "evidence": "Key 'status' read at 0x988be8; canceled is derived client-side at 0x988c0c."
+          "stops": {
+            "type": "array<TripScheduleItem>",
+            "evidence": "Key 'stops' read as a List at 0x9888d0/0x988910 and mapped with TripScheduleItem.fromJson at 0x9889d4."
           }
         },
-        "evidence": "algo_api.apiGetTripSchedule has InitAsync type Future<List<TripScheduleItem>> (0x98881c) and maps elements with TripScheduleItem.fromJson at 0x9889d4."
+        "nested": [
+          {
+            "model": "TripScheduleItem",
+            "fields": {
+              "stopId": {
+                "type": "integer | string",
+                "evidence": "Key 'stopId' read at 0x988a18; the client calls toString() then int.parse at 0x988a60, so the wire value may be an integer or numeric string."
+              },
+              "departure": {
+                "type": "string",
+                "evidence": "Key 'departure' read at 0x988a7c (String check)."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Key 'name' read at 0x988adc (String check)."
+              },
+              "scheduledDeparture": {
+                "type": "string",
+                "evidence": "Key 'scheduledDeparture' read at 0x988b30 (String check)."
+              },
+              "realtime": {
+                "type": "boolean",
+                "evidence": "Key 'realtime' read at 0x988b90 (bool check)."
+              },
+              "status": {
+                "type": "string",
+                "evidence": "Key 'status' read at 0x988be8; canceled is derived client-side at 0x988c0c."
+              }
+            },
+            "evidence": "TripScheduleItem.fromJson parses each stops element."
+          }
+        ],
+        "evidence": "apiGetTripSchedule casts response.data to Map at 0x9888b4, reads key stops at 0x9888d0 and maps each element with TripScheduleItem.fromJson at 0x9889d4."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
@@ -2408,8 +2424,8 @@
             "model": "PhoneNumberModel",
             "fields": {
               "id": {
-                "type": "integer",
-                "evidence": "Key 'id' is checked as num at 0xa3a130 and converted to int at 0xa204."
+                "type": "float64",
+                "evidence": "Key 'id' is checked as num at 0xa3a130 and converted to int at 0xa3a15c."
               },
               "phoneNumber": {
                 "type": "string",
@@ -2647,12 +2663,24 @@
         "model": "MapStyleDocument",
         "fields": {
           "version": {
-            "type": "string",
-            "evidence": "Key 'version' read by ThemeReader at 0xbf9cb4."
+            "type": "integer | string",
+            "evidence": "Key 'version' read by ThemeReader at 0xbf9cb4 without a type check; the served Mapbox style uses numeric 8."
           },
           "name": {
             "type": "string",
             "evidence": "Key 'name' read by StyleReader at 0xbf5e88."
+          },
+          "center": {
+            "type": "array<float64>",
+            "evidence": "Key 'center' read by StyleReader at 0xbf5adc and checked as a List of nums at 0xbf5b8c."
+          },
+          "zoom": {
+            "type": "float64",
+            "evidence": "Key 'zoom' read by StyleReader at 0xbf5dc8 and checked as num? at 0xbf5e08."
+          },
+          "modified": {
+            "type": "string",
+            "evidence": "Key 'modified' read by ThemeReader at 0xbf9d18 and interpolated with a default empty string."
           },
           "sprite": {
             "type": "string",
@@ -2664,7 +2692,7 @@
           },
           "layers": {
             "type": "array<Record<unknown>>",
-            "evidence": "Key 'layers' read by ThemeReader at 0xbf9d84."
+            "evidence": "Key 'layers' read by ThemeReader at 0xbf9d84; layer-level keys remain open."
           }
         },
         "evidence": "MapStyleDocument fields are read by the bundled flutter_map_vector_tiles style/theme readers."

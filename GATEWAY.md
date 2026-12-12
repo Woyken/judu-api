@@ -92,38 +92,38 @@ Unauthenticated `OPTIONS /api/app-curl-gateway` returns
 
 ## Response shapes
 
-The client repository return types and model consumers establish these proxied
-response shapes. They are not direct OpenAPI responses.
+The wire body is what the gateway forwards back to the client. The repository
+return is the client-side unwrapped value where the repository reads a named key.
 
-| Target | Response |
-| --- | --- |
-| ReactivateTicket | map `GatewayResponse` |
-| TicketsHistory | array `TicketOrder` |
-| ParkingsHistory | array `ParkingOrder` |
-| GetPartnerUserConfig | map `GatewayResponse` |
-| GetTransferTicketsList | array `TransferableTicket` |
-| StartParking | map `GatewayResponse` |
-| ActivateTicket | map `GatewayResponse` |
-| PurchaseTicket | map `GatewayResponse` |
-| AddBankCard | scalar `String` |
-| SendPin | void `void` |
-| ConfirmPin | model `PhoneLinkageStatus` |
-| TransferTickets | void `void` |
-| StopParking | map `GatewayResponse` |
-| GetActiveParkings | array `ActiveParking` |
-| UpdateFcmDevice | void `void` |
-| DeleteAccount | void `void` |
-| RemoveBankCard | void `void` |
-| GetParkingPrice | scalar `float64` |
-| ParkingHistoryInvoice | binary `bytes` |
-| TicketHistoryInvoice | binary `bytes` |
-| VerifyPhoneNumberHHE | model `VerifyPhoneResponse` |
-| GetExpiredTickets | array `ClosedTicket` |
-| GetTickets | model `PartnerTicketResponse` |
-| GetTicketProducts | model `TicketsAndDiscountsResponse` |
-| GetParkingConfig | array `ParkingConfig` |
-| GetMigrationResults | map `GatewayResponse` |
-| UnlinkLegacyAccount | void `void` |
+| Target | Wire body | Repository return |
+| --- | --- | --- |
+| ReactivateTicket | map `GatewayResponse` | `Map<String, dynamic>` |
+| TicketsHistory | model `TicketsHistoryResponse` | `List<TicketOrder>` |
+| ParkingsHistory | model `ParkingsHistoryResponse` | `List<ParkingOrder>` |
+| GetPartnerUserConfig | model `PartnerUserConfigResponse` | `Map<String, dynamic>` |
+| GetTransferTicketsList | model `TransferTicketsListResponse` | `List<TransferableTicket>` |
+| StartParking | model `ActiveParking` | `ActiveParking` |
+| ActivateTicket | map `GatewayResponse` | `Map<String, dynamic>` |
+| PurchaseTicket | map `GatewayResponse` | `Map<String, dynamic>` |
+| AddBankCard | model `AddBankCardResponse` | `String` |
+| SendPin | void `void` | `void` |
+| ConfirmPin | model `PhoneLinkageStatus` | `PhoneLinkageStatus` |
+| TransferTickets | void `void` | `void` |
+| StopParking | model `ActiveParking` | `ActiveParking` |
+| GetActiveParkings | model `ActiveParkingsResponse` | `({DateTime dateTime, List<ActiveParking> parkings})` |
+| UpdateFcmDevice | void `void` | `void` |
+| DeleteAccount | void `void` | `void` |
+| RemoveBankCard | void `void` | `void` |
+| GetParkingPrice | model `ParkingPriceResponse` | `double` |
+| ParkingHistoryInvoice | binary `bytes` | `Uint8List` |
+| TicketHistoryInvoice | binary `bytes` | `Uint8List` |
+| VerifyPhoneNumberHHE | model `VerifyPhoneResponse` | `VerifyPhoneResponse` |
+| GetExpiredTickets | model `PartnerTicketExpiredResponse` | `List<ClosedTicket>` |
+| GetTickets | model `PartnerTicketResponse` | `PartnerTicketResponse` |
+| GetTicketProducts | model `TicketsAndDiscountsResponse` | `TicketsAndDiscountsResponse?` |
+| GetParkingConfig | model `ParsedResponse` | `List<ParkingConfig>?` |
+| GetMigrationResults | model `PartnerTicketResponse` | `MigrationResults` |
+| UnlinkLegacyAccount | void `void` | `void` |
 
 ### `TicketOrder`
 
@@ -264,9 +264,20 @@ Fields read by TicketsAndDiscountsResponse.fromJson/fromMap in the client model.
 
 ### `Product`
 
-Product is an open object in the client model; no named field set was traced.
+Product.fromJson at 0x99daa0; invoked for TicketsAndDiscountsResponse.products at 0x99da88.
 
-Open object; no named fields traced.
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | integer | Key 'id' checked as int at 0x99db08. |
+| `discountTypeId` | integer | Key 'discountTypeId' checked as int at 0x99db64. |
+| `price` | float64 | Key 'price' checked as num at 0x99dbc0. |
+| `maxLimit` | integer | Key 'maxLimit' checked as int at 0x99dc4c. |
+| `juduAppTitle_LT` | string | Key 'juduAppTitle_LT' checked as String? at 0x99dcac. |
+| `juduAppSubTitle_LT` | string | Key 'juduAppSubTitle_LT' checked as String? at 0x99dd0c. |
+| `juduAppTitle_EN` | string | Key 'juduAppTitle_EN' checked as String? at 0x99dd6c. |
+| `juduAppSubTitle_EN` | string | Key 'juduAppSubTitle_EN' checked as String? at 0x99ddcc. |
+| `validFrom` | string | Key 'validFrom' checked as String and parsed with DateTime.parse at 0x99de6c. |
+| `validTo` | string | Key 'validTo' checked as String and parsed with DateTime.parse at 0x99df0c. |
 
 ### `ProductGroup`
 
@@ -321,5 +332,88 @@ Fields read by ParkingConfig.fromJson/fromMap in the client model.
 | `orderInitializationType` | integer | Key 'orderInitializationType' read with int check in ParkingConfig. |
 | `payTimeLimit` | integer | Key 'payTimeLimit' read with int check in ParkingConfig. |
 | `price` | float64 | Key 'price' read with num check in ParkingConfig. |
-| `isOpenLot` | boolean | Key 'isOpenLot' read with bool check in ParkingConfig. |
+| `isOpenLot` | boolean | Value compared against true at 0xba3124-0xba316c; no IsType_bool check. |
+
+### `TicketsHistoryResponse`
+
+gatewayTicketsHistory reads key ticketOrders at 0x96fc70.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `ticketOrders` | array<TicketOrder> | Key 'ticketOrders' read as a List at 0x96fc70. |
+
+### `ParkingsHistoryResponse`
+
+gatewayParkingsHistory reads key parkings at 0x970b64.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `parkings` | array<ParkingOrder> | Key 'parkings' read as a List at 0x970b64. |
+
+### `TransferTicketsListResponse`
+
+gatewayGetTransferTicketsList reads key tickets at 0x9a8b7c.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `tickets` | array<TransferableTicket> | Key 'tickets' read as a List at 0x9a8b7c. |
+
+### `ActiveParkingsResponse`
+
+gatewayGetActiveParkings reads parkingResponses and dateTime at 0xba6ca4-0xba7048.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `parkingResponses` | array<ActiveParking> | Key 'parkingResponses' read as a List at 0xba6ca4. |
+| `dateTime` | string | Key 'dateTime' read as String and parsed with DateTime.parse at 0xba6fe4-0xba7048. |
+
+### `PartnerTicketExpiredResponse`
+
+partner_ticket_expired_response.dart reads closedTickets.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `closedTickets` | array<ClosedTicket> | Key 'closedTickets' read as a List in PartnerTicketExpiredResponse.fromJson. |
+
+### `AddBankCardResponse`
+
+gatewayAddBankCard reads goToUrl at 0xa66d00 and returns it as String.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `goToUrl` | string | Key 'goToUrl' read at 0xa66d00. |
+
+### `ParkingPriceResponse`
+
+gatewayGetParkingPrice reads paymentCost at 0xbd9570 and returns it as double.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `paymentCost` | float64 | Key 'paymentCost' read at 0xbd9570. |
+
+### `ParsedResponse`
+
+parking_models.dart ParsedResponse.fromJson; served by the server-controlled parking-zones URL returned by api/partner/parking/config.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `zones` | Record<unknown> | Key 'zones' read as Map<String,dynamic> by ParsedResponse.fromJson. |
+| `apps` | array<Record<unknown>> | Key 'apps' read as List by ParsedResponse.fromJson. |
+| `info` | Record<unknown> | Key 'info' read as Map<String,dynamic> by ParsedResponse.fromJson. |
+| `map` | Record<unknown> | Key 'map' read as Map<String,dynamic> by ParsedResponse.fromJson. |
+| `vehicleTypes` | Record<unknown> | Key 'vehicleTypes' read as Map<String,dynamic> by ParsedResponse.fromJson. |
+| `locations` | Record<unknown> | Key 'locations' read as Map<String,dynamic> by ParsedResponse.fromJson. |
+| `owners` | array<Record<unknown>> | Key 'owners' read as List by ParsedResponse.fromJson. |
+| `termsAndConditionsVersion` | float64 | Key 'termsAndConditionsVersion' read with a num check by ParsedResponse.fromJson. |
+
+### `PartnerUserConfigResponse`
+
+payment_method_provider reads mobile, operatorName, phoneNumber and bankCards from the api/partner/user/config reply.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `mobile` | Record<unknown> | Key 'mobile' read as Map at 0x98e9cc. |
+| `operatorName` | string | Key 'operatorName' read as String at 0x98ea50. |
+| `phoneNumber` | string | Key 'phoneNumber' read as String at 0x98eab0. |
+| `bankCards` | array<Record<unknown>> | Key 'bankCards' read at 0x98eba0. |
 

@@ -269,9 +269,12 @@ model GetRoutesResponse {
   shape_encoded?: string;
 }
 
-@doc("Response read by SingleRouteProvider.loadRoute. The route object is the value under key route.")
+@doc("Response read by SingleRouteProvider.loadRoute. The client reads route and the top-level positions list.")
 model SingleRouteResponse {
   route?: SingleRouteDetails;
+
+  @doc("Top-level positions list; elements are cast to Map but their keys are not read.")
+  positions?: Record<unknown>[];
 }
 
 @doc("Keys read from SingleRouteResponse.route at 0x9872c8-0x987388.")
@@ -297,6 +300,11 @@ model ScheduleItem {
   side?: string;
 }
 
+@doc("Trip-schedule wrapper; the client reads the stops list from the response body.")
+model TripScheduleResponse {
+  stops?: TripScheduleItem[];
+}
+
 @doc("One trip-schedule row, read by TripScheduleItem.fromJson.")
 model TripScheduleItem {
   @doc("TripScheduleItem.fromJson calls toString() and then int.parse, so the wire value may be an integer or numeric string.")
@@ -320,8 +328,8 @@ model UserConfig {
 
 @doc("One phone number of UserConfig.phoneNumbers, read by PhoneNumberModel.fromJson.")
 model PhoneNumberModel {
-  @doc("Read as num and converted to int by the client at 0xa204.")
-  id?: integer;
+  @doc("Read as num at 0xa3a130 and converted to int at 0xa3a15c.")
+  id?: float64;
 
   phoneNumber?: string;
 
@@ -367,8 +375,11 @@ model CompanyData {
 
 @doc("Mapbox GL style document fetched by StyleReader. Keys read by the vector-tile style/theme readers are modelled; further style internals stay open.")
 model MapStyleDocument {
-  version?: string;
+  version?: integer | string;
   name?: string;
+  center?: float64[];
+  zoom?: float64;
+  modified?: string;
   sprite?: string;
   sources?: Record<unknown>;
   layers?: Record<unknown>[];

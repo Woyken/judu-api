@@ -43,9 +43,10 @@
       "response": {
         "kind": "map",
         "model": "GatewayResponse",
-        "evidence": "gatewayReactivateTicket returns Future<Map<String, dynamic>> (0x6fea80)."
+        "evidence": "gatewayReactivateTicket returns Future<Map<String, dynamic>> (0x6fea80); no named wire keys traced."
       },
-      "evidence": "gatewayReactivateTicket (0x6fea60) builds {ticketId, deviceId}, calls api_actions.makeGatewayRequest with method POST."
+      "evidence": "gatewayReactivateTicket (0x6fea60) builds {ticketId, deviceId}, calls api_actions.makeGatewayRequest with method POST.",
+      "repositoryReturn": "Map<String, dynamic>"
     },
     {
       "id": "TicketsHistory",
@@ -75,11 +76,12 @@
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'PayDoneTime DESC'."
       },
       "response": {
-        "kind": "array",
-        "model": "TicketOrder",
-        "evidence": "gatewayTicketsHistory returns Future<List<TicketOrder>> (0x96fbb0); reads key ticketOrders."
+        "kind": "model",
+        "model": "TicketsHistoryResponse",
+        "evidence": "Wire body carries ticketOrders; gatewayTicketsHistory reads it at 0x96fc70 and returns List<TicketOrder>."
       },
-      "evidence": "gatewayTicketsHistory (0x96fb94) builds the paging body and reads response key ticketOrders."
+      "evidence": "gatewayTicketsHistory (0x96fb94) builds the paging body and reads response key ticketOrders.",
+      "repositoryReturn": "List<TicketOrder>"
     },
     {
       "id": "ParkingsHistory",
@@ -109,11 +111,12 @@
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'startTime DESC'."
       },
       "response": {
-        "kind": "array",
-        "model": "ParkingOrder",
-        "evidence": "gatewayParkingsHistory returns Future<List<ParkingOrder>> (0x970aa4); reads key parkings."
+        "kind": "model",
+        "model": "ParkingsHistoryResponse",
+        "evidence": "Wire body carries parkings; gatewayParkingsHistory reads it at 0x970b64 and returns List<ParkingOrder>."
       },
-      "evidence": "gatewayParkingsHistory (0x970a88) builds the paging body and reads response key parkings."
+      "evidence": "gatewayParkingsHistory (0x970a88) builds the paging body and reads response key parkings.",
+      "repositoryReturn": "List<ParkingOrder>"
     },
     {
       "id": "GetPartnerUserConfig",
@@ -139,11 +142,12 @@
         "evidence": "Body keys deviceId and locale."
       },
       "response": {
-        "kind": "map",
-        "model": "GatewayResponse",
-        "evidence": "gatewayGetUserConfig returns Future<Map<String, dynamic>> (0x98fb00)."
+        "kind": "model",
+        "model": "PartnerUserConfigResponse",
+        "evidence": "payment_method_provider reads mobile/operatorName/phoneNumber/bankCards from the reply."
       },
-      "evidence": "gatewayGetUserConfig (0x98fae4) builds {deviceId, locale}."
+      "evidence": "gatewayGetUserConfig (0x98fae4) builds {deviceId, locale}.",
+      "repositoryReturn": "Map<String, dynamic>"
     },
     {
       "id": "GetTransferTicketsList",
@@ -160,11 +164,12 @@
         "evidence": "Passes an empty string as the body (0x9a8b34)."
       },
       "response": {
-        "kind": "array",
-        "model": "TransferableTicket",
-        "evidence": "gatewayGetTransferTicketsList returns Future<List<TransferableTicket>> (0x9a8b20)."
+        "kind": "model",
+        "model": "TransferTicketsListResponse",
+        "evidence": "Wire body carries tickets; gatewayGetTransferTicketsList reads it at 0x9a8b7c and returns List<TransferableTicket>."
       },
-      "evidence": "gatewayGetTransferTicketsList (0x9a8b04) calls makeGatewayRequest with body \"\" and POST; reads response key tickets."
+      "evidence": "gatewayGetTransferTicketsList (0x9a8b04) calls makeGatewayRequest with body \"\" and POST; reads response key tickets.",
+      "repositoryReturn": "List<TransferableTicket>"
     },
     {
       "id": "StartParking",
@@ -210,11 +215,12 @@
         "evidence": "Body is built by active_parking_provider before the call; keys autoNumber/vehicleTypeId/zoneId/paymentTypeId/cardId/autoStopTime/reminder at 0xa636f4-0xa6387c."
       },
       "response": {
-        "kind": "map",
-        "model": "GatewayResponse",
-        "evidence": "gatewayStartParking returns Future<Map<String, dynamic>> (0xa64bf8)."
+        "kind": "model",
+        "model": "ActiveParking",
+        "evidence": "active_parking_provider decodes the awaited reply with ActiveParking.fromJson at 0xa63904."
       },
-      "evidence": "gatewayStartParking (0xa64bd4) forwards the caller body to makeGatewayRequest with method POST."
+      "evidence": "gatewayStartParking (0xa64bd4) forwards the caller body to makeGatewayRequest with method POST.",
+      "repositoryReturn": "ActiveParking"
     },
     {
       "id": "ActivateTicket",
@@ -242,9 +248,10 @@
       "response": {
         "kind": "map",
         "model": "GatewayResponse",
-        "evidence": "gatewayActivateTicket returns Future<Map<String, dynamic>> (0xa655f0)."
+        "evidence": "gatewayActivateTicket returns Future<Map<String, dynamic>> (0xa655f0); no named wire keys traced."
       },
-      "evidence": "gatewayActivateTicket (0xa655d0) builds {productId, deviceId}."
+      "evidence": "gatewayActivateTicket (0xa655d0) builds {productId, deviceId}.",
+      "repositoryReturn": "Map<String, dynamic>"
     },
     {
       "id": "PurchaseTicket",
@@ -294,9 +301,10 @@
       "response": {
         "kind": "map",
         "model": "GatewayResponse",
-        "evidence": "gatewayPurchaseTicket returns Future<Map<String, dynamic>> (0xa66858)."
+        "evidence": "gatewayPurchaseTicket returns Future<Map<String, dynamic>> (0xa66858); no named wire keys traced."
       },
-      "evidence": "gatewayPurchaseTicket (0xa66834) forwards the body; api_actions.purchaseTickets reads response key banklinkHtml."
+      "evidence": "gatewayPurchaseTicket (0xa66834) forwards the body; api_actions.purchaseTickets reads response key banklinkHtml.",
+      "repositoryReturn": "Map<String, dynamic>"
     },
     {
       "id": "AddBankCard",
@@ -334,11 +342,12 @@
         "evidence": "Body keys ownerType (constant 'individual'), firstName, lastName, email, address (constant 'Unknown') at 0xa66c14-0xa66c80."
       },
       "response": {
-        "kind": "scalar",
-        "model": "String",
-        "evidence": "gatewayAddBankCard returns Future<String> (0xa66c00)."
+        "kind": "model",
+        "model": "AddBankCardResponse",
+        "evidence": "Wire body carries goToUrl; gatewayAddBankCard returns it as String at 0xa66d00."
       },
-      "evidence": "gatewayAddBankCard (0xa66be0) builds the listed body and reads response key goToUrl."
+      "evidence": "gatewayAddBankCard (0xa66be0) builds the listed body and reads response key goToUrl.",
+      "repositoryReturn": "String"
     },
     {
       "id": "SendPin",
@@ -368,7 +377,8 @@
         "model": "void",
         "evidence": "gatewaySendPin returns Future<void?> (0xa6a13c)."
       },
-      "evidence": "gatewaySendPin (0xa6a11c) builds {phoneNumberToConfirm, deviceId}."
+      "evidence": "gatewaySendPin (0xa6a11c) builds {phoneNumberToConfirm, deviceId}.",
+      "repositoryReturn": "void"
     },
     {
       "id": "ConfirmPin",
@@ -402,7 +412,8 @@
         "model": "PhoneLinkageStatus",
         "evidence": "gatewayConfirmPin returns Future<PhoneLinkageStatus> (0xa6b1ec)."
       },
-      "evidence": "gatewayConfirmPin (0xa6b1c8) builds the body."
+      "evidence": "gatewayConfirmPin (0xa6b1c8) builds the body.",
+      "repositoryReturn": "PhoneLinkageStatus"
     },
     {
       "id": "TransferTickets",
@@ -440,9 +451,10 @@
       "response": {
         "kind": "void",
         "model": "void",
-        "evidence": "gatewayTransferTickets is a synchronous wrapper around the transfer call; its result is not read."
+        "evidence": "gatewayTransferTickets is a synchronous wrapper; the response is not read."
       },
-      "evidence": "gatewayTransferTickets (0xa78da8) forwards the caller body."
+      "evidence": "gatewayTransferTickets (0xa78da8) forwards the caller body.",
+      "repositoryReturn": "void"
     },
     {
       "id": "StopParking",
@@ -472,11 +484,12 @@
         "evidence": "Path is interpolated 'api/partner/parking/{id}/stop' at 0xba27b8-0xba27f4. Body keys paymentTypeId/cardId/zoneId at 0xba28a0-0xba290c."
       },
       "response": {
-        "kind": "map",
-        "model": "GatewayResponse",
-        "evidence": "gatewayStopParking returns Future<Map<String, dynamic>> (0xba27a0)."
+        "kind": "model",
+        "model": "ActiveParking",
+        "evidence": "active_parking_provider decodes the awaited reply with ActiveParking.fromJson at 0xbd8fb4."
       },
-      "evidence": "gatewayStopParking (0xba277c) interpolates the parking id into the target path and builds the listed body."
+      "evidence": "gatewayStopParking (0xba277c) interpolates the parking id into the target path and builds the listed body.",
+      "repositoryReturn": "ActiveParking"
     },
     {
       "id": "GetActiveParkings",
@@ -493,11 +506,12 @@
         "evidence": "Passes an empty string as the body (0xba6c48); target method POST."
       },
       "response": {
-        "kind": "array",
-        "model": "ActiveParking",
-        "evidence": "gatewayGetActiveParkings returns Future<({DateTime dateTime, List<ActiveParking> parkings})> (0xba6c34)."
+        "kind": "model",
+        "model": "ActiveParkingsResponse",
+        "evidence": "Wire body carries parkingResponses and dateTime; the repository returns a record of List<ActiveParking> plus DateTime."
       },
-      "evidence": "gatewayGetActiveParkings reads response key parkingResponses (and dateTime while parsing entries)."
+      "evidence": "gatewayGetActiveParkings reads response key parkingResponses (and dateTime while parsing entries).",
+      "repositoryReturn": "({DateTime dateTime, List<ActiveParking> parkings})"
     },
     {
       "id": "UpdateFcmDevice",
@@ -535,7 +549,8 @@
         "model": "void",
         "evidence": "updateMtisFCM returns Future<void?> (0xbb7920)."
       },
-      "evidence": "updateMtisFCM (0xbb7904) registers the FCM provider key; the response body is not consumed."
+      "evidence": "updateMtisFCM (0xbb7904) registers the FCM provider key; the response body is not consumed.",
+      "repositoryReturn": "void"
     },
     {
       "id": "DeleteAccount",
@@ -556,7 +571,8 @@
         "model": "void",
         "evidence": "gatewayDeleteAccount returns Future<void?> (0xbd1648)."
       },
-      "evidence": "gatewayDeleteAccount (0xbd162c) calls makeGatewayRequest with body \"\" and POST."
+      "evidence": "gatewayDeleteAccount (0xbd162c) calls makeGatewayRequest with body \"\" and POST.",
+      "repositoryReturn": "void"
     },
     {
       "id": "RemoveBankCard",
@@ -582,7 +598,8 @@
         "model": "void",
         "evidence": "gatewayRemoveBankCard returns Future<void?> (0xbd248c)."
       },
-      "evidence": "gatewayRemoveBankCard (0xbd246c) builds {bankCardId}."
+      "evidence": "gatewayRemoveBankCard (0xbd246c) builds {bankCardId}.",
+      "repositoryReturn": "void"
     },
     {
       "id": "GetParkingPrice",
@@ -608,11 +625,12 @@
         "evidence": "Body keys id and OrderInitializationType at 0xbd94b4/0xbd94dc."
       },
       "response": {
-        "kind": "scalar",
-        "model": "float64",
-        "evidence": "gatewayGetParkingPrice returns Future<double> (0xbd949c)."
+        "kind": "model",
+        "model": "ParkingPriceResponse",
+        "evidence": "Wire body carries paymentCost; gatewayGetParkingPrice returns it as double at 0xbd9570."
       },
-      "evidence": "gatewayGetParkingPrice (0xbd9478) builds the body and reads response key paymentCost."
+      "evidence": "gatewayGetParkingPrice (0xbd9478) builds the body and reads response key paymentCost.",
+      "repositoryReturn": "double"
     },
     {
       "id": "ParkingHistoryInvoice",
@@ -638,7 +656,8 @@
         "model": "bytes",
         "evidence": "gatewayParkingHistoryInvoice returns Future<Uint8List> (0xc26bdc)."
       },
-      "evidence": "gatewayParkingHistoryInvoice (0xc26bbc) returns Uint8List from makeGatewayRequestForFile."
+      "evidence": "gatewayParkingHistoryInvoice (0xc26bbc) returns Uint8List from makeGatewayRequestForFile.",
+      "repositoryReturn": "Uint8List"
     },
     {
       "id": "TicketHistoryInvoice",
@@ -664,7 +683,8 @@
         "model": "bytes",
         "evidence": "gatewayTicketHistoryInvoice returns Future<Uint8List> (0xc27660)."
       },
-      "evidence": "gatewayTicketHistoryInvoice (0xc27640) returns Uint8List from makeGatewayRequestForFile."
+      "evidence": "gatewayTicketHistoryInvoice (0xc27640) returns Uint8List from makeGatewayRequestForFile.",
+      "repositoryReturn": "Uint8List"
     },
     {
       "id": "VerifyPhoneNumberHHE",
@@ -694,7 +714,8 @@
         "model": "VerifyPhoneResponse",
         "evidence": "mtis_repository.verifyPhoneNumberHHE returns Future<VerifyPhoneResponse> (0x98ff10)."
       },
-      "evidence": "verifyPhoneNumberHHE (0x98fef0) builds a GatewayRequest with url api/partner/user/PhoneNumber and HttpMethod POST (Obj HttpMethod@e467d1), authenticated=1."
+      "evidence": "verifyPhoneNumberHHE (0x98fef0) builds a GatewayRequest with url api/partner/user/PhoneNumber and HttpMethod POST (Obj HttpMethod@e467d1), authenticated=1.",
+      "repositoryReturn": "VerifyPhoneResponse"
     },
     {
       "id": "GetExpiredTickets",
@@ -720,11 +741,12 @@
         "evidence": "Body keys skip and take at 0x991cbc/0x991cfc; take is constant 60."
       },
       "response": {
-        "kind": "array",
-        "model": "ClosedTicket",
-        "evidence": "gatewayGetExpiredTickets returns Future<List<ClosedTicket>> (0x991c6c)."
+        "kind": "model",
+        "model": "PartnerTicketExpiredResponse",
+        "evidence": "Wire body carries closedTickets; gatewayGetExpiredTickets unwraps it to List<ClosedTicket> (0x991c6c)."
       },
-      "evidence": "gatewayGetExpiredTickets (0x991c48) builds a GatewayRequest for api/partner/ticket/expired with HttpMethod POST, authenticated=1; reads closedTickets."
+      "evidence": "gatewayGetExpiredTickets (0x991c48) builds a GatewayRequest for api/partner/ticket/expired with HttpMethod POST, authenticated=1; reads closedTickets.",
+      "repositoryReturn": "List<ClosedTicket>"
     },
     {
       "id": "GetTickets",
@@ -750,7 +772,8 @@
         "model": "PartnerTicketResponse",
         "evidence": "gatewayGetTickets returns Future<PartnerTicketResponse> (0x99a06c)."
       },
-      "evidence": "gatewayGetTickets (0x99a04c) builds a GatewayRequest for api/partner/ticket with HttpMethod POST, authenticated=1."
+      "evidence": "gatewayGetTickets (0x99a04c) builds a GatewayRequest for api/partner/ticket with HttpMethod POST, authenticated=1.",
+      "repositoryReturn": "PartnerTicketResponse"
     },
     {
       "id": "GetTicketProducts",
@@ -771,7 +794,8 @@
         "model": "TicketsAndDiscountsResponse",
         "evidence": "getUpdatedProductsAndDiscounts returns Future<TicketsAndDiscountsResponse?> (0x99bb50)."
       },
-      "evidence": "getUpdatedProductsAndDiscounts (0x99bb30) builds a GatewayRequest for api/partner/ticket/products with HttpMethod GET (Obj HttpMethod@e467b1), authenticated=1."
+      "evidence": "getUpdatedProductsAndDiscounts (0x99bb30) builds a GatewayRequest for api/partner/ticket/products with HttpMethod GET (Obj HttpMethod@e467b1), authenticated=1.",
+      "repositoryReturn": "TicketsAndDiscountsResponse?"
     },
     {
       "id": "GetParkingConfig",
@@ -788,11 +812,12 @@
         "evidence": "Passes an empty string as the body at 0xbbb8ec."
       },
       "response": {
-        "kind": "array",
-        "model": "ParkingConfig",
-        "evidence": "api_actions.getUpdatedZonesData returns Future<List<ParkingConfig>?> (0xbbb8bc)."
+        "kind": "model",
+        "model": "ParsedResponse",
+        "evidence": "api_actions.getUpdatedZonesData reads the ParsedResponse parking-zones document and maps it to List<ParkingConfig>? (0xbbb8bc)."
       },
-      "evidence": "api_actions.getUpdatedZonesData (0xbbb8bc) calls makeGatewayRequest('api/partner/parking/config', '', 'GET')."
+      "evidence": "api_actions.getUpdatedZonesData (0xbbb8bc) calls makeGatewayRequest('api/partner/parking/config', '', 'GET').",
+      "repositoryReturn": "List<ParkingConfig>?"
     },
     {
       "id": "GetMigrationResults",
@@ -809,11 +834,12 @@
         "evidence": "Passes an empty string as the request body at 0x9a76e0."
       },
       "response": {
-        "kind": "map",
-        "model": "GatewayResponse",
-        "evidence": "getMigrationResults returns Future<MigrationResults> (0x9a7678); MigrationResults is constructed from an untyped response map whose named keys were not traced."
+        "kind": "model",
+        "model": "PartnerTicketResponse",
+        "evidence": "getMigrationResults decodes the reply with PartnerTicketResponse.fromJson at 0x9a7764, then builds a local MigrationResults."
       },
-      "evidence": "getMigrationResults (0x9a7654) builds a GatewayRequest with url '/api/partner/ticket/legacy' (literal at 0x9a76d4), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0x9a76e8) and authenticated=1 (0x9a76f4), serialises it with GatewayRequest.toJson (0x9a76fc) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0x9a76b4). The response body is decoded by PartnerTicketResponse.fromJson (0x9a7764)."
+      "evidence": "getMigrationResults (0x9a7654) builds a GatewayRequest with url '/api/partner/ticket/legacy' (literal at 0x9a76d4), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0x9a76e8) and authenticated=1 (0x9a76f4), serialises it with GatewayRequest.toJson (0x9a76fc) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0x9a76b4). The response body is decoded by PartnerTicketResponse.fromJson (0x9a7764).",
+      "repositoryReturn": "MigrationResults"
     },
     {
       "id": "UnlinkLegacyAccount",
@@ -834,7 +860,8 @@
         "model": "void",
         "evidence": "MigrationRepository.unlinkAccount awaits the gateway call and discards the response (0xa387dc)."
       },
-      "evidence": "unlinkAccount (0xa387dc) builds a GatewayRequest with url '/api/partner/user/removelegacyaccount' (literal at 0xa38824), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0xa38838) and authenticated=1 (0xa38844), serialises it with GatewayRequest.toJson (0xa3884c) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0xa38804); the response body is ignored."
+      "evidence": "unlinkAccount (0xa387dc) builds a GatewayRequest with url '/api/partner/user/removelegacyaccount' (literal at 0xa38824), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0xa38838) and authenticated=1 (0xa38844), serialises it with GatewayRequest.toJson (0xa3884c) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0xa38804); the response body is ignored.",
+      "repositoryReturn": "void"
     }
   ],
   "notes": [
@@ -1117,9 +1144,50 @@
       "evidence": "Fields read by TicketsAndDiscountsResponse.fromJson/fromMap in the client model."
     },
     "Product": {
-      "open": true,
-      "fields": {},
-      "evidence": "Product is an open object in the client model; no named field set was traced."
+      "open": false,
+      "evidence": "Product.fromJson at 0x99daa0; invoked for TicketsAndDiscountsResponse.products at 0x99da88.",
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Key 'id' checked as int at 0x99db08."
+        },
+        "discountTypeId": {
+          "type": "integer",
+          "evidence": "Key 'discountTypeId' checked as int at 0x99db64."
+        },
+        "price": {
+          "type": "float64",
+          "evidence": "Key 'price' checked as num at 0x99dbc0."
+        },
+        "maxLimit": {
+          "type": "integer",
+          "evidence": "Key 'maxLimit' checked as int at 0x99dc4c."
+        },
+        "juduAppTitle_LT": {
+          "type": "string",
+          "evidence": "Key 'juduAppTitle_LT' checked as String? at 0x99dcac."
+        },
+        "juduAppSubTitle_LT": {
+          "type": "string",
+          "evidence": "Key 'juduAppSubTitle_LT' checked as String? at 0x99dd0c."
+        },
+        "juduAppTitle_EN": {
+          "type": "string",
+          "evidence": "Key 'juduAppTitle_EN' checked as String? at 0x99dd6c."
+        },
+        "juduAppSubTitle_EN": {
+          "type": "string",
+          "evidence": "Key 'juduAppSubTitle_EN' checked as String? at 0x99ddcc."
+        },
+        "validFrom": {
+          "type": "string",
+          "evidence": "Key 'validFrom' checked as String and parsed with DateTime.parse at 0x99de6c."
+        },
+        "validTo": {
+          "type": "string",
+          "evidence": "Key 'validTo' checked as String and parsed with DateTime.parse at 0x99df0c."
+        }
+      }
     },
     "ProductGroup": {
       "fields": {
@@ -1244,10 +1312,135 @@
         },
         "isOpenLot": {
           "type": "boolean",
-          "evidence": "Key 'isOpenLot' read with bool check in ParkingConfig."
+          "evidence": "Value compared against true at 0xba3124-0xba316c; no IsType_bool check."
         }
       },
       "evidence": "Fields read by ParkingConfig.fromJson/fromMap in the client model."
+    },
+    "TicketsHistoryResponse": {
+      "evidence": "gatewayTicketsHistory reads key ticketOrders at 0x96fc70.",
+      "fields": {
+        "ticketOrders": {
+          "type": "array<TicketOrder>",
+          "evidence": "Key 'ticketOrders' read as a List at 0x96fc70."
+        }
+      }
+    },
+    "ParkingsHistoryResponse": {
+      "evidence": "gatewayParkingsHistory reads key parkings at 0x970b64.",
+      "fields": {
+        "parkings": {
+          "type": "array<ParkingOrder>",
+          "evidence": "Key 'parkings' read as a List at 0x970b64."
+        }
+      }
+    },
+    "TransferTicketsListResponse": {
+      "evidence": "gatewayGetTransferTicketsList reads key tickets at 0x9a8b7c.",
+      "fields": {
+        "tickets": {
+          "type": "array<TransferableTicket>",
+          "evidence": "Key 'tickets' read as a List at 0x9a8b7c."
+        }
+      }
+    },
+    "ActiveParkingsResponse": {
+      "evidence": "gatewayGetActiveParkings reads parkingResponses and dateTime at 0xba6ca4-0xba7048.",
+      "fields": {
+        "parkingResponses": {
+          "type": "array<ActiveParking>",
+          "evidence": "Key 'parkingResponses' read as a List at 0xba6ca4."
+        },
+        "dateTime": {
+          "type": "string",
+          "evidence": "Key 'dateTime' read as String and parsed with DateTime.parse at 0xba6fe4-0xba7048."
+        }
+      }
+    },
+    "PartnerTicketExpiredResponse": {
+      "evidence": "partner_ticket_expired_response.dart reads closedTickets.",
+      "fields": {
+        "closedTickets": {
+          "type": "array<ClosedTicket>",
+          "evidence": "Key 'closedTickets' read as a List in PartnerTicketExpiredResponse.fromJson."
+        }
+      }
+    },
+    "AddBankCardResponse": {
+      "evidence": "gatewayAddBankCard reads goToUrl at 0xa66d00 and returns it as String.",
+      "fields": {
+        "goToUrl": {
+          "type": "string",
+          "evidence": "Key 'goToUrl' read at 0xa66d00."
+        }
+      }
+    },
+    "ParkingPriceResponse": {
+      "evidence": "gatewayGetParkingPrice reads paymentCost at 0xbd9570 and returns it as double.",
+      "fields": {
+        "paymentCost": {
+          "type": "float64",
+          "evidence": "Key 'paymentCost' read at 0xbd9570."
+        }
+      }
+    },
+    "ParsedResponse": {
+      "evidence": "parking_models.dart ParsedResponse.fromJson; served by the server-controlled parking-zones URL returned by api/partner/parking/config.",
+      "fields": {
+        "zones": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'zones' read as Map<String,dynamic> by ParsedResponse.fromJson."
+        },
+        "apps": {
+          "type": "array<Record<unknown>>",
+          "evidence": "Key 'apps' read as List by ParsedResponse.fromJson."
+        },
+        "info": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'info' read as Map<String,dynamic> by ParsedResponse.fromJson."
+        },
+        "map": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'map' read as Map<String,dynamic> by ParsedResponse.fromJson."
+        },
+        "vehicleTypes": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'vehicleTypes' read as Map<String,dynamic> by ParsedResponse.fromJson."
+        },
+        "locations": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'locations' read as Map<String,dynamic> by ParsedResponse.fromJson."
+        },
+        "owners": {
+          "type": "array<Record<unknown>>",
+          "evidence": "Key 'owners' read as List by ParsedResponse.fromJson."
+        },
+        "termsAndConditionsVersion": {
+          "type": "float64",
+          "evidence": "Key 'termsAndConditionsVersion' read with a num check by ParsedResponse.fromJson."
+        }
+      }
+    },
+    "PartnerUserConfigResponse": {
+      "evidence": "payment_method_provider reads mobile, operatorName, phoneNumber and bankCards from the api/partner/user/config reply.",
+      "fields": {
+        "mobile": {
+          "type": "Record<unknown>",
+          "evidence": "Key 'mobile' read as Map at 0x98e9cc."
+        },
+        "operatorName": {
+          "type": "string",
+          "evidence": "Key 'operatorName' read as String at 0x98ea50."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "evidence": "Key 'phoneNumber' read as String at 0x98eab0."
+        },
+        "bankCards": {
+          "type": "array<Record<unknown>>",
+          "evidence": "Key 'bankCards' read at 0x98eba0."
+        }
+      }
     }
   }
 }
