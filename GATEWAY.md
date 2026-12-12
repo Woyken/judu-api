@@ -89,3 +89,237 @@ direct operations with `x-host`, not as gateway targets:
 
 Unauthenticated `OPTIONS /api/app-curl-gateway` returns
 `405 Allow: POST, GET, PUT, PATCH`; an empty-body `POST` returns `401`.
+
+## Response shapes
+
+The client repository return types and model consumers establish these proxied
+response shapes. They are not direct OpenAPI responses.
+
+| Target | Response |
+| --- | --- |
+| ReactivateTicket | map `GatewayResponse` |
+| TicketsHistory | array `TicketOrder` |
+| ParkingsHistory | array `ParkingOrder` |
+| GetPartnerUserConfig | map `GatewayResponse` |
+| GetTransferTicketsList | array `TransferableTicket` |
+| StartParking | map `GatewayResponse` |
+| ActivateTicket | map `GatewayResponse` |
+| PurchaseTicket | map `GatewayResponse` |
+| AddBankCard | scalar `String` |
+| SendPin | void `void` |
+| ConfirmPin | model `PhoneLinkageStatus` |
+| TransferTickets | void `void` |
+| StopParking | map `GatewayResponse` |
+| GetActiveParkings | array `ActiveParking` |
+| UpdateFcmDevice | void `void` |
+| DeleteAccount | void `void` |
+| RemoveBankCard | void `void` |
+| GetParkingPrice | scalar `float64` |
+| ParkingHistoryInvoice | binary `bytes` |
+| TicketHistoryInvoice | binary `bytes` |
+| VerifyPhoneNumberHHE | model `VerifyPhoneResponse` |
+| GetExpiredTickets | array `ClosedTicket` |
+| GetTickets | model `PartnerTicketResponse` |
+| GetTicketProducts | model `TicketsAndDiscountsResponse` |
+| GetParkingConfig | array `ParkingConfig` |
+| GetMigrationResults | map `GatewayResponse` |
+| UnlinkLegacyAccount | void `void` |
+
+### `TicketOrder`
+
+Fields read by TicketOrder.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | integer | Key 'id' read with int check in TicketOrder. |
+| `orderNumber` | string | Key 'orderNumber' read in TicketOrder. |
+| `createTime` | string | Key 'createTime' read in TicketOrder. |
+| `cost` | float64 | Key 'cost' read with num check in TicketOrder. |
+
+### `ParkingOrder`
+
+Fields read by ParkingOrder.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | integer | Key 'id' read with int check in ParkingOrder. |
+| `zone` | string | Key 'zone' read in ParkingOrder. |
+| `autoNumber` | string | Key 'autoNumber' read in ParkingOrder. |
+| `startTime` | string | Key 'startTime' read in ParkingOrder. |
+| `paymentCostSum` | float64 | Key 'paymentCostSum' read with num check in ParkingOrder. |
+| `invoice` | string | Key 'invoice' read in ParkingOrder. |
+| `zoneColor` | string | Key 'zoneColor' read in ParkingOrder. |
+
+### `TransferableTicket`
+
+Fields read by TransferableTicket.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `productId` | integer | Key 'productId' read with int check in TransferableTicket. |
+| `discountId` | integer | Key 'discountId' read with int check in TransferableTicket. |
+| `allowedQuantity` | integer | Key 'allowedQuantity' read with int check in TransferableTicket. |
+
+### `ActiveParking`
+
+Fields read by ActiveParking.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | float64 | Key 'id' read with num check in ActiveParking. |
+| `autoNumber` | string | Key 'autoNumber' read in ActiveParking. |
+| `zoneId` | float64 | Key 'zoneId' read with num check in ActiveParking. |
+| `autoStopTime` | string | Key 'autoStopTime' read in ActiveParking. |
+| `stopTime` | string | Key 'stopTime' read in ActiveParking. |
+| `createTime` | string | Key 'createTime' read in ActiveParking. |
+| `vehicleTypeId` | float64 | Key 'vehicleTypeId' read with num check in ActiveParking. |
+| `paymentTypeId` | float64 | Key 'paymentTypeId' read with num check in ActiveParking. |
+| `paymentCost` | float64 | Key 'paymentCost' read with num check in ActiveParking. |
+| `cardId` | float64 | Key 'cardId' read with num check in ActiveParking. |
+
+### `ClosedTicket`
+
+Fields read by ClosedTicket.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | float64 | Key 'id' read with num check in ClosedTicket. |
+| `productId` | float64 | Key 'productId' read with num check in ClosedTicket. |
+| `discountId` | float64 | Key 'discountId' read with num check in ClosedTicket. |
+| `date` | string | Key 'date' read in ClosedTicket. |
+
+### `PhoneLinkageStatus`
+
+Fields read by PhoneLinkageStatus.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `mticketLegacy` | boolean | Key 'mticketLegacy' read with bool check in PhoneLinkageStatus. |
+| `mparkingLegacy` | boolean | Key 'mparkingLegacy' read with bool check in PhoneLinkageStatus. |
+
+### `VerifyPhoneResponse`
+
+Fields read by VerifyPhoneResponse.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `phoneNumber` | string | Key 'phoneNumber' read in VerifyPhoneResponse. |
+| `mtisUserId` | float64 | Key 'mtisUserId' read with num check in VerifyPhoneResponse. |
+
+### `PartnerTicketResponse`
+
+Fields read by PartnerTicketResponse.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `currentTime` | string | Key 'currentTime' read in PartnerTicketResponse. |
+| `paidTickets` | array<PaidTicket> | Key 'paidTickets' read as List in PartnerTicketResponse. |
+| `activeTickets` | array<ActiveTicket> | Key 'activeTickets' read as List in PartnerTicketResponse. |
+| `closedTickets` | array<ClosedTicket> | Key 'closedTickets' read as List in PartnerTicketResponse. |
+| `expireSoonTickets` | array<ExpireSoonTicket> | Key 'expireSoonTickets' read as List in PartnerTicketResponse. |
+
+### `PaidTicket`
+
+Fields read by PaidTicket.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `productId` | float64 | Key 'productId' read with num check in PaidTicket. |
+| `discountId` | float64 | Key 'discountId' read with num check in PaidTicket. |
+| `count` | float64 | Key 'count' read with num check in PaidTicket. |
+
+### `ActiveTicket`
+
+Fields read by ActiveTicket.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | float64 | Key 'id' read with num check in ActiveTicket. |
+| `productId` | float64 | Key 'productId' read with num check in ActiveTicket. |
+| `activeFrom` | string | Key 'activeFrom' read in ActiveTicket. |
+| `activeTo` | string | Key 'activeTo' read in ActiveTicket. |
+| `qrCode` | string | Key 'qrCode' read in ActiveTicket. |
+| `currentTime` | string | Key 'currentTime' read in ActiveTicket. |
+| `qrCodeExpirationTime` | string | Key 'qrCodeExpirationTime' read in ActiveTicket. |
+| `discountId` | float64 | Key 'discountId' read with num check in ActiveTicket. |
+
+### `ExpireSoonTicket`
+
+Fields read by ExpireSoonTicket.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `productId` | float64 | Key 'productId' read with num check in ExpireSoonTicket. |
+| `validUntil` | string | Key 'validUntil' read in ExpireSoonTicket. |
+
+### `TicketsAndDiscountsResponse`
+
+Fields read by TicketsAndDiscountsResponse.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `products` | array<Product> | Key 'products' read as List in TicketsAndDiscountsResponse. |
+| `discountTypes` | array<DiscountType> | Key 'discountTypes' read as List in TicketsAndDiscountsResponse. |
+| `productGroups` | array<ProductGroup> | Key 'productGroups' read as List in TicketsAndDiscountsResponse. |
+
+### `Product`
+
+Product is an open object in the client model; no named field set was traced.
+
+Open object; no named fields traced.
+
+### `ProductGroup`
+
+Fields read by ProductGroup.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | float64 | Key 'id' read with num check in ProductGroup. |
+| `lt` | string | Key 'lt' read in ProductGroup. |
+| `en` | string | Key 'en' read in ProductGroup. |
+| `sub_LT` | string | Key 'sub_LT' read in ProductGroup. |
+| `sub_EN` | string | Key 'sub_EN' read in ProductGroup. |
+| `subGroups` | array<ProductGroup> | Key 'subGroups' read as List in ProductGroup. |
+| `ticketTypes` | array<TicketType> | Key 'ticketTypes' read as List in ProductGroup. |
+| `productIds` | array<float64> | Key 'productIds' read as List in ProductGroup. |
+
+### `TicketType`
+
+Fields read by TicketType.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `lt` | string | Key 'lt' read in TicketType. |
+| `en` | string | Key 'en' read in TicketType. |
+| `sub_LT` | string | Key 'sub_LT' read in TicketType. |
+| `sub_EN` | string | Key 'sub_EN' read in TicketType. |
+| `subTypes` | array<TicketType> | Key 'subTypes' read as List in TicketType. |
+| `productIds` | array<float64> | Key 'productIds' read as List in TicketType. |
+
+### `DiscountType`
+
+Fields read by DiscountType.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | float64 | Key 'id' read with num check in DiscountType. |
+| `title` | string | Key 'title' read in DiscountType. |
+
+### `ParkingConfig`
+
+Fields read by ParkingConfig.fromJson/fromMap in the client model.
+
+| Field | Type | Evidence |
+| --- | --- | --- |
+| `id` | integer | Key 'id' read with int check in ParkingConfig. |
+| `name` | string | Key 'name' read in ParkingConfig. |
+| `confidential_name` | string | Key 'confidential_name' read in ParkingConfig. |
+| `description` | string | Key 'description' read in ParkingConfig. |
+| `descriptionFull` | string | Key 'descriptionFull' read in ParkingConfig. |
+| `work_days` | string | Key 'work_days' read in ParkingConfig. |
+| `color` | string | Key 'color' read in ParkingConfig. |
+| `orderInitializationType` | integer | Key 'orderInitializationType' read with int check in ParkingConfig. |
+| `payTimeLimit` | integer | Key 'payTimeLimit' read with int check in ParkingConfig. |
+| `price` | float64 | Key 'price' read with num check in ParkingConfig. |
+| `isOpenLot` | boolean | Key 'isOpenLot' read with bool check in ParkingConfig. |
+

@@ -13,8 +13,10 @@ TypeSpec/OpenAPI description of the HTTP and WebSocket behavior of the **JUDU
 - Direct HTTP API on `https://core.judu.lt` (and plain HTTP for one `/api-algo` call)
 - Algorithm/mobility service on `/api-algo/*`
 - Direct MTIS calls to `mtis2.m-transportas.lt` (catalogued with per-operation `x-host`)
-- Partner/MTIS requests proxied through `/api/app-curl-gateway` (targets in
-  [`GATEWAY.md`](GATEWAY.md), not OpenAPI paths)
+- Partner/MTIS requests proxied through `/api/app-curl-gateway` (targets and
+  response shapes in [`GATEWAY.md`](GATEWAY.md), not OpenAPI paths)
+- Server-controlled parking-zones body documented in
+  [`PARKING-ZONES.md`](PARKING-ZONES.md)
 - Live vehicle WebSocket on `wss://avl.judu.lt:5001/ws/vehicles`
   (see [`REALTIME.md`](REALTIME.md))
 

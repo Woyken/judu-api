@@ -99,6 +99,8 @@ and field numbers are documented in [REALTIME.md](REALTIME.md) and mirrored in
 
 - The parking-zones database URL is read from the `api/partner/parking/config`
   response and passed to `ParkingZonesService`; host and path are server-controlled.
+  The statically visible body models are documented in
+  [PARKING-ZONES.md](PARKING-ZONES.md).
 - Map tile source, sprite and glyph URLs are read from the style document served by
   `maps.judu.lt`, not from client literals.
 - Firebase SDK transports (project `sisp-m-transportas`) are not app-level routes.

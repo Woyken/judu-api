@@ -365,8 +365,14 @@ model CompanyData {
   houseNo?: string;
 }
 
-@doc("Mapbox GL style document fetched by StyleReader; the client does not read named keys before rendering it.")
-model MapStyleDocument is Record<unknown>;
+@doc("Mapbox GL style document fetched by StyleReader. Keys read by the vector-tile style/theme readers are modelled; further style internals stay open.")
+model MapStyleDocument {
+  version?: string;
+  name?: string;
+  sprite?: string;
+  sources?: Record<unknown>;
+  layers?: Record<unknown>[];
+}
 
 @doc("Body of the application gateway reply. Callers decode each proxied target's own shape, so only an open JSON object is established.")
 model GatewayResponse is Record<unknown>;

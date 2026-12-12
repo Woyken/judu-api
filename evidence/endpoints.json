@@ -2645,9 +2645,29 @@
       "response": {
         "kind": "model",
         "model": "MapStyleDocument",
-        "fields": {},
-        "open": true,
-        "evidence": "StyleReader fetches the document and renders it; the client does not read named keys in app code. The runtime probe observed 200 application/json with a Mapbox GL style object (version 8, name 'Bright')."
+        "fields": {
+          "version": {
+            "type": "string",
+            "evidence": "Key 'version' read by ThemeReader at 0xbf9cb4."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read by StyleReader at 0xbf5e88."
+          },
+          "sprite": {
+            "type": "string",
+            "evidence": "Key 'sprite' read by StyleReader at 0xbf59a8."
+          },
+          "sources": {
+            "type": "Record<unknown>",
+            "evidence": "Key 'sources' read by StyleReader at 0xbf4f58."
+          },
+          "layers": {
+            "type": "array<Record<unknown>>",
+            "evidence": "Key 'layers' read by ThemeReader at 0xbf9d84."
+          }
+        },
+        "evidence": "MapStyleDocument fields are read by the bundled flutter_map_vector_tiles style/theme readers."
       },
       "runtime": {
         "probe": "GET -> 200 application/json"

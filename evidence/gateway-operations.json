@@ -40,7 +40,11 @@
         },
         "evidence": "Body map keys ticketId at 0x6feaac and deviceId at 0x6fead4; jsonEncode then makeGatewayRequest."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayReactivateTicket returns Future<Map<String, dynamic>> (0x6fea80)."
+      },
       "evidence": "gatewayReactivateTicket (0x6fea60) builds {ticketId, deviceId}, calls api_actions.makeGatewayRequest with method POST."
     },
     {
@@ -70,7 +74,11 @@
         },
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'PayDoneTime DESC'."
       },
-      "response": "ticketOrders",
+      "response": {
+        "kind": "array",
+        "model": "TicketOrder",
+        "evidence": "gatewayTicketsHistory returns Future<List<TicketOrder>> (0x96fbb0); reads key ticketOrders."
+      },
       "evidence": "gatewayTicketsHistory (0x96fb94) builds the paging body and reads response key ticketOrders."
     },
     {
@@ -100,7 +108,11 @@
         },
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'startTime DESC'."
       },
-      "response": "parkings",
+      "response": {
+        "kind": "array",
+        "model": "ParkingOrder",
+        "evidence": "gatewayParkingsHistory returns Future<List<ParkingOrder>> (0x970aa4); reads key parkings."
+      },
       "evidence": "gatewayParkingsHistory (0x970a88) builds the paging body and reads response key parkings."
     },
     {
@@ -126,7 +138,11 @@
         },
         "evidence": "Body keys deviceId and locale."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayGetUserConfig returns Future<Map<String, dynamic>> (0x98fb00)."
+      },
       "evidence": "gatewayGetUserConfig (0x98fae4) builds {deviceId, locale}."
     },
     {
@@ -143,7 +159,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the body (0x9a8b34)."
       },
-      "response": "tickets",
+      "response": {
+        "kind": "array",
+        "model": "TransferableTicket",
+        "evidence": "gatewayGetTransferTicketsList returns Future<List<TransferableTicket>> (0x9a8b20)."
+      },
       "evidence": "gatewayGetTransferTicketsList (0x9a8b04) calls makeGatewayRequest with body \"\" and POST; reads response key tickets."
     },
     {
@@ -189,7 +209,11 @@
         },
         "evidence": "Body is built by active_parking_provider before the call; keys autoNumber/vehicleTypeId/zoneId/paymentTypeId/cardId/autoStopTime/reminder at 0xa636f4-0xa6387c."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayStartParking returns Future<Map<String, dynamic>> (0xa64bf8)."
+      },
       "evidence": "gatewayStartParking (0xa64bd4) forwards the caller body to makeGatewayRequest with method POST."
     },
     {
@@ -215,7 +239,11 @@
         },
         "evidence": "Body keys productId and deviceId."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayActivateTicket returns Future<Map<String, dynamic>> (0xa655f0)."
+      },
       "evidence": "gatewayActivateTicket (0xa655d0) builds {productId, deviceId}."
     },
     {
@@ -263,7 +291,11 @@
         },
         "evidence": "Body is built by api_actions.purchaseTickets (0xa66638-0xa66740): items plus paymentTypeId and either cardId or banklinkId."
       },
-      "response": "banklinkHtml",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayPurchaseTicket returns Future<Map<String, dynamic>> (0xa66858)."
+      },
       "evidence": "gatewayPurchaseTicket (0xa66834) forwards the body; api_actions.purchaseTickets reads response key banklinkHtml."
     },
     {
@@ -301,7 +333,11 @@
         },
         "evidence": "Body keys ownerType (constant 'individual'), firstName, lastName, email, address (constant 'Unknown') at 0xa66c14-0xa66c80."
       },
-      "response": "goToUrl",
+      "response": {
+        "kind": "scalar",
+        "model": "String",
+        "evidence": "gatewayAddBankCard returns Future<String> (0xa66c00)."
+      },
       "evidence": "gatewayAddBankCard (0xa66be0) builds the listed body and reads response key goToUrl."
     },
     {
@@ -327,7 +363,11 @@
         },
         "evidence": "Body keys phoneNumberToConfirm and deviceId."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "gatewaySendPin returns Future<void?> (0xa6a13c)."
+      },
       "evidence": "gatewaySendPin (0xa6a11c) builds {phoneNumberToConfirm, deviceId}."
     },
     {
@@ -357,7 +397,11 @@
         },
         "evidence": "Body keys pin, phoneNumberToConfirm and deviceId."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "model",
+        "model": "PhoneLinkageStatus",
+        "evidence": "gatewayConfirmPin returns Future<PhoneLinkageStatus> (0xa6b1ec)."
+      },
       "evidence": "gatewayConfirmPin (0xa6b1c8) builds the body."
     },
     {
@@ -393,7 +437,11 @@
         },
         "evidence": "Body is built by api_actions.transferTickets (0xa78aec-0xa78d24): items array with productId, quantity, receiverEmail."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "gatewayTransferTickets is a synchronous wrapper around the transfer call; its result is not read."
+      },
       "evidence": "gatewayTransferTickets (0xa78da8) forwards the caller body."
     },
     {
@@ -423,7 +471,11 @@
         },
         "evidence": "Path is interpolated 'api/partner/parking/{id}/stop' at 0xba27b8-0xba27f4. Body keys paymentTypeId/cardId/zoneId at 0xba28a0-0xba290c."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "gatewayStopParking returns Future<Map<String, dynamic>> (0xba27a0)."
+      },
       "evidence": "gatewayStopParking (0xba277c) interpolates the parking id into the target path and builds the listed body."
     },
     {
@@ -440,7 +492,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the body (0xba6c48); target method POST."
       },
-      "response": "parkingResponses",
+      "response": {
+        "kind": "array",
+        "model": "ActiveParking",
+        "evidence": "gatewayGetActiveParkings returns Future<({DateTime dateTime, List<ActiveParking> parkings})> (0xba6c34)."
+      },
       "evidence": "gatewayGetActiveParkings reads response key parkingResponses (and dateTime while parsing entries)."
     },
     {
@@ -474,7 +530,11 @@
         },
         "evidence": "Body keys serviceId (constant 'JuduApp'), providerKey, providerType (constant 'FCM'), deviceId at 0xbb794c-0xbb79d4."
       },
-      "response": "ignored",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "updateMtisFCM returns Future<void?> (0xbb7920)."
+      },
       "evidence": "updateMtisFCM (0xbb7904) registers the FCM provider key; the response body is not consumed."
     },
     {
@@ -491,7 +551,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the body at 0xbd1658."
       },
-      "response": "ignored",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "gatewayDeleteAccount returns Future<void?> (0xbd1648)."
+      },
       "evidence": "gatewayDeleteAccount (0xbd162c) calls makeGatewayRequest with body \"\" and POST."
     },
     {
@@ -513,7 +577,11 @@
         },
         "evidence": "Body key bankCardId."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "gatewayRemoveBankCard returns Future<void?> (0xbd248c)."
+      },
       "evidence": "gatewayRemoveBankCard (0xbd246c) builds {bankCardId}."
     },
     {
@@ -539,7 +607,11 @@
         },
         "evidence": "Body keys id and OrderInitializationType at 0xbd94b4/0xbd94dc."
       },
-      "response": "paymentCost",
+      "response": {
+        "kind": "scalar",
+        "model": "float64",
+        "evidence": "gatewayGetParkingPrice returns Future<double> (0xbd949c)."
+      },
       "evidence": "gatewayGetParkingPrice (0xbd9478) builds the body and reads response key paymentCost."
     },
     {
@@ -561,7 +633,11 @@
         },
         "evidence": "Body key id at 0xc26bf8; posted through makeGatewayRequestForFile (always POST)."
       },
-      "response": "binary",
+      "response": {
+        "kind": "binary",
+        "model": "bytes",
+        "evidence": "gatewayParkingHistoryInvoice returns Future<Uint8List> (0xc26bdc)."
+      },
       "evidence": "gatewayParkingHistoryInvoice (0xc26bbc) returns Uint8List from makeGatewayRequestForFile."
     },
     {
@@ -583,7 +659,11 @@
         },
         "evidence": "Body key id at 0xc2767c; posted through makeGatewayRequestForFile (always POST)."
       },
-      "response": "binary",
+      "response": {
+        "kind": "binary",
+        "model": "bytes",
+        "evidence": "gatewayTicketHistoryInvoice returns Future<Uint8List> (0xc27660)."
+      },
       "evidence": "gatewayTicketHistoryInvoice (0xc27640) returns Uint8List from makeGatewayRequestForFile."
     },
     {
@@ -609,7 +689,11 @@
         },
         "evidence": "Body keys mobileToken and deviceId at 0x98ff84/0x98ff98; jsonEncode at 0x98ffc4."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "model",
+        "model": "VerifyPhoneResponse",
+        "evidence": "mtis_repository.verifyPhoneNumberHHE returns Future<VerifyPhoneResponse> (0x98ff10)."
+      },
       "evidence": "verifyPhoneNumberHHE (0x98fef0) builds a GatewayRequest with url api/partner/user/PhoneNumber and HttpMethod POST (Obj HttpMethod@e467d1), authenticated=1."
     },
     {
@@ -635,7 +719,11 @@
         },
         "evidence": "Body keys skip and take at 0x991cbc/0x991cfc; take is constant 60."
       },
-      "response": "closedTickets",
+      "response": {
+        "kind": "array",
+        "model": "ClosedTicket",
+        "evidence": "gatewayGetExpiredTickets returns Future<List<ClosedTicket>> (0x991c6c)."
+      },
       "evidence": "gatewayGetExpiredTickets (0x991c48) builds a GatewayRequest for api/partner/ticket/expired with HttpMethod POST, authenticated=1; reads closedTickets."
     },
     {
@@ -657,7 +745,11 @@
         },
         "evidence": "Body key 'DeviceId' at 0x99a0cc; jsonEncode at 0x99a100."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "model",
+        "model": "PartnerTicketResponse",
+        "evidence": "gatewayGetTickets returns Future<PartnerTicketResponse> (0x99a06c)."
+      },
       "evidence": "gatewayGetTickets (0x99a04c) builds a GatewayRequest for api/partner/ticket with HttpMethod POST, authenticated=1."
     },
     {
@@ -674,7 +766,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the body at 0x99bba4."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "model",
+        "model": "TicketsAndDiscountsResponse",
+        "evidence": "getUpdatedProductsAndDiscounts returns Future<TicketsAndDiscountsResponse?> (0x99bb50)."
+      },
       "evidence": "getUpdatedProductsAndDiscounts (0x99bb30) builds a GatewayRequest for api/partner/ticket/products with HttpMethod GET (Obj HttpMethod@e467b1), authenticated=1."
     },
     {
@@ -691,7 +787,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the body at 0xbbb8ec."
       },
-      "response": "unknown",
+      "response": {
+        "kind": "array",
+        "model": "ParkingConfig",
+        "evidence": "api_actions.getUpdatedZonesData returns Future<List<ParkingConfig>?> (0xbbb8bc)."
+      },
       "evidence": "api_actions.getUpdatedZonesData (0xbbb8bc) calls makeGatewayRequest('api/partner/parking/config', '', 'GET')."
     },
     {
@@ -708,7 +808,11 @@
         "fields": {},
         "evidence": "Passes an empty string as the request body at 0x9a76e0."
       },
-      "response": "partnerTicketResponse",
+      "response": {
+        "kind": "map",
+        "model": "GatewayResponse",
+        "evidence": "getMigrationResults returns Future<MigrationResults> (0x9a7678); MigrationResults is constructed from an untyped response map whose named keys were not traced."
+      },
       "evidence": "getMigrationResults (0x9a7654) builds a GatewayRequest with url '/api/partner/ticket/legacy' (literal at 0x9a76d4), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0x9a76e8) and authenticated=1 (0x9a76f4), serialises it with GatewayRequest.toJson (0x9a76fc) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0x9a76b4). The response body is decoded by PartnerTicketResponse.fromJson (0x9a7764)."
     },
     {
@@ -725,13 +829,425 @@
         "fields": {},
         "evidence": "Passes an empty string as the request body at 0xa38830."
       },
-      "response": "ignored",
+      "response": {
+        "kind": "void",
+        "model": "void",
+        "evidence": "MigrationRepository.unlinkAccount awaits the gateway call and discards the response (0xa387dc)."
+      },
       "evidence": "unlinkAccount (0xa387dc) builds a GatewayRequest with url '/api/partner/user/removelegacyaccount' (literal at 0xa38824), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0xa38838) and authenticated=1 (0xa38844), serialises it with GatewayRequest.toJson (0xa3884c) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0xa38804); the response body is ignored."
     }
   ],
   "notes": [
     "Target paths are host-relative and are not reachable as OpenAPI paths on core.judu.lt.",
     "The gateway request does not encode the target host; host resolution is server-side and remains unknown.",
-    "The two migration_repository targets are the only ones written with a leading slash ('/api/partner/...'); all other targets omit it. The literal is recorded as observed and the server may normalise it."
-  ]
+    "The two migration_repository targets are the only ones written with a leading slash ('/api/partner/...'); all other targets omit it. The literal is recorded as observed and the server may normalise it.",
+    "Gateway target response types are recorded from the client repository return types and model fromJson/fromMap consumers; they describe proxied upstream bodies, not direct OpenAPI responses."
+  ],
+  "responseModels": {
+    "TicketOrder": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Key 'id' read with int check in TicketOrder."
+        },
+        "orderNumber": {
+          "type": "string",
+          "evidence": "Key 'orderNumber' read in TicketOrder."
+        },
+        "createTime": {
+          "type": "string",
+          "evidence": "Key 'createTime' read in TicketOrder."
+        },
+        "cost": {
+          "type": "float64",
+          "evidence": "Key 'cost' read with num check in TicketOrder."
+        }
+      },
+      "evidence": "Fields read by TicketOrder.fromJson/fromMap in the client model."
+    },
+    "ParkingOrder": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Key 'id' read with int check in ParkingOrder."
+        },
+        "zone": {
+          "type": "string",
+          "evidence": "Key 'zone' read in ParkingOrder."
+        },
+        "autoNumber": {
+          "type": "string",
+          "evidence": "Key 'autoNumber' read in ParkingOrder."
+        },
+        "startTime": {
+          "type": "string",
+          "evidence": "Key 'startTime' read in ParkingOrder."
+        },
+        "paymentCostSum": {
+          "type": "float64",
+          "evidence": "Key 'paymentCostSum' read with num check in ParkingOrder."
+        },
+        "invoice": {
+          "type": "string",
+          "evidence": "Key 'invoice' read in ParkingOrder."
+        },
+        "zoneColor": {
+          "type": "string",
+          "evidence": "Key 'zoneColor' read in ParkingOrder."
+        }
+      },
+      "evidence": "Fields read by ParkingOrder.fromJson/fromMap in the client model."
+    },
+    "TransferableTicket": {
+      "fields": {
+        "productId": {
+          "type": "integer",
+          "evidence": "Key 'productId' read with int check in TransferableTicket."
+        },
+        "discountId": {
+          "type": "integer",
+          "evidence": "Key 'discountId' read with int check in TransferableTicket."
+        },
+        "allowedQuantity": {
+          "type": "integer",
+          "evidence": "Key 'allowedQuantity' read with int check in TransferableTicket."
+        }
+      },
+      "evidence": "Fields read by TransferableTicket.fromJson/fromMap in the client model."
+    },
+    "ActiveParking": {
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Key 'id' read with num check in ActiveParking."
+        },
+        "autoNumber": {
+          "type": "string",
+          "evidence": "Key 'autoNumber' read in ActiveParking."
+        },
+        "zoneId": {
+          "type": "float64",
+          "evidence": "Key 'zoneId' read with num check in ActiveParking."
+        },
+        "autoStopTime": {
+          "type": "string",
+          "evidence": "Key 'autoStopTime' read in ActiveParking."
+        },
+        "stopTime": {
+          "type": "string",
+          "evidence": "Key 'stopTime' read in ActiveParking."
+        },
+        "createTime": {
+          "type": "string",
+          "evidence": "Key 'createTime' read in ActiveParking."
+        },
+        "vehicleTypeId": {
+          "type": "float64",
+          "evidence": "Key 'vehicleTypeId' read with num check in ActiveParking."
+        },
+        "paymentTypeId": {
+          "type": "float64",
+          "evidence": "Key 'paymentTypeId' read with num check in ActiveParking."
+        },
+        "paymentCost": {
+          "type": "float64",
+          "evidence": "Key 'paymentCost' read with num check in ActiveParking."
+        },
+        "cardId": {
+          "type": "float64",
+          "evidence": "Key 'cardId' read with num check in ActiveParking."
+        }
+      },
+      "evidence": "Fields read by ActiveParking.fromJson/fromMap in the client model."
+    },
+    "ClosedTicket": {
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Key 'id' read with num check in ClosedTicket."
+        },
+        "productId": {
+          "type": "float64",
+          "evidence": "Key 'productId' read with num check in ClosedTicket."
+        },
+        "discountId": {
+          "type": "float64",
+          "evidence": "Key 'discountId' read with num check in ClosedTicket."
+        },
+        "date": {
+          "type": "string",
+          "evidence": "Key 'date' read in ClosedTicket."
+        }
+      },
+      "evidence": "Fields read by ClosedTicket.fromJson/fromMap in the client model."
+    },
+    "PhoneLinkageStatus": {
+      "fields": {
+        "mticketLegacy": {
+          "type": "boolean",
+          "evidence": "Key 'mticketLegacy' read with bool check in PhoneLinkageStatus."
+        },
+        "mparkingLegacy": {
+          "type": "boolean",
+          "evidence": "Key 'mparkingLegacy' read with bool check in PhoneLinkageStatus."
+        }
+      },
+      "evidence": "Fields read by PhoneLinkageStatus.fromJson/fromMap in the client model."
+    },
+    "VerifyPhoneResponse": {
+      "fields": {
+        "phoneNumber": {
+          "type": "string",
+          "evidence": "Key 'phoneNumber' read in VerifyPhoneResponse."
+        },
+        "mtisUserId": {
+          "type": "float64",
+          "evidence": "Key 'mtisUserId' read with num check in VerifyPhoneResponse."
+        }
+      },
+      "evidence": "Fields read by VerifyPhoneResponse.fromJson/fromMap in the client model."
+    },
+    "PartnerTicketResponse": {
+      "fields": {
+        "currentTime": {
+          "type": "string",
+          "evidence": "Key 'currentTime' read in PartnerTicketResponse."
+        },
+        "paidTickets": {
+          "type": "array<PaidTicket>",
+          "evidence": "Key 'paidTickets' read as List in PartnerTicketResponse."
+        },
+        "activeTickets": {
+          "type": "array<ActiveTicket>",
+          "evidence": "Key 'activeTickets' read as List in PartnerTicketResponse."
+        },
+        "closedTickets": {
+          "type": "array<ClosedTicket>",
+          "evidence": "Key 'closedTickets' read as List in PartnerTicketResponse."
+        },
+        "expireSoonTickets": {
+          "type": "array<ExpireSoonTicket>",
+          "evidence": "Key 'expireSoonTickets' read as List in PartnerTicketResponse."
+        }
+      },
+      "evidence": "Fields read by PartnerTicketResponse.fromJson/fromMap in the client model."
+    },
+    "PaidTicket": {
+      "fields": {
+        "productId": {
+          "type": "float64",
+          "evidence": "Key 'productId' read with num check in PaidTicket."
+        },
+        "discountId": {
+          "type": "float64",
+          "evidence": "Key 'discountId' read with num check in PaidTicket."
+        },
+        "count": {
+          "type": "float64",
+          "evidence": "Key 'count' read with num check in PaidTicket."
+        }
+      },
+      "evidence": "Fields read by PaidTicket.fromJson/fromMap in the client model."
+    },
+    "ActiveTicket": {
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Key 'id' read with num check in ActiveTicket."
+        },
+        "productId": {
+          "type": "float64",
+          "evidence": "Key 'productId' read with num check in ActiveTicket."
+        },
+        "activeFrom": {
+          "type": "string",
+          "evidence": "Key 'activeFrom' read in ActiveTicket."
+        },
+        "activeTo": {
+          "type": "string",
+          "evidence": "Key 'activeTo' read in ActiveTicket."
+        },
+        "qrCode": {
+          "type": "string",
+          "evidence": "Key 'qrCode' read in ActiveTicket."
+        },
+        "currentTime": {
+          "type": "string",
+          "evidence": "Key 'currentTime' read in ActiveTicket."
+        },
+        "qrCodeExpirationTime": {
+          "type": "string",
+          "evidence": "Key 'qrCodeExpirationTime' read in ActiveTicket."
+        },
+        "discountId": {
+          "type": "float64",
+          "evidence": "Key 'discountId' read with num check in ActiveTicket."
+        }
+      },
+      "evidence": "Fields read by ActiveTicket.fromJson/fromMap in the client model."
+    },
+    "ExpireSoonTicket": {
+      "fields": {
+        "productId": {
+          "type": "float64",
+          "evidence": "Key 'productId' read with num check in ExpireSoonTicket."
+        },
+        "validUntil": {
+          "type": "string",
+          "evidence": "Key 'validUntil' read in ExpireSoonTicket."
+        }
+      },
+      "evidence": "Fields read by ExpireSoonTicket.fromJson/fromMap in the client model."
+    },
+    "TicketsAndDiscountsResponse": {
+      "fields": {
+        "products": {
+          "type": "array<Product>",
+          "evidence": "Key 'products' read as List in TicketsAndDiscountsResponse."
+        },
+        "discountTypes": {
+          "type": "array<DiscountType>",
+          "evidence": "Key 'discountTypes' read as List in TicketsAndDiscountsResponse."
+        },
+        "productGroups": {
+          "type": "array<ProductGroup>",
+          "evidence": "Key 'productGroups' read as List in TicketsAndDiscountsResponse."
+        }
+      },
+      "evidence": "Fields read by TicketsAndDiscountsResponse.fromJson/fromMap in the client model."
+    },
+    "Product": {
+      "open": true,
+      "fields": {},
+      "evidence": "Product is an open object in the client model; no named field set was traced."
+    },
+    "ProductGroup": {
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Key 'id' read with num check in ProductGroup."
+        },
+        "lt": {
+          "type": "string",
+          "evidence": "Key 'lt' read in ProductGroup."
+        },
+        "en": {
+          "type": "string",
+          "evidence": "Key 'en' read in ProductGroup."
+        },
+        "sub_LT": {
+          "type": "string",
+          "evidence": "Key 'sub_LT' read in ProductGroup."
+        },
+        "sub_EN": {
+          "type": "string",
+          "evidence": "Key 'sub_EN' read in ProductGroup."
+        },
+        "subGroups": {
+          "type": "array<ProductGroup>",
+          "evidence": "Key 'subGroups' read as List in ProductGroup."
+        },
+        "ticketTypes": {
+          "type": "array<TicketType>",
+          "evidence": "Key 'ticketTypes' read as List in ProductGroup."
+        },
+        "productIds": {
+          "type": "array<float64>",
+          "evidence": "Key 'productIds' read as List in ProductGroup."
+        }
+      },
+      "evidence": "Fields read by ProductGroup.fromJson/fromMap in the client model."
+    },
+    "TicketType": {
+      "fields": {
+        "lt": {
+          "type": "string",
+          "evidence": "Key 'lt' read in TicketType."
+        },
+        "en": {
+          "type": "string",
+          "evidence": "Key 'en' read in TicketType."
+        },
+        "sub_LT": {
+          "type": "string",
+          "evidence": "Key 'sub_LT' read in TicketType."
+        },
+        "sub_EN": {
+          "type": "string",
+          "evidence": "Key 'sub_EN' read in TicketType."
+        },
+        "subTypes": {
+          "type": "array<TicketType>",
+          "evidence": "Key 'subTypes' read as List in TicketType."
+        },
+        "productIds": {
+          "type": "array<float64>",
+          "evidence": "Key 'productIds' read as List in TicketType."
+        }
+      },
+      "evidence": "Fields read by TicketType.fromJson/fromMap in the client model."
+    },
+    "DiscountType": {
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Key 'id' read with num check in DiscountType."
+        },
+        "title": {
+          "type": "string",
+          "evidence": "Key 'title' read in DiscountType."
+        }
+      },
+      "evidence": "Fields read by DiscountType.fromJson/fromMap in the client model."
+    },
+    "ParkingConfig": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Key 'id' read with int check in ParkingConfig."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Key 'name' read in ParkingConfig."
+        },
+        "confidential_name": {
+          "type": "string",
+          "evidence": "Key 'confidential_name' read in ParkingConfig."
+        },
+        "description": {
+          "type": "string",
+          "evidence": "Key 'description' read in ParkingConfig."
+        },
+        "descriptionFull": {
+          "type": "string",
+          "evidence": "Key 'descriptionFull' read in ParkingConfig."
+        },
+        "work_days": {
+          "type": "string",
+          "evidence": "Key 'work_days' read in ParkingConfig."
+        },
+        "color": {
+          "type": "string",
+          "evidence": "Key 'color' read in ParkingConfig."
+        },
+        "orderInitializationType": {
+          "type": "integer",
+          "evidence": "Key 'orderInitializationType' read with int check in ParkingConfig."
+        },
+        "payTimeLimit": {
+          "type": "integer",
+          "evidence": "Key 'payTimeLimit' read with int check in ParkingConfig."
+        },
+        "price": {
+          "type": "float64",
+          "evidence": "Key 'price' read with num check in ParkingConfig."
+        },
+        "isOpenLot": {
+          "type": "boolean",
+          "evidence": "Key 'isOpenLot' read with bool check in ParkingConfig."
+        }
+      },
+      "evidence": "Fields read by ParkingConfig.fromJson/fromMap in the client model."
+    }
+  }
 }

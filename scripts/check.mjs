@@ -360,6 +360,28 @@ for (const target of targets) {
   }
 }
 
+// --- gateway response shapes -----------------------------------------------
+const responseKinds = ["map", "array", "model", "scalar", "void", "binary"];
+const builtinResponses = new Set(["GatewayResponse", "String", "float64", "bytes", "void"]);
+const responseModels = gateway.responseModels ?? {};
+for (const target of targets) {
+  assert.ok(target.response, `${target.id}: missing response shape`);
+  assert.ok(responseKinds.includes(target.response.kind), `${target.id}: invalid response kind`);
+  assert.ok(target.response.model, `${target.id}: missing response model`);
+  assert.ok(target.response.evidence, `${target.id}: missing response evidence`);
+  if (!builtinResponses.has(target.response.model)) {
+    assert.ok(responseModels[target.response.model], `${target.id}: response model ${target.response.model} is not declared`);
+  }
+}
+for (const [name, model] of Object.entries(responseModels)) {
+  assert.ok(model.evidence, `gateway response model ${name}: missing evidence`);
+  for (const [fieldName, field] of Object.entries(model.fields ?? {})) {
+    assert.ok(field.type, `gateway response model ${name}.${fieldName}: missing type`);
+    assert.notEqual(field.type, "unknown", `gateway response model ${name}.${fieldName}: type is unknown`);
+    assert.ok(field.evidence, `gateway response model ${name}.${fieldName}: missing evidence`);
+  }
+}
+
 const messageCount = channels.reduce((total, channel) => total + (channel.messages?.serverMessages?.length ?? 0), 0);
 console.log(
   `OK: ${catalogued.size} HTTP operations, ${targets.length} gateway targets, ` +
