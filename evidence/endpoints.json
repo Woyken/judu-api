@@ -12,22 +12,39 @@
       "tag": "Authentication",
       "summary": "Log in with email and password",
       "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiLogin"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_login",
+        "addr": "0xb6b224"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiLogin; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _login (0xb6b224) builds Options(method POST) for /api/application-login and merges the argument map into the request data; auth_repository.login (0xb6b080) constructs {email, password}. Response is decoded by Token.fromJson (token, refresh_token). Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Constructed by auth_repository.login at 0xb6b0f0 as the value of key 'email'."
+            },
+            "password": {
+              "type": "string",
+              "evidence": "Constructed by auth_repository.login at 0xb6b104 as the value of key 'password'."
+            }
+          },
+          "evidence": "Body map keys 'email' and 'password' are inserted at auth_repository.login 0xb6b0f0/0xb6b104 and passed to _AppApi.login; _login adds them to the Dio data map before POST."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": [
+          "token",
+          "refresh_token"
+        ],
+        "evidence": "auth_repository.login calls Token.fromJson; Token.fromJson reads keys 'token' and 'refresh_token' (token.dart 0xaed750/0xaed76c)."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -40,22 +57,35 @@
       "tag": "Authentication",
       "summary": "Log in with a Google mobile credential",
       "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiGoogleLogin"
+        "file": "package:judu/logic/repositories/auth_repository.dart",
+        "symbol": "loginWithGoogle",
+        "addr": "0xb6a6bc"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGoogleLogin; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "auth_repository.loginWithGoogle (0xb6a6bc) builds {id_token} and calls _publicDio.post('/api/auth/google/mobile'); response keys token and refresh_token are read directly. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "id_token": {
+              "type": "string",
+              "evidence": "Body map key 'id_token' inserted at 0xb6a774 from GoogleSignInAuthentication.idToken."
+            }
+          },
+          "evidence": "Map literal with key 'id_token' at auth_repository.loginWithGoogle 0xb6a774, passed to _publicDio.post."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": [
+          "token",
+          "refresh_token"
+        ],
+        "evidence": "loginWithGoogle reads response map keys 'token' (0xb6a81c) and 'refresh_token' (0xb6a87c)."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -68,22 +98,30 @@
       "tag": "Authentication",
       "summary": "Request a password reset verification code",
       "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiRequestPasswordReset"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiRequestPasswordReset",
+        "addr": "0xbb35fc"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiRequestPasswordReset; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _apiRequestPasswordReset (0xbb35fc) posts a caller map; forgot_password_email_step and forgot_password_code_step construct {email}. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at forgot_password_email_step 0xbb41f8 and forgot_password_code_step 0xbb34d8."
+            }
+          },
+          "evidence": "Map literal key 'email' at both password-reset call sites; passed to _AppApi.apiRequestPasswordReset."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Callers ignore the decoded response body."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -96,22 +134,34 @@
       "tag": "Authentication",
       "summary": "Check a password reset verification code",
       "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiCheckResetCode"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiCheckResetCode",
+        "addr": "0xbb318c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiCheckResetCode; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _apiCheckResetCode (0xbb318c) posts a caller map; forgot_password_code_step constructs {email, password_reset_code}. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xbb3038."
+            },
+            "password_reset_code": {
+              "type": "string",
+              "evidence": "Key 'password_reset_code' inserted at 0xbb305c."
+            }
+          },
+          "evidence": "Map literal keys at forgot_password_code_step 0xbb3038/0xbb305c."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Caller ignores the decoded response body."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -124,22 +174,38 @@
       "tag": "Authentication",
       "summary": "Set a new password after reset verification",
       "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiSetNewPassword"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSetNewPassword",
+        "addr": "0xbb4d1c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiSetNewPassword; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _apiSetNewPassword (0xbb4d1c) posts a caller map; forgot_password_password_step constructs {email, password_reset_code, new_password}. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xbb4bb8."
+            },
+            "password_reset_code": {
+              "type": "string",
+              "evidence": "Key 'password_reset_code' inserted at 0xbb4bdc."
+            },
+            "new_password": {
+              "type": "string",
+              "evidence": "Key 'new_password' inserted at 0xbb4bf4."
+            }
+          },
+          "evidence": "Map literal keys at forgot_password_password_step 0xbb4bb8/0xbb4bdc/0xbb4bf4."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Caller ignores the decoded response body."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -151,26 +217,131 @@
       "path": "/api/token/refresh",
       "tag": "Authentication",
       "summary": "Refresh an expired access token",
-      "auth": "unknown",
+      "auth": "none",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "refreshToken"
+        "file": "package:judu/logic/services/api_client.dart",
+        "symbol": "AuthInterceptor._performTokenRefresh",
+        "addr": "0xd23ba4"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart refreshToken; runtime probe: OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token",
+      "evidence": "api_client.dart AuthInterceptor._performTokenRefresh (0xd23ba4) posts {refresh_token} with _publicDio. Runtime probe: OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "refresh_token": {
+              "type": "string",
+              "evidence": "Key 'refresh_token' inserted at 0xd23bf8 from the stored token."
+            }
+          },
+          "evidence": "Map literal key 'refresh_token' at 0xd23bf8, passed to Dio.post('/api/token/refresh')."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "TokenResponse",
+        "fields": [
+          "token",
+          "refresh_token"
+        ],
+        "evidence": "The refresh response is decoded by Token.fromJson (token/refresh_token keys)."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token"
+      }
+    },
+    {
+      "operationId": "RegisterMtisAuthorization",
+      "method": "post",
+      "path": "/mtis-authorization",
+      "tag": "Authentication",
+      "summary": "Create an MTIS-linked application account",
+      "auth": "none",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiPalRegister",
+        "addr": "0xb6f388"
+      },
+      "evidence": "pal_api.dart _apiPalRegister (0xb6f388) posts a RegisterRequest; registration_page and registration_legal_page build RegisterRequest(type:'natural', ...). Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "type": {
+              "type": "unknown",
+              "evidence": "Key 'type' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "userEmail": {
+              "type": "unknown",
+              "evidence": "Key 'userEmail' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "password": {
+              "type": "unknown",
+              "evidence": "Key 'password' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "firstName": {
+              "type": "unknown",
+              "evidence": "Key 'firstName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "lastName": {
+              "type": "unknown",
+              "evidence": "Key 'lastName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "companyCode": {
+              "type": "unknown",
+              "evidence": "Key 'companyCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "companyName": {
+              "type": "unknown",
+              "evidence": "Key 'companyName' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "vatCode": {
+              "type": "unknown",
+              "evidence": "Key 'vatCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "country": {
+              "type": "unknown",
+              "evidence": "Key 'country' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "city": {
+              "type": "unknown",
+              "evidence": "Key 'city' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "address": {
+              "type": "unknown",
+              "evidence": "Key 'address' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "selfEmploymentCertificateNumber": {
+              "type": "unknown",
+              "evidence": "Key 'selfEmploymentCertificateNumber' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "mtisUserId": {
+              "type": "unknown",
+              "evidence": "Key 'mtisUserId' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "newsletter1": {
+              "type": "unknown",
+              "evidence": "Key 'newsletter1' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            },
+            "personalizedAds": {
+              "type": "unknown",
+              "evidence": "Key 'personalizedAds' emitted by RegisterRequest.toJson (0xaec32c onward)."
+            }
+          },
+          "evidence": "RegisterRequest.toJson inserts exactly these keys (register_request.dart 0xaec32c-0xaec478); registration_page 0xb6f1f0 constructs the request and sets type='natural'."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is consumed as dynamic by apiPalRegister."
       },
       "runtime": {
-        "probe": "OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required"
       }
     },
     {
@@ -180,22 +351,30 @@
       "tag": "User",
       "summary": "Register a Firebase Cloud Messaging token",
       "auth": "unknown",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiAddFcmToken"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiAddFcmToken",
+        "addr": "0xbb7b30"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiAddFcmToken; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)",
+      "evidence": "pal_api.dart _apiAddFcmToken (0xbb7b30) posts a caller map; push_notification_service constructs {fcmToken}. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed).",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "fcmToken": {
+              "type": "string",
+              "evidence": "Key 'fcmToken' inserted at push_notification_service 0xbb78a4."
+            }
+          },
+          "evidence": "Map literal key 'fcmToken' at push_notification_service 0xbb78a4."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is ignored by FutureExtensions.ignore()."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)"
@@ -208,22 +387,74 @@
       "tag": "User",
       "summary": "Update the current user profile",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiUpdateUserData"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiUpdateUserData",
+        "addr": "0xb9cffc"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiUpdateUserData; runtime probe: OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401",
+      "evidence": "pal_api.dart _apiUpdateUserData (0xb9cffc) patches UserUpdateRequest.toJson(); update_details_page 0xb9cec8 and user_profile 0xb9e574 build _UserUpdateRequest. Runtime probe: OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "firstName": {
+              "type": "unknown",
+              "evidence": "Key 'firstName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "lastName": {
+              "type": "unknown",
+              "evidence": "Key 'lastName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "phoneNumber": {
+              "type": "unknown",
+              "evidence": "Key 'phoneNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "companyCode": {
+              "type": "unknown",
+              "evidence": "Key 'companyCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "companyName": {
+              "type": "unknown",
+              "evidence": "Key 'companyName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "vatCode": {
+              "type": "unknown",
+              "evidence": "Key 'vatCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "country": {
+              "type": "unknown",
+              "evidence": "Key 'country' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "city": {
+              "type": "unknown",
+              "evidence": "Key 'city' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "address": {
+              "type": "unknown",
+              "evidence": "Key 'address' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "selfEmploymentCertificateNumber": {
+              "type": "unknown",
+              "evidence": "Key 'selfEmploymentCertificateNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "newsletter1": {
+              "type": "unknown",
+              "evidence": "Key 'newsletter1' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            },
+            "personalizedAds": {
+              "type": "unknown",
+              "evidence": "Key 'personalizedAds' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+            }
+          },
+          "evidence": "UserUpdateRequest.toJson inserts exactly these keys (user_update_request.dart 0xaec694-0xaec7a8)."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Callers ignore the decoded response body."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401"
@@ -236,22 +467,28 @@
       "tag": "User",
       "summary": "List the current user's saved vehicles",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiGetUserVehicles"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getUserVehicles",
+        "addr": "0xba92d8"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetUserVehicles; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session",
+      "evidence": "pal_api.dart _getUserVehicles (0xba92d8) issues GET /api/user-car/user-vehicles; license_plates_provider reads response key 'vehicles'. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "kind": "model",
+        "model": "UserVehiclesResponse",
+        "fields": [
+          "vehicles"
+        ],
+        "evidence": "license_plates_provider (0xba79b4) reads response key 'vehicles'."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session"
@@ -264,22 +501,34 @@
       "tag": "User",
       "summary": "Create a saved vehicle",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiCreateUserVehicle"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_addUserVehicle",
+        "addr": "0xba957c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiCreateUserVehicle; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _addUserVehicle (0xba957c) posts a caller map; license_plates_provider constructs {numberPlate, vehicleType}. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "numberPlate": {
+              "type": "string",
+              "evidence": "Key 'numberPlate' inserted at license_plates_provider 0xba7718."
+            },
+            "vehicleType": {
+              "type": "unknown",
+              "evidence": "Key 'vehicleType' inserted at 0xba7734."
+            }
+          },
+          "evidence": "Map literal keys at license_plates_provider 0xba7718/0xba7734."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is ignored; the provider refreshes from local state."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -292,22 +541,30 @@
       "tag": "User",
       "summary": "Remove a saved vehicle",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiRemoveUserVehicle"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_removeUserVehicle",
+        "addr": "0xbd2c3c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiRemoveUserVehicle; runtime probe: OPTIONS -> 405 Allow: DELETE",
+      "evidence": "pal_api.dart _removeUserVehicle (0xbd2c3c) sends DELETE /api/user-car/remove with a caller map; license_plates_provider constructs {numberPlate}. Runtime probe: OPTIONS -> 405 Allow: DELETE.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "numberPlate": {
+              "type": "string",
+              "evidence": "Key 'numberPlate' inserted at license_plates_provider 0xbd2a04."
+            }
+          },
+          "evidence": "Map literal key 'numberPlate' at license_plates_provider 0xbd2a04."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is ignored; the provider refreshes from local state."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: DELETE"
@@ -320,25 +577,281 @@
       "tag": "User",
       "summary": "Fetch MTIS account linkage data for the current user",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiGetMtisUserData"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getUserData",
+        "addr": "0xa3a518"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetMtisUserData; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+      "evidence": "pal_api.dart _getUserData (0xa3a518) posts a caller map; mtis_repository.getUserData (0xa3a35c) constructs {DeviceId}. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "DeviceId": {
+              "type": "string",
+              "evidence": "Key 'DeviceId' inserted at mtis_repository.getUserData 0xa3a3cc."
+            }
+          },
+          "evidence": "Map literal key 'DeviceId' at 0xa3a3cc."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is decoded by User.fromJson (many fields); individual HTTP fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetEmailLinkage",
+      "method": "post",
+      "path": "/api/judu/user/legacy-email",
+      "tag": "User",
+      "summary": "Look up legacy e-mail linkage status",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getEmailLinkageStatus",
+        "addr": "0xa69e3c"
+      },
+      "evidence": "algo_api.dart getEmailLinkageStatus (0xa69e3c) posts {email} directly to https://mtis2.m-transportas.lt/api/judu/user/legacy-email. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xa69eac."
+            }
+          },
+          "evidence": "Map literal key 'email' at 0xa69eac."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is decoded by EmailLinkageStatus.fromJson; fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ConfirmEmailPin",
+      "method": "post",
+      "path": "/api/judu/user/legacy-email/confirm",
+      "tag": "User",
+      "summary": "Confirm a legacy e-mail PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "confirmEmailPin",
+        "addr": "0xa6b028"
+      },
+      "evidence": "algo_api.dart confirmEmailPin (0xa6b028) posts {email, pin} directly to https://mtis2.m-transportas.lt/api/judu/user/legacy-email/confirm. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "email": {
+              "type": "string",
+              "evidence": "Key 'email' inserted at 0xa6b09c."
+            },
+            "pin": {
+              "type": "string",
+              "evidence": "Key 'pin' inserted at 0xa6b0b0."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6b09c/0xa6b0b0."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is decoded by EmailLinkageStatus.fromJson; fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "SendPhonePin",
+      "method": "post",
+      "path": "/api/judu/user/SendPin",
+      "tag": "User",
+      "summary": "Send a phone-number verification PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "sendPhoneVerificationPin",
+        "addr": "0xa69910"
+      },
+      "evidence": "algo_api.dart sendPhoneVerificationPin (0xa69910) posts {phoneNumberToConfirm, phoneNumberType:'ParkRide'} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "phoneNumberToConfirm": {
+              "type": "string",
+              "evidence": "Key 'phoneNumberToConfirm' inserted at 0xa6993c."
+            },
+            "phoneNumberType": {
+              "type": "string",
+              "evidence": "Constant 'ParkRide' inserted at 0xa69950/0xa6995c."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6993c and 0xa69950 with constant value 'ParkRide'."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Caller does not decode a typed response."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ConfirmPhonePin",
+      "method": "post",
+      "path": "/api/judu/user/ConfirmPin",
+      "tag": "User",
+      "summary": "Confirm a phone-number verification PIN",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "confirmPhoneVerificationPin",
+        "addr": "0xa6ab24"
+      },
+      "evidence": "algo_api.dart confirmPhoneVerificationPin (0xa6ab24) posts {phoneNumber, phoneNumberType:'ParkRide', pin} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "phoneNumber": {
+              "type": "string",
+              "evidence": "Key 'phoneNumber' inserted at 0xa6ab58."
+            },
+            "phoneNumberType": {
+              "type": "string",
+              "evidence": "Constant 'ParkRide' inserted at 0xa6ab6c/0xa6ab78."
+            },
+            "pin": {
+              "type": "string",
+              "evidence": "Key 'pin' inserted at 0xa6ab84."
+            }
+          },
+          "evidence": "Map literal keys at 0xa6ab58/0xa6ab6c/0xa6ab84."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Caller does not decode a typed response."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "DeactivatePhoneNumber",
+      "method": "post",
+      "path": "/api/judu/user/phone-numbers/deactivate",
+      "tag": "User",
+      "summary": "Deactivate a linked phone number",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "removePhoneNumber",
+        "addr": "0xa60d64"
+      },
+      "evidence": "algo_api.dart removePhoneNumber (0xa60d64) posts {id} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "id": {
+              "type": "integer",
+              "evidence": "Key 'id' inserted at 0xa60d94; value is BoxInt64."
+            }
+          },
+          "evidence": "Map literal key 'id' at 0xa60d94 with an integer value."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Caller does not decode a typed response."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "SubmitFeedback",
+      "method": "post",
+      "path": "/api/judu/user/feedback",
+      "tag": "User",
+      "summary": "Submit in-app user feedback",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/logic/providers/feedback_provider.dart",
+        "symbol": "_submit",
+        "addr": "0xa60008"
+      },
+      "evidence": "feedback_provider.submit (0xa60008) posts {score, feedback, service, appversion, acceptance} directly to https://mtis2.m-transportas.lt/api/judu/user/feedback. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "score": {
+              "type": "integer",
+              "evidence": "Key 'score' inserted at 0xa60068; value is BoxInt64."
+            },
+            "feedback": {
+              "type": "string",
+              "evidence": "Key 'feedback' inserted at 0xa600b4."
+            },
+            "service": {
+              "type": "string",
+              "evidence": "Key 'service' inserted at 0xa600ec."
+            },
+            "appversion": {
+              "type": "string",
+              "evidence": "Key 'appversion' inserted at 0xa60124; value is an interpolated string."
+            },
+            "acceptance": {
+              "type": "unknown",
+              "evidence": "Key 'acceptance' inserted at 0xa60208."
+            }
+          },
+          "evidence": "Map literal keys at 0xa60068-0xa60208."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is ignored; the provider returns void."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
       }
     },
     {
@@ -348,22 +861,24 @@
       "tag": "Mobility",
       "summary": "Fetch disabled-person parking locations",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiGetDisabledParking"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getDisabledParking",
+        "addr": "0x9ac094"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetDisabledParking; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "evidence": "pal_api.dart _getDisabledParking (0x9ac094) issues GET /api/disabled-parking. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<DisabledPersonParking>; individual fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -376,134 +891,24 @@
       "tag": "Mobility",
       "summary": "Fetch public transport shelters",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/api_actions.dart",
-        "symbol": "apiGetShelters"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getShelters",
+        "addr": "0x9721d8"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetShelters; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "evidence": "pal_api.dart _getShelters (0x9721d8) issues GET /api/shelters. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
-      },
-      "runtime": {
-        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
-      }
-    },
-    {
-      "operationId": "AppCurlGateway",
-      "method": "post",
-      "path": "/api/app-curl-gateway",
-      "tag": "Gateway",
-      "summary": "Proxy a partner API request through the application gateway",
-      "auth": "bearer",
-      "source": {
-        "file": "package:judu/data/api/mtis_api_gateway.dart",
-        "symbol": "_makeGatewayRequest"
-      },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/mtis_api_gateway.dart _makeGatewayRequest; runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401",
-      "request": {
-        "pathParams": [],
-        "query": [],
-        "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
-        }
-      },
-      "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
-      },
-      "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"
-      }
-    },
-    {
-      "operationId": "GetBusStops",
-      "method": "post",
-      "path": "/api-algo/get-stops",
-      "tag": "Mobility",
-      "summary": "Fetch bus stops near a location",
-      "auth": "bearer",
-      "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetStops"
-      },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStops; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
-      "request": {
-        "pathParams": [],
-        "query": [],
-        "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
-        }
-      },
-      "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
-      },
-      "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
-      }
-    },
-    {
-      "operationId": "GetBusList",
-      "method": "post",
-      "path": "/api-algo/get-bus-list",
-      "tag": "Mobility",
-      "summary": "Fetch the list of buses for a stop",
-      "auth": "bearer",
-      "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetBusList"
-      },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetBusList; runtime probe: OPTIONS -> 405 Allow: POST",
-      "request": {
-        "pathParams": [],
-        "query": [],
-        "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
-        }
-      },
-      "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
-      },
-      "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
-      }
-    },
-    {
-      "operationId": "GetBikeLockers",
-      "method": "get",
-      "path": "/api-algo/bike-lockers",
-      "tag": "Mobility",
-      "summary": "Fetch bike locker locations",
-      "auth": "bearer",
-      "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetBikeLockers"
-      },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetBikeLockers; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
-      "request": {
-        "pathParams": [],
-        "query": [],
-        "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
-        }
-      },
-      "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<Shelter>; individual fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -516,53 +921,27 @@
       "tag": "Mobility",
       "summary": "Fetch park-and-ride lots",
       "auth": "bearer",
+      "host": "http://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetParkAndRide"
+        "file": "package:judu/logic/providers/park_and_ride_lots_provider.dart",
+        "symbol": "fetchLots",
+        "addr": "0xbbac1c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetParkAndRide; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "evidence": "park_and_ride_lots_provider.fetchLots (0xbbac1c) calls Uri.http('core.judu.lt','/api-algo/park-and-ride') and Dio.getUri. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<ParkAndRideLot>; individual fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
-      }
-    },
-    {
-      "operationId": "SearchAddress",
-      "method": "post",
-      "path": "/api-algo/search-address",
-      "tag": "Mobility",
-      "summary": "Search addresses by text",
-      "auth": "bearer",
-      "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiSearchAddress"
-      },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiSearchAddress; runtime probe: OPTIONS -> 405 Allow: POST",
-      "request": {
-        "pathParams": [],
-        "query": [],
-        "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
-        }
-      },
-      "response": {
-        "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
-      },
-      "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
       }
     },
     {
@@ -572,22 +951,58 @@
       "tag": "Mobility",
       "summary": "Plan a public transport route",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiSearchRoute"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSearchRoute",
+        "addr": "0x6d8a48"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiSearchRoute; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+      "evidence": "pal_api.dart _apiSearchRoute (0x6d8a48) posts Options(method POST) to /api-algo/search-route; route_planner_repository builds the body at 0x6d7b0c-0x6d7d4c. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "numItineraries": {
+              "type": "integer",
+              "evidence": "Key 'numItineraries' with constant 2 at 0x6d7b0c."
+            },
+            "fromLat": {
+              "type": "float64",
+              "evidence": "Key 'fromLat' at 0x6d7b20; value is a double."
+            },
+            "fromLng": {
+              "type": "float64",
+              "evidence": "Key 'fromLng' at 0x6d7b88; value is a double."
+            },
+            "toLat": {
+              "type": "float64",
+              "evidence": "Key 'toLat' at 0x6d7bec; value is a double."
+            },
+            "toLng": {
+              "type": "float64",
+              "evidence": "Key 'toLng' at 0x6d7c54; value is a double."
+            },
+            "depart": {
+              "type": "boolean",
+              "evidence": "Key 'depart' with constant true at 0x6d7cb8."
+            },
+            "dateTime": {
+              "type": "string",
+              "evidence": "Key 'dateTime' at 0x6d7ccc; value is DateTime.toIso8601String()."
+            },
+            "routeMode": {
+              "type": "string",
+              "evidence": "Key 'routeMode' with constant 'WALK' at 0x6d7d38."
+            }
+          },
+          "evidence": "Map literal keys and values at route_planner_repository 0x6d7b0c-0x6d7d4c."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is used as List<RouteSegment>; individual fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
@@ -600,50 +1015,172 @@
       "tag": "Mobility",
       "summary": "Fetch the departure board for a stop",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetStopBoard"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getStopDepartures",
+        "addr": "0x6e98d8"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStopBoard; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _getStopDepartures (0x6e98d8) posts Options(method POST) to /api-algo/stop-board; dashboard_provider builds the body at 0x6e96f4-0x6e974c. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "stop": {
+              "type": "integer",
+              "evidence": "Key 'stop' at 0x6e96f4; value is BoxInt64."
+            },
+            "minutes": {
+              "type": "integer",
+              "evidence": "Key 'minutes' with constant 120 at 0x6e9728."
+            },
+            "limit": {
+              "type": "integer",
+              "evidence": "Key 'limit' with constant 100 at 0x6e973c."
+            }
+          },
+          "evidence": "Map literal keys at dashboard_provider 0x6e96f4/0x6e9728/0x6e973c."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is decoded into StopDashboardResponse; fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
       }
     },
     {
-      "operationId": "GetLocationAddress",
-      "method": "post",
-      "path": "/api-algo/get-location-address",
+      "operationId": "GetBikeLockers",
+      "method": "get",
+      "path": "/api-algo/bike-lockers",
       "tag": "Mobility",
-      "summary": "Reverse-geocode a coordinate to an address",
+      "summary": "Fetch bike locker locations",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
-        "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetClosestAdressByCoordinates"
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getBikeLockers",
+        "addr": "0x9aa80c"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetClosestAdressByCoordinates; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "pal_api.dart _getBikeLockers (0x9aa80c) issues GET /api-algo/bike-lockers. Runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<BikeLocker>; individual fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "SearchAddress",
+      "method": "post",
+      "path": "/api-algo/search-address",
+      "tag": "Mobility",
+      "summary": "Search addresses by text",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_apiSearchArcGisAddress",
+        "addr": "0xa7531c"
+      },
+      "evidence": "pal_api.dart _apiSearchArcGisAddress (0xa7531c) posts Options(method POST) to /api-algo/search-address; route_planner_repository builds the body at 0xa75164-0xa75194. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "search": {
+              "type": "string",
+              "evidence": "Key 'search' at 0xa75164."
+            },
+            "limit": {
+              "type": "integer",
+              "evidence": "Key 'limit' with constant 20 at 0xa75178."
+            },
+            "language": {
+              "type": "string",
+              "evidence": "Key 'language' at 0xa7518c."
+            }
+          },
+          "evidence": "Map literal keys at route_planner_repository 0xa75164/0xa75178/0xa7518c."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is mapped into List<AddressSearchResult>; fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetBusStops",
+      "method": "post",
+      "path": "/api-algo/get-stops",
+      "tag": "Mobility",
+      "summary": "Fetch bus stops near a location",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getStops",
+        "addr": "0xbcbbe8"
+      },
+      "evidence": "pal_api.dart _getStops (0xbcbbe8) sends the POST with a Null data argument to /api-algo/get-stops. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "The generated call passes Null as the Dio data argument to Options.compose; no request body is constructed."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is mapped into List<BusStop>; fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetBusList",
+      "method": "post",
+      "path": "/api-algo/get-bus-list",
+      "tag": "Mobility",
+      "summary": "Fetch the list of buses for a stop",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/pal_api.dart",
+        "symbol": "_getBuses",
+        "addr": "0xbcc440"
+      },
+      "evidence": "pal_api.dart _getBuses (0xbcc440) sends the POST with a Null data argument to /api-algo/get-bus-list. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "The generated call passes Null as the Dio data argument to Options.compose; no request body is constructed."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is mapped into Map<BusType, List<Bus>>; fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -656,25 +1193,33 @@
       "tag": "Mobility",
       "summary": "Fetch available transport routes",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetRoutes"
+        "symbol": "apiGetRoutes",
+        "addr": "0x718738"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetRoutes; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "algo_api.dart apiGetRoutes (0x718738) maps a List<GetRoutesRequest> and posts {routes: [...]} via _post to api-algo/get-routes. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "routes": {
+              "type": "array<GetRoutesRequest>",
+              "evidence": "Key 'routes' at 0x718774; value is ListBase.map(...).toList() of GetRoutesRequest.toJson()."
+            }
+          },
+          "evidence": "apiGetRoutes builds a map with key 'routes' at 0x718774 and encodes it before _post."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<GetRoutesResponse>; fields were not catalogued."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
       }
     },
     {
@@ -684,22 +1229,46 @@
       "tag": "Mobility",
       "summary": "Fetch a single transport route",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetSingleRoute"
+        "symbol": "apiGetSingleRoute",
+        "addr": "0x9876fc"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetSingleRoute; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "algo_api.dart apiGetSingleRoute (0x9876fc) posts {bus, side, type, lat, lng} via _post to api-algo/get-single-route. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "bus": {
+              "type": "unknown",
+              "evidence": "Key 'bus' at 0x987740."
+            },
+            "side": {
+              "type": "unknown",
+              "evidence": "Key 'side' at 0x987754."
+            },
+            "type": {
+              "type": "unknown",
+              "evidence": "Key 'type' at 0x987768."
+            },
+            "lat": {
+              "type": "float64",
+              "evidence": "Key 'lat' at 0x987778."
+            },
+            "lng": {
+              "type": "float64",
+              "evidence": "Key 'lng' at 0x98778c."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x987740-0x98778c."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response type was not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -712,22 +1281,42 @@
       "tag": "Mobility",
       "summary": "Fetch a stop timetable",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetStopBusScheduleByDay"
+        "symbol": "apiGetStopBusScheduleByDay",
+        "addr": "0x987e24"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStopBusScheduleByDay; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "algo_api.dart apiGetStopBusScheduleByDay (0x987e24) posts {bus, stop, type, day} via _post to api-algo/stop-schedule. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "bus": {
+              "type": "unknown",
+              "evidence": "Key 'bus' at 0x987e6c."
+            },
+            "stop": {
+              "type": "unknown",
+              "evidence": "Key 'stop' at 0x987e80."
+            },
+            "type": {
+              "type": "unknown",
+              "evidence": "Key 'type' at 0x987ea8."
+            },
+            "day": {
+              "type": "unknown",
+              "evidence": "Key 'day' at 0x987eb8."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x987e6c-0x987eb8."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<ScheduleItem>; fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -740,25 +1329,287 @@
       "tag": "Mobility",
       "summary": "Fetch a trip timetable",
       "auth": "bearer",
+      "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/algo_api.dart",
-        "symbol": "apiGetTripSchedule"
+        "symbol": "apiGetTripSchedule",
+        "addr": "0x9887f8"
       },
-      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetTripSchedule; runtime probe: OPTIONS -> 405 Allow: POST",
+      "evidence": "algo_api.dart apiGetTripSchedule (0x9887f8) posts {tripId, serviceDate} via _post to api-algo/trip-schedule. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "unknown",
-          "evidence": "Request construction not yet traced in disassembly."
+          "kind": "object",
+          "fields": {
+            "tripId": {
+              "type": "unknown",
+              "evidence": "Key 'tripId' at 0x988834."
+            },
+            "serviceDate": {
+              "type": "unknown",
+              "evidence": "Key 'serviceDate' at 0x988848."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0x988834/0x988848."
         }
       },
       "response": {
         "kind": "unknown",
-        "evidence": "Response body and status not established by the current evidence."
+        "evidence": "Response is mapped into List<TripScheduleItem>; fields were not catalogued."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetLocationAddress",
+      "method": "post",
+      "path": "/api-algo/get-location-address",
+      "tag": "Mobility",
+      "summary": "Reverse-geocode a coordinate to an address",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetClosestAdressByCoordinates",
+        "addr": "0xa45bb4"
+      },
+      "evidence": "algo_api.dart apiGetClosestAdressByCoordinates (0xa45bb4) posts {lat, lng, language} via _post to api-algo/get-location-address. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "lat": {
+              "type": "float64",
+              "evidence": "Key 'lat' at 0xa45bf0."
+            },
+            "lng": {
+              "type": "float64",
+              "evidence": "Key 'lng' at 0xa45c30."
+            },
+            "language": {
+              "type": "string",
+              "evidence": "Key 'language' at 0xa45c70."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa45bf0/0xa45c30/0xa45c70."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response type was not catalogued."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "AppCurlGateway",
+      "method": "post",
+      "path": "/api/app-curl-gateway",
+      "tag": "Gateway",
+      "summary": "Proxy a partner API request through the application gateway",
+      "auth": "bearer",
+      "host": "https://core.judu.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "makeGatewayRequest",
+        "addr": "0x6feb60"
+      },
+      "evidence": "api_actions.makeGatewayRequest (0x6feb60) and pal_api._makeGatewayRequest (0x990338) post to /api/app-curl-gateway. Repository call sites build GatewayRequest objects with url/body/method/authenticated (e.g. mtis_repository 0x98ffcc). Runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "url": {
+              "type": "string",
+              "evidence": "Key 'url' at 0x6febbc and GatewayRequest.toJson 0x99055c."
+            },
+            "body": {
+              "type": "string",
+              "evidence": "Key 'body' at 0x6febd0; callers pass a jsonEncode(...) result or an empty string."
+            },
+            "method": {
+              "type": "string",
+              "evidence": "Key 'method' at 0x6febe0; repository callers map HttpMethod enum to 'GET'/'POST'."
+            },
+            "authenticated": {
+              "type": "integer",
+              "evidence": "Key 'authenticated' at 0x6febf0; api_actions always writes 2, repository-built GatewayRequest writes 1."
+            }
+          },
+          "evidence": "Map literal in makeGatewayRequest 0x6febbc-0x6fec00 and GatewayRequest.toJson 0x99055c-0x990608."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "The gateway response body is decoded per target by the caller."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetNotifications",
+      "method": "get",
+      "path": "/api/notifications/{token}",
+      "tag": "Notifications",
+      "summary": "Fetch app notifications for an FCM token",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetNotifications",
+        "addr": "0x99e250"
+      },
+      "evidence": "api_actions.apiGetNotifications (0x99e250) interpolates the FCM token into 'api/notifications/' and issues Dio.getUri against https://mtis2.m-transportas.lt. Runtime probe on mtis2: GET -> 401.",
+      "request": {
+        "pathParams": [
+          {
+            "name": "token",
+            "type": "string",
+            "evidence": "Interpolated from FirebaseMessaging.getToken() into 'api/notifications/' at 0x99e2a8."
+          }
+        ],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "NotificationsResponse",
+        "fields": [
+          "notifications"
+        ],
+        "evidence": "Response is decoded by NotificationsResponse.fromJson, which reads key 'notifications' (notification.dart 0x99e3b8)."
+      },
+      "runtime": {
+        "probe": "GET -> 401"
+      }
+    },
+    {
+      "operationId": "DetectPhoneNumber",
+      "method": "get",
+      "path": "/api/partner/user/PhoneNumberDetect",
+      "tag": "User",
+      "summary": "Detect the current user's phone number via MTIS",
+      "auth": "bearer",
+      "host": "http://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiDetectNumber",
+        "addr": "0x990660"
+      },
+      "evidence": "api_actions.apiDetectNumber (0x990660) calls Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect') and Dio.getUri. Runtime probe on mtis2: GET -> 400 JSON userPhoneDetectFailed (route exists, no auth challenge observed).",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "model",
+        "model": "PhoneDetectResponse",
+        "fields": [
+          "mobileToken"
+        ],
+        "evidence": "apiDetectNumber reads response key 'mobileToken' at 0x990714."
+      },
+      "runtime": {
+        "probe": "GET -> 400 JSON userPhoneDetectFailed"
+      }
+    },
+    {
+      "operationId": "GetUserConfig",
+      "method": "post",
+      "path": "/api/judu/user/config",
+      "tag": "User",
+      "summary": "Fetch MTIS user configuration",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getUserConfig",
+        "addr": "0xa39cc8"
+      },
+      "evidence": "algo_api.dart getUserConfig (0xa39cc8) posts {deviceId, locale} via _post(domain: mtis2.m-transportas.lt). Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "deviceId": {
+              "type": "string",
+              "evidence": "Key 'deviceId' at 0xa39d00."
+            },
+            "locale": {
+              "type": "string",
+              "evidence": "Key 'locale' at 0xa39d44."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa39d00/0xa39d44."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response type was not catalogued."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetParkingFare",
+      "method": "post",
+      "path": "/api/judu/parking/fare",
+      "tag": "Mobility",
+      "summary": "Fetch the parking fare for a zone and vehicle",
+      "auth": "bearer",
+      "host": "https://mtis2.m-transportas.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getParkingFareInfo",
+        "addr": "0xa645e4"
+      },
+      "evidence": "algo_api.dart getParkingFareInfo (0xa645e4) posts {zoneId, autoNumber, vehicleTypeId} directly to https://mtis2.m-transportas.lt/api/judu/parking/fare. Runtime probe on mtis2: POST empty body -> 401.",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "object",
+          "fields": {
+            "zoneId": {
+              "type": "integer",
+              "evidence": "Key 'zoneId' at 0xa64628; value is BoxInt64."
+            },
+            "autoNumber": {
+              "type": "string",
+              "evidence": "Key 'autoNumber' at 0xa64650."
+            },
+            "vehicleTypeId": {
+              "type": "integer",
+              "evidence": "Key 'vehicleTypeId' at 0xa64664; value is BoxInt64."
+            }
+          },
+          "evidence": "Map literal keys at algo_api 0xa64628-0xa64664."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response is decoded by ParkingFareInfo.fromJson; fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "POST empty body -> 401"
       }
     }
   ],

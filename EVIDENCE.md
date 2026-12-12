@@ -27,6 +27,23 @@ unauthenticated probes. It is not a claim about the server's complete contract.
 5. Compile the catalog into TypeSpec. Unknown response bodies remain
    `UnresolvedResponse`.
 
+## Hosts
+
+The compiled document has one `@server` (`https://core.judu.lt`), but not every
+operation targets that host. Each operation records `x-host` (and the catalog
+records `host`), because OpenAPI paths are host-relative:
+
+- `https://core.judu.lt` — auth, user, shelters, `/api-algo/*`, gateway
+- `http://core.judu.lt` — `/api-algo/park-and-ride` (the client uses `Uri.http`)
+- `https://mtis2.m-transportas.lt` — notifications and `api/judu/*` account calls
+- `http://mtis2.m-transportas.lt` — `api/partner/user/PhoneNumberDetect`
+
+`api/partner/*` calls built with `makeGatewayRequest` or `GatewayRequest` are
+posted inside `/api/app-curl-gateway` and are **not** OpenAPI paths. They are
+tracked in `evidence/gateway-operations.json` and `GATEWAY.md`. The `api/judu/*`
+calls in `algo_api.dart` are direct calls to `mtis2.m-transportas.lt`, not
+gateway targets.
+
 ## Non-goals
 
 - No authenticated account actions, purchases, parking sessions, or writes.

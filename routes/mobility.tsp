@@ -8,8 +8,17 @@ namespace Judu;
 @tag("Mobility")
 @summary("Fetch disabled-person parking locations")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/api_actions.dart", symbol: "apiGetDisabledParking", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getDisabledParking",
+    addr: "0x9ac094",
+    evidence: "GET /api/disabled-parking; OPTIONS -> 405 Allow: GET; GET -> 401",
+  }
+)
+@doc("The response is mapped into disabled-person parking objects; individual fields were not catalogued.")
 op GetDisabledParking(): UnresolvedResponse;
 
 @route("/api/shelters")
@@ -17,115 +26,233 @@ op GetDisabledParking(): UnresolvedResponse;
 @tag("Mobility")
 @summary("Fetch public transport shelters")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/api_actions.dart", symbol: "apiGetShelters", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getShelters",
+    addr: "0x9721d8",
+    evidence: "GET /api/shelters; OPTIONS -> 405 Allow: GET; GET -> 401",
+  }
+)
+@doc("The response is mapped into shelter objects; individual fields were not catalogued.")
 op ListShelters(): UnresolvedResponse;
-
-@route("/api-algo/get-stops")
-@post
-@tag("Mobility")
-@summary("Fetch bus stops near a location")
-@useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetStops", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetBusStops(@body body?: unknown): UnresolvedResponse;
-
-@route("/api-algo/get-bus-list")
-@post
-@tag("Mobility")
-@summary("Fetch the list of buses for a stop")
-@useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetBusList", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetBusList(@body body?: unknown): UnresolvedResponse;
-
-@route("/api-algo/bike-lockers")
-@get
-@tag("Mobility")
-@summary("Fetch bike locker locations")
-@useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetBikeLockers", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetBikeLockers(): UnresolvedResponse;
 
 @route("/api-algo/park-and-ride")
 @get
 @tag("Mobility")
 @summary("Fetch park-and-ride lots")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetParkAndRide", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
+@extension("x-host", "http://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/logic/providers/park_and_ride_lots_provider.dart",
+    symbol: "fetchLots",
+    addr: "0xbbac1c",
+    evidence: "Uri.http('core.judu.lt','/api-algo/park-and-ride') then Dio.getUri; OPTIONS -> 405 Allow: GET; GET -> 401",
+  }
+)
+@doc("The client uses plain HTTP for this call. The response is mapped into park-and-ride lot objects.")
 op GetParkAndRide(): UnresolvedResponse;
-
-@route("/api-algo/search-address")
-@post
-@tag("Mobility")
-@summary("Search addresses by text")
-@useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiSearchAddress", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op SearchAddress(@body body?: unknown): UnresolvedResponse;
 
 @route("/api-algo/search-route")
 @post
 @tag("Mobility")
 @summary("Plan a public transport route")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiSearchRoute", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
-op SearchRoute(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_apiSearchRoute",
+    addr: "0x6d8a48",
+    evidence: "Body keys at route_planner_repository 0x6d7b0c-0x6d7d4c; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+  }
+)
+@doc("Request body contains the origin, destination, departure flag, ISO-8601 departure time and route mode.")
+op SearchRoute(@body body?: SearchRouteRequest): UnresolvedResponse;
 
 @route("/api-algo/stop-board")
 @post
 @tag("Mobility")
 @summary("Fetch the departure board for a stop")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetStopBoard", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetStopBoard(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getStopDepartures",
+    addr: "0x6e98d8",
+    evidence: "Body keys stop/minutes/limit at dashboard_provider 0x6e96f4-0x6e973c; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains the stop id, the look-ahead minutes and a result limit.")
+op GetStopBoard(@body body?: StopBoardRequest): UnresolvedResponse;
 
-@route("/api-algo/get-location-address")
+@route("/api-algo/bike-lockers")
+@get
+@tag("Mobility")
+@summary("Fetch bike locker locations")
+@useAuth(JuduBearerAuth)
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getBikeLockers",
+    addr: "0x9aa80c",
+    evidence: "GET /api-algo/bike-lockers; OPTIONS -> 405 Allow: GET; GET -> 401",
+  }
+)
+@doc("The response is mapped into bike locker objects.")
+op GetBikeLockers(): UnresolvedResponse;
+
+@route("/api-algo/search-address")
 @post
 @tag("Mobility")
-@summary("Reverse-geocode a coordinate to an address")
+@summary("Search addresses by text")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetClosestAdressByCoordinates", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetLocationAddress(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_apiSearchArcGisAddress",
+    addr: "0xa7531c",
+    evidence: "Body keys search/limit/language at route_planner_repository 0xa75164-0xa7518c; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains the search text, a result limit and a language code.")
+op SearchAddress(@body body?: AddressSearchRequest): UnresolvedResponse;
+
+@route("/api-algo/get-stops")
+@post
+@tag("Mobility")
+@summary("Fetch bus stops near a location")
+@useAuth(JuduBearerAuth)
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getStops",
+    addr: "0xbcbbe8",
+    evidence: "Empty data map passed to POST /api-algo/get-stops; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+  }
+)
+@doc("The client sends this POST without a request body.")
+op GetBusStops(): UnresolvedResponse;
+
+@route("/api-algo/get-bus-list")
+@post
+@tag("Mobility")
+@summary("Fetch the list of buses for a stop")
+@useAuth(JuduBearerAuth)
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/pal_api.dart",
+    symbol: "_getBuses",
+    addr: "0xbcc440",
+    evidence: "Empty data map passed to POST /api-algo/get-bus-list; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("The client sends this POST without a request body.")
+op GetBusList(): UnresolvedResponse;
 
 @route("/api-algo/get-routes")
 @post
 @tag("Mobility")
 @summary("Fetch available transport routes")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetRoutes", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetRoutes(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/algo_api.dart",
+    symbol: "apiGetRoutes",
+    addr: "0x718738",
+    evidence: "Body key routes at 0x718774, list of GetRoutesRequest.toJson; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+  }
+)
+@doc("Request body wraps a list of bus/side/type route descriptors under the key routes.")
+op GetRoutes(@body body?: GetRoutesBody): UnresolvedResponse;
 
 @route("/api-algo/get-single-route")
 @post
 @tag("Mobility")
 @summary("Fetch a single transport route")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetSingleRoute", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetSingleRoute(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/algo_api.dart",
+    symbol: "apiGetSingleRoute",
+    addr: "0x9876fc",
+    evidence: "Body keys bus/side/type/lat/lng at 0x987740-0x98778c; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains the route descriptors and a coordinate.")
+op GetSingleRoute(@body body?: GetSingleRouteRequest): UnresolvedResponse;
 
 @route("/api-algo/stop-schedule")
 @post
 @tag("Mobility")
 @summary("Fetch a stop timetable")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetStopBusScheduleByDay", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetStopSchedule(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/algo_api.dart",
+    symbol: "apiGetStopBusScheduleByDay",
+    addr: "0x987e24",
+    evidence: "Body keys bus/stop/type/day at 0x987e6c-0x987eb8; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains the bus, stop, type and day selectors.")
+op GetStopSchedule(@body body?: GetStopScheduleRequest): UnresolvedResponse;
 
 @route("/api-algo/trip-schedule")
 @post
 @tag("Mobility")
 @summary("Fetch a trip timetable")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/algo_api.dart", symbol: "apiGetTripSchedule", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST"})
-@doc("Request and response shapes are not established by the current evidence.")
-op GetTripSchedule(@body body?: unknown): UnresolvedResponse;
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/algo_api.dart",
+    symbol: "apiGetTripSchedule",
+    addr: "0x9887f8",
+    evidence: "Body keys tripId/serviceDate at 0x988834/0x988848; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains the trip id and service date.")
+op GetTripSchedule(@body body?: GetTripScheduleRequest): UnresolvedResponse;
 
+@route("/api-algo/get-location-address")
+@post
+@tag("Mobility")
+@summary("Reverse-geocode a coordinate to an address")
+@useAuth(JuduBearerAuth)
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/algo_api.dart",
+    symbol: "apiGetClosestAdressByCoordinates",
+    addr: "0xa45bb4",
+    evidence: "Body keys lat/lng/language at 0xa45bf0-0xa45c70; OPTIONS -> 405 Allow: POST",
+  }
+)
+@doc("Request body contains a coordinate and language code.")
+op GetLocationAddress(
+  @body body?: GetLocationAddressRequest,
+): UnresolvedResponse;

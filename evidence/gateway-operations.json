@@ -1,0 +1,524 @@
+{
+  "gateway": {
+    "host": "https://core.judu.lt",
+    "path": "/api/app-curl-gateway",
+    "operationId": "AppCurlGateway",
+    "method": "POST",
+    "requestFields": [
+      "url",
+      "body",
+      "method",
+      "authenticated"
+    ],
+    "authenticatedValues": [
+      2,
+      1
+    ],
+    "evidence": "api_actions.makeGatewayRequest 0x6feb60 always writes authenticated=2; repository-built GatewayRequest.toJson (0x99052c) writes the field from the object, observed as 1. body values are jsonEncode(...) results or empty strings."
+  },
+  "targets": [
+    {
+      "id": "ReactivateTicket",
+      "method": "POST",
+      "path": "api/partner/ticket/single",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayReactivateTicket",
+        "addr": "0x6fea60"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "ticketId",
+          "deviceId"
+        ],
+        "evidence": "Body map keys ticketId at 0x6feaac and deviceId at 0x6fead4; jsonEncode then makeGatewayRequest."
+      },
+      "response": "unknown",
+      "evidence": "gatewayReactivateTicket (0x6fea60) builds {ticketId, deviceId}, calls api_actions.makeGatewayRequest with method POST."
+    },
+    {
+      "id": "TicketsHistory",
+      "method": "POST",
+      "path": "api/partner/ticket/history",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayTicketsHistory",
+        "addr": "0x96fb94"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "skip",
+          "take",
+          "sortExpression"
+        ],
+        "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'PayDoneTime DESC'."
+      },
+      "response": "ticketOrders",
+      "evidence": "gatewayTicketsHistory (0x96fb94) builds the paging body and reads response key ticketOrders."
+    },
+    {
+      "id": "ParkingsHistory",
+      "method": "POST",
+      "path": "api/partner/parking/history",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayParkingsHistory",
+        "addr": "0x970a88"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "skip",
+          "take",
+          "sortExpression"
+        ],
+        "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'startTime DESC'."
+      },
+      "response": "parkings",
+      "evidence": "gatewayParkingsHistory (0x970a88) builds the paging body and reads response key parkings."
+    },
+    {
+      "id": "GetUserConfig",
+      "method": "POST",
+      "path": "api/partner/user/config",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayGetUserConfig",
+        "addr": "0x98fae4"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "deviceId",
+          "locale"
+        ],
+        "evidence": "Body keys deviceId and locale."
+      },
+      "response": "unknown",
+      "evidence": "gatewayGetUserConfig (0x98fae4) builds {deviceId, locale}."
+    },
+    {
+      "id": "GetTransferTicketsList",
+      "method": "POST",
+      "path": "api/partner/ticket/transfer/TicketList",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayGetTransferTicketsList",
+        "addr": "0x9a8b04"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the body (0x9a8b34)."
+      },
+      "response": "tickets",
+      "evidence": "gatewayGetTransferTicketsList (0x9a8b04) calls makeGatewayRequest with body \"\" and POST; reads response key tickets."
+    },
+    {
+      "id": "StartParking",
+      "method": "POST",
+      "path": "api/partner/parking",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayStartParking",
+        "addr": "0xa64bd4"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "autoNumber",
+          "vehicleTypeId",
+          "zoneId",
+          "paymentTypeId",
+          "cardId",
+          "autoStopTime",
+          "reminder"
+        ],
+        "evidence": "Body is built by active_parking_provider before the call; keys autoNumber/vehicleTypeId/zoneId/paymentTypeId/cardId/autoStopTime/reminder at 0xa636f4-0xa6387c."
+      },
+      "response": "unknown",
+      "evidence": "gatewayStartParking (0xa64bd4) forwards the caller body to makeGatewayRequest with method POST."
+    },
+    {
+      "id": "ActivateTicket",
+      "method": "POST",
+      "path": "api/partner/ticket/activate",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayActivateTicket",
+        "addr": "0xa655d0"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "productId",
+          "deviceId"
+        ],
+        "evidence": "Body keys productId and deviceId."
+      },
+      "response": "unknown",
+      "evidence": "gatewayActivateTicket (0xa655d0) builds {productId, deviceId}."
+    },
+    {
+      "id": "PurchaseTicket",
+      "method": "POST",
+      "path": "api/partner/ticket/order",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayPurchaseTicket",
+        "addr": "0xa66834"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "items",
+          "paymentTypeId",
+          "cardId",
+          "banklinkId"
+        ],
+        "evidence": "Body is built by api_actions.purchaseTickets (0xa66638-0xa66740): items plus paymentTypeId and either cardId or banklinkId."
+      },
+      "response": "banklinkHtml",
+      "evidence": "gatewayPurchaseTicket (0xa66834) forwards the body; api_actions.purchaseTickets reads response key banklinkHtml."
+    },
+    {
+      "id": "AddBankCard",
+      "method": "POST",
+      "path": "api/partner/bankCard/SetupDirect",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayAddBankCard",
+        "addr": "0xa66be0"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "ownerType",
+          "firstName",
+          "lastName",
+          "email",
+          "address"
+        ],
+        "evidence": "Body keys ownerType (constant 'individual'), firstName, lastName, email, address (constant 'Unknown') at 0xa66c14-0xa66c80."
+      },
+      "response": "goToUrl",
+      "evidence": "gatewayAddBankCard (0xa66be0) builds the listed body and reads response key goToUrl."
+    },
+    {
+      "id": "SendPin",
+      "method": "POST",
+      "path": "api/partner/user/SendPin",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewaySendPin",
+        "addr": "0xa6a11c"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "phoneNumberToConfirm",
+          "deviceId"
+        ],
+        "evidence": "Body keys phoneNumberToConfirm and deviceId."
+      },
+      "response": "unknown",
+      "evidence": "gatewaySendPin (0xa6a11c) builds {phoneNumberToConfirm, deviceId}."
+    },
+    {
+      "id": "ConfirmPin",
+      "method": "POST",
+      "path": "api/partner/user/confirmPin",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayConfirmPin",
+        "addr": "0xa6b1c8"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "pin",
+          "phoneNumberToConfirm",
+          "deviceId"
+        ],
+        "evidence": "Body keys pin, phoneNumberToConfirm and deviceId."
+      },
+      "response": "unknown",
+      "evidence": "gatewayConfirmPin (0xa6b1c8) builds the body."
+    },
+    {
+      "id": "TransferTickets",
+      "method": "POST",
+      "path": "api/partner/ticket/transfer",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayTransferTickets",
+        "addr": "0xa78da8"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "items",
+          "productId",
+          "quantity",
+          "receiverEmail"
+        ],
+        "evidence": "Body is built by api_actions.transferTickets (0xa78aec-0xa78d24): items array with productId, quantity, receiverEmail."
+      },
+      "response": "unknown",
+      "evidence": "gatewayTransferTickets (0xa78da8) forwards the caller body."
+    },
+    {
+      "id": "StopParking",
+      "method": "POST",
+      "path": "api/partner/parking/{id}/stop",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayStopParking",
+        "addr": "0xba277c"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "paymentTypeId",
+          "cardId",
+          "zoneId"
+        ],
+        "evidence": "Path is interpolated 'api/partner/parking/{id}/stop' at 0xba27b8-0xba27f4. Body keys paymentTypeId/cardId/zoneId at 0xba28a0-0xba290c."
+      },
+      "response": "unknown",
+      "evidence": "gatewayStopParking (0xba277c) interpolates the parking id into the target path and builds the listed body."
+    },
+    {
+      "id": "GetActiveParkings",
+      "method": "POST",
+      "path": "api/partner/parking/listall",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayGetActiveParkings",
+        "addr": "0xba6c18"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the body (0xba6c...); target method POST."
+      },
+      "response": "parkingResponses",
+      "evidence": "gatewayGetActiveParkings reads response key parkingResponses (and dateTime while parsing entries)."
+    },
+    {
+      "id": "UpdateFcmDevice",
+      "method": "POST",
+      "path": "api/partner/device",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "updateMtisFCM",
+        "addr": "0xbb7904"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "serviceId",
+          "providerKey",
+          "providerType",
+          "deviceId"
+        ],
+        "evidence": "Body keys serviceId (constant 'JuduApp'), providerKey, providerType (constant 'FCM'), deviceId at 0xbb794c-0xbb79d4."
+      },
+      "response": "ignored",
+      "evidence": "updateMtisFCM (0xbb7904) registers the FCM provider key; the response body is not consumed."
+    },
+    {
+      "id": "DeleteAccount",
+      "method": "POST",
+      "path": "api/partner/user/gdpr_delete",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayDeleteAccount",
+        "addr": "0xbd162c"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the body at 0xbd1658."
+      },
+      "response": "ignored",
+      "evidence": "gatewayDeleteAccount (0xbd162c) calls makeGatewayRequest with body \"\" and POST."
+    },
+    {
+      "id": "RemoveBankCard",
+      "method": "POST",
+      "path": "api/partner/bankCard/delete",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayRemoveBankCard",
+        "addr": "0xbd246c"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "bankCardId"
+        ],
+        "evidence": "Body key bankCardId."
+      },
+      "response": "unknown",
+      "evidence": "gatewayRemoveBankCard (0xbd246c) builds {bankCardId}."
+    },
+    {
+      "id": "GetParkingPrice",
+      "method": "POST",
+      "path": "api/partner/parking/price",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayGetParkingPrice",
+        "addr": "0xbd9478"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "id",
+          "OrderInitializationType"
+        ],
+        "evidence": "Body keys id and OrderInitializationType at 0xbd94b4/0xbd94dc."
+      },
+      "response": "paymentCost",
+      "evidence": "gatewayGetParkingPrice (0xbd9478) builds the body and reads response key paymentCost."
+    },
+    {
+      "id": "ParkingHistoryInvoice",
+      "method": "POST",
+      "path": "api/partner/parking/invoice",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayParkingHistoryInvoice",
+        "addr": "0xc26bbc"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "id"
+        ],
+        "evidence": "Body key id at 0xc26bf8; posted through makeGatewayRequestForFile (always POST)."
+      },
+      "response": "binary",
+      "evidence": "gatewayParkingHistoryInvoice (0xc26bbc) returns Uint8List from makeGatewayRequestForFile."
+    },
+    {
+      "id": "TicketHistoryInvoice",
+      "method": "POST",
+      "path": "api/partner/ticket/invoice",
+      "caller": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "gatewayTicketHistoryInvoice",
+        "addr": "0xc27640"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "id"
+        ],
+        "evidence": "Body key id at 0xc2767c; posted through makeGatewayRequestForFile (always POST)."
+      },
+      "response": "binary",
+      "evidence": "gatewayTicketHistoryInvoice (0xc27640) returns Uint8List from makeGatewayRequestForFile."
+    },
+    {
+      "id": "VerifyPhoneNumberHHE",
+      "method": "POST",
+      "path": "api/partner/user/PhoneNumber",
+      "caller": {
+        "file": "package:judu/logic/repositories/mtis_repository.dart",
+        "symbol": "verifyPhoneNumberHHE",
+        "addr": "0x98fef0"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "mobileToken",
+          "deviceId"
+        ],
+        "evidence": "Body keys mobileToken and deviceId at 0x98ff84/0x98ff98; jsonEncode at 0x98ffc4."
+      },
+      "response": "unknown",
+      "evidence": "verifyPhoneNumberHHE (0x98fef0) builds a GatewayRequest with url api/partner/user/PhoneNumber and HttpMethod POST (Obj HttpMethod@e467d1), authenticated=1."
+    },
+    {
+      "id": "GetExpiredTickets",
+      "method": "POST",
+      "path": "api/partner/ticket/expired",
+      "caller": {
+        "file": "package:judu/logic/repositories/mtis_repository.dart",
+        "symbol": "gatewayGetExpiredTickets",
+        "addr": "0x991c48"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "skip",
+          "take"
+        ],
+        "evidence": "Body keys skip and take at 0x991cbc/0x991cfc; take is constant 60."
+      },
+      "response": "closedTickets",
+      "evidence": "gatewayGetExpiredTickets (0x991c48) builds a GatewayRequest for api/partner/ticket/expired with HttpMethod POST, authenticated=1; reads closedTickets."
+    },
+    {
+      "id": "GetTickets",
+      "method": "POST",
+      "path": "api/partner/ticket",
+      "caller": {
+        "file": "package:judu/logic/repositories/mtis_repository.dart",
+        "symbol": "gatewayGetTickets",
+        "addr": "0x99a04c"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [
+          "DeviceId"
+        ],
+        "evidence": "Body key 'DeviceId' at 0x99a0cc; jsonEncode at 0x99a100."
+      },
+      "response": "unknown",
+      "evidence": "gatewayGetTickets (0x99a04c) builds a GatewayRequest for api/partner/ticket with HttpMethod POST, authenticated=1."
+    },
+    {
+      "id": "GetTicketProducts",
+      "method": "GET",
+      "path": "api/partner/ticket/products",
+      "caller": {
+        "file": "package:judu/logic/repositories/mtis_repository.dart",
+        "symbol": "getUpdatedProductsAndDiscounts",
+        "addr": "0x99bb30"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the body at 0x99bba4."
+      },
+      "response": "unknown",
+      "evidence": "getUpdatedProductsAndDiscounts (0x99bb30) builds a GatewayRequest for api/partner/ticket/products with HttpMethod GET (Obj HttpMethod@e467b1), authenticated=1."
+    },
+    {
+      "id": "GetParkingConfig",
+      "method": "GET",
+      "path": "api/partner/parking/config",
+      "caller": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "getUpdatedZonesData",
+        "addr": "0xbbb8bc"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the body at 0xbbb8ec."
+      },
+      "response": "unknown",
+      "evidence": "api_actions.getUpdatedZonesData (0xbbb8bc) calls makeGatewayRequest('api/partner/parking/config', '', 'GET')."
+    }
+  ],
+  "notes": [
+    "Target paths are host-relative and are not reachable as OpenAPI paths on core.judu.lt.",
+    "The gateway request does not encode the target host; host resolution is server-side and remains unknown."
+  ]
+}

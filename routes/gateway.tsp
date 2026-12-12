@@ -8,7 +8,19 @@ namespace Judu;
 @tag("Gateway")
 @summary("Proxy a partner API request through the application gateway")
 @useAuth(JuduBearerAuth)
-@extension("x-source", #{file: "package:judu/data/api/mtis_api_gateway.dart", symbol: "_makeGatewayRequest", evidence: "Path literal in libapp.so; runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"})
-@doc("Request and response shapes are not established by the current evidence.")
-op AppCurlGateway(@body body?: unknown): UnresolvedResponse;
-
+@extension("x-host", "https://core.judu.lt")
+@extension(
+  "x-source",
+  #{
+    file: "package:judu/data/api/api_actions.dart",
+    symbol: "makeGatewayRequest",
+    addr: "0x6feb60",
+    evidence: "Body keys url/body/method/authenticated at 0x6febbc-0x6fec00; OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401",
+  }
+)
+@doc("""
+  The body carries a partner target path plus its method and JSON-encoded body.
+  The gateway forwards the request; the target itself is not an OpenAPI path on
+  core.judu.lt. See evidence/gateway-operations.json and GATEWAY.md.
+  """)
+op AppCurlGateway(@body body?: AppCurlGatewayRequest): UnresolvedResponse;
