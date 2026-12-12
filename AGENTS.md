@@ -96,8 +96,8 @@ Confirmed by string literals and runtime probes:
 ## Repository layout
 
 - `main.tsp` — service declaration and imports.
-- `routes/*.tsp` — one file per domain: auth, user, parking, tickets, mobility,
-  notifications. Add new files and import them from `routes/index.tsp`.
+- `routes/*.tsp` — one file per domain: auth, user, mobility, notifications, mtis,
+  gateway, external. Add new files and import them from `routes/index.tsp`.
 - `models/*.tsp` — shared request/response models. Keep all properties optional
   unless the path parameter itself is required by HTTP.
 - `evidence/endpoints.json` — canonical operation catalog. Must match the

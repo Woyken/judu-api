@@ -16,7 +16,10 @@ model UserVehiclesResponse {
 @doc("One element of UserVehiclesResponse.vehicles, read by LicensePlatesProvider at 0xba7b88-0xba7c4c.")
 model UserVehicle {
   isActive?: boolean;
+
+  @doc("Stored without a wire type check; the client compares it to integer values at 0xba9494.")
   mtisVehicleTypeId?: integer;
+
   numberPlate?: string;
 }
 
@@ -131,8 +134,25 @@ model RouteSegment {
   instructions?: RouteInstruction[];
   polylines?: RoutePolyline[];
   route_type?: string;
-  infrastructure?: Record<unknown>;
-  infrastructure_segments?: Record<unknown>[];
+  infrastructure?: BikeInfrastructure;
+  infrastructure_segments?: BikeInfrastructureSegment[];
+}
+
+@doc("Bike-infrastructure summary read by BikeInfrastructure.fromJson at 0x6e7120.")
+model BikeInfrastructure {
+  total_distance?: float64;
+  bike?: BikeInfrastructureSummary;
+}
+
+@doc("Bike share of a route, read by BikeInfrastructureSummary.fromJson at 0x6e722c.")
+model BikeInfrastructureSummary {
+  percent?: float64;
+}
+
+@doc("One encoded bike-infrastructure segment, read by BikeInfrastructureSegment.fromJson at 0x6e7328.")
+model BikeInfrastructureSegment {
+  encoded?: string;
+  category?: string;
 }
 
 @doc("One step of a RouteSegment, read by Instruction.fromJson.")
@@ -209,8 +229,13 @@ model AddressSearchResult {
 model BusStop {
   stopId?: integer;
   title?: string;
-  lat?: float64;
-  lng?: float64;
+
+  @doc("BusStop.fromMap calls toString() and then double.parse, so the wire value may be a number or numeric string.")
+  lat?: float64 | string;
+
+  @doc("BusStop.fromMap calls toString() and then double.parse, so the wire value may be a number or numeric string.")
+  lng?: float64 | string;
+
   direction?: string;
   buses?: Record<StopBus>;
 }
@@ -255,8 +280,10 @@ model SingleRouteDetails {
   stops?: SingleRouteStop[];
 }
 
-@doc("One stop entry of SingleRouteDetails.stops; the client converts each entry to a Map without reading named keys.")
-model SingleRouteStop is Record<unknown>;
+@doc("One stop entry of SingleRouteDetails.stops. The client reads id with a String check and parses it to int at 0x9879ac-0x987a04.")
+model SingleRouteStop {
+  id?: string;
+}
 
 @doc("One stop-schedule row, read by ScheduleItem.fromJson.")
 model ScheduleItem {
@@ -272,7 +299,9 @@ model ScheduleItem {
 
 @doc("One trip-schedule row, read by TripScheduleItem.fromJson.")
 model TripScheduleItem {
-  stopId?: integer;
+  @doc("TripScheduleItem.fromJson calls toString() and then int.parse, so the wire value may be an integer or numeric string.")
+  stopId?: integer | string;
+
   departure?: string;
   name?: string;
   scheduledDeparture?: string;
@@ -291,17 +320,19 @@ model UserConfig {
 
 @doc("One phone number of UserConfig.phoneNumbers, read by PhoneNumberModel.fromJson.")
 model PhoneNumberModel {
-  id?: float64;
+  @doc("Read as num and converted to int by the client at 0xa204.")
+  id?: integer;
+
   phoneNumber?: string;
 
-  @doc("Enum-like token passed to PhoneNumberType parsing; the concrete domain is not proven.")
-  phoneNumberType?: string;
+  @doc("PhoneNumberType.fromJson compares both a string field and an integer field, so the wire value may be either.")
+  phoneNumberType?: string | integer;
 }
 
 @doc("Keys read from UserConfig.serviceSettings at 0xa3a010.")
 model ServiceSettings {
-  @doc("Value transformed by the client at 0xa3a040; the wire representation is not proven.")
-  boatSeasonClosed?: string;
+  @doc("Wire value compared to Smi 1 at 0xa3a040; the client stores the derived boolean locally.")
+  boatSeasonClosed?: integer;
 }
 
 @doc("Response read by ParkingFareInfo.fromJson.")
@@ -349,8 +380,12 @@ model IgnoredResponse {
   @body body?: IgnoredResponseBody;
 }
 
-@doc("Binary invoice response returned by the gateway invoice targets. Not used by a direct operation.")
+@doc("""
+  Binary invoice response returned by the gateway invoice targets. Not used by a
+  direct operation. The PDF media type is inferred from the client's save path,
+  not from an observed server response header.
+  """)
 model PdfResponse {
-  @header contentType?: "application/pdf";
+  @header contentType?: "*/*";
   @body body?: bytes;
 }

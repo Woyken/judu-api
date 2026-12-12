@@ -234,3 +234,6 @@ model SubmitFeedbackRequest {
   @doc("Contact-consent value passed from FeedbackContactConsentBottomSheet and written into the map at 0xa60208.")
   acceptance?: boolean;
 }
+
+@doc("Empty JSON object explicitly supplied as the Dio data argument.")
+model EmptyRequest {}

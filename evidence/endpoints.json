@@ -531,7 +531,7 @@
               },
               "mtisVehicleTypeId": {
                 "type": "integer",
-                "evidence": "Key 'mtisVehicleTypeId' read at 0xba7c04; the value is stored without a type check and used as the MTIS vehicle type id."
+                "evidence": "Key 'mtisVehicleTypeId' read at 0xba7c04; the value is stored without a type check and used as the MTIS vehicle type id. The value is compared to integer values at 0xba9494."
               },
               "numberPlate": {
                 "type": "string",
@@ -586,7 +586,7 @@
         "evidence": "LicensePlatesProvider.addPlate awaits addUserVehicle and then reloads from local state; the response body is not read."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 302 redirect"
       }
     },
     {
@@ -624,7 +624,7 @@
         "evidence": "LicensePlatesProvider.removePlate awaits removeUserVehicle and then reloads from local state; the response body is not read."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: DELETE"
+        "probe": "OPTIONS -> 405 Allow: DELETE; DELETE empty body -> 302 redirect"
       }
     },
     {
@@ -1376,12 +1376,12 @@
             "evidence": "Key 'route_type' read at 0x6e6e2c (String? check)."
           },
           "infrastructure": {
-            "type": "Record<unknown>",
-            "evidence": "Key 'infrastructure' read at 0x6e6f2c (Map<String, dynamic> check)."
+            "type": "BikeInfrastructure",
+            "evidence": "Key 'infrastructure' parsed by BikeInfrastructure.fromJson at 0x6e6f64."
           },
           "infrastructure_segments": {
-            "type": "array<Record<unknown>>",
-            "evidence": "Key 'infrastructure_segments' read at 0x6e6f84 (List? check)."
+            "type": "BikeInfrastructureSegment[]",
+            "evidence": "Key 'infrastructure_segments' mapped with BikeInfrastructureSegment.fromJson at 0x6e7310."
           }
         },
         "nested": [
@@ -1462,6 +1462,44 @@
               }
             },
             "evidence": "ApiPolyline.fromJson parses each element of RouteSegment.polylines."
+          },
+          {
+            "model": "BikeInfrastructure",
+            "fields": {
+              "total_distance": {
+                "type": "float64",
+                "evidence": "Key 'total_distance' read with a num check at 0x6e715c."
+              },
+              "bike": {
+                "type": "BikeInfrastructureSummary",
+                "evidence": "Key 'bike' read as Map<String,dynamic> and passed to BikeInfrastructureSummary.fromJson at 0x6e71d8."
+              }
+            },
+            "evidence": "BikeInfrastructure.fromJson at 0x6e7120."
+          },
+          {
+            "model": "BikeInfrastructureSummary",
+            "fields": {
+              "percent": {
+                "type": "float64",
+                "evidence": "Key 'percent' read with a num check at 0x6e7268."
+              }
+            },
+            "evidence": "BikeInfrastructureSummary.fromJson at 0x6e722c."
+          },
+          {
+            "model": "BikeInfrastructureSegment",
+            "fields": {
+              "encoded": {
+                "type": "string",
+                "evidence": "Key 'encoded' read at 0x6e73c0."
+              },
+              "category": {
+                "type": "string",
+                "evidence": "category is compared as a String by BikeInfrastructureSegment.fromJson."
+              }
+            },
+            "evidence": "BikeInfrastructureSegment.fromJson at 0x6e7328."
           }
         ],
         "evidence": "pal_api._apiSearchRoute has InitAsync type Future<List<RouteSegment>> (0x6d8a6c) and maps elements with RouteSegment.fromJson."
@@ -1558,7 +1596,7 @@
         "evidence": "pal_api._getStopDepartures has InitAsync type Future<StopDashboardResponse> (0x6e98fc) and calls StopDashboardResponse.fromJson at 0x6e9a64."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -1678,7 +1716,7 @@
         "evidence": "pal_api._apiSearchArcGisAddress has InitAsync type Future<List<AddressSearchResult>> (0xa75340) and maps elements with AddressSearchResult.fromJson."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -1694,13 +1732,14 @@
         "symbol": "_getStops",
         "addr": "0xbcbbe8"
       },
-      "evidence": "pal_api.dart _getStops (0xbcbbe8) sends the POST with a Null data argument to /api-algo/get-stops. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
+      "evidence": "pal_api.dart _getStops (0xbcbbe8) sends the POST with an empty JSON object as the data argument to /api-algo/get-stops. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "none",
-          "evidence": "The generated call passes Null as the Dio data argument to Options.compose; no request body is constructed."
+          "kind": "object",
+          "fields": {},
+          "evidence": "An empty Map<String,dynamic> is stored as the Dio data argument before Options.compose (0xbcbc70 for get-stops, 0xbcc4c8 for get-bus-list)."
         }
       },
       "response": {
@@ -1716,12 +1755,12 @@
             "evidence": "Key 'title' read at 0x5f7118, null-coalesced to \"\"."
           },
           "lat": {
-            "type": "float64",
-            "evidence": "Key 'lat' read at 0x5f718c, parsed with double._parse at 0x5f71f0."
+            "type": "float64 | string",
+            "evidence": "Key 'lat' read at 0x5f718c; the client calls toString() then double._parse at 0x5f71f0, so the wire value may be a number or numeric string."
           },
           "lng": {
-            "type": "float64",
-            "evidence": "Key 'lng' read at 0x5f721c, parsed with double._parse at 0x5f7280."
+            "type": "float64 | string",
+            "evidence": "Key 'lng' read at 0x5f721c; the client calls toString() then double._parse at 0x5f7280, so the wire value may be a number or numeric string."
           },
           "direction": {
             "type": "string",
@@ -1751,7 +1790,7 @@
         "evidence": "pal_api._getStops returns Dio response.data; MtisRepository.getUpdatedBusStops caches the list and local_data_storage.getCachedBusStops maps elements with BusStop.fromMap at 0x5f7078."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -1767,13 +1806,14 @@
         "symbol": "_getBuses",
         "addr": "0xbcc440"
       },
-      "evidence": "pal_api.dart _getBuses (0xbcc440) sends the POST with a Null data argument to /api-algo/get-bus-list. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "evidence": "pal_api.dart _getBuses (0xbcc440) sends the POST with an empty JSON object as the data argument to /api-algo/get-bus-list. Runtime probe: OPTIONS -> 405 Allow: POST.",
       "request": {
         "pathParams": [],
         "query": [],
         "body": {
-          "kind": "none",
-          "evidence": "The generated call passes Null as the Dio data argument to Options.compose; no request body is constructed."
+          "kind": "object",
+          "fields": {},
+          "evidence": "An empty Map<String,dynamic> is stored as the Dio data argument before Options.compose (0xbcbc70 for get-stops, 0xbcc4c8 for get-bus-list)."
         }
       },
       "response": {
@@ -1820,7 +1860,7 @@
         "evidence": "pal_api._getBuses returns Dio response.data; MtisRepository.getUpdatedBuses iterates the list, reads title at 0xbcc03c and type at 0xbcc1e8, groups by type, caches the grouping, and local_data_storage.getCachedBuses maps elements with Bus.fromMap at 0x71122c."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -1948,15 +1988,19 @@
           },
           {
             "model": "SingleRouteStop",
-            "fields": {},
-            "open": true,
-            "evidence": "Each stops element is cast to Map and iterated as int->int at 0x9873d4-0x9874e8; no named key is read."
+            "fields": {
+              "id": {
+                "type": "string",
+                "evidence": "Key 'id' read with a String check at 0x9879ac and parsed with int.parse at 0x987a04."
+              }
+            },
+            "evidence": "SingleRouteProvider's stops closure reads id as a String and parses it to int at 0x9879ac-0x987a04."
           }
         ],
         "evidence": "algo_api.apiGetSingleRoute has InitAsync type Future<Map> (0x98772c) and returns response.data without a generated model; SingleRouteProvider.loadRoute reads only route/shape_encoded/stops."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -2039,7 +2083,7 @@
         "evidence": "algo_api.apiGetStopBusScheduleByDay has InitAsync type Future<List<ScheduleItem>> (0x987e50) and maps elements with ScheduleItem.fromJson at 0x988184."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -2079,8 +2123,8 @@
         "model": "TripScheduleItem",
         "fields": {
           "stopId": {
-            "type": "integer",
-            "evidence": "Key 'stopId' read at 0x988a18 and parsed with int.parse at 0x988a60."
+            "type": "integer | string",
+            "evidence": "Key 'stopId' read at 0x988a18; the client calls toString() then int.parse at 0x988a60, so the wire value may be an integer or numeric string."
           },
           "departure": {
             "type": "string",
@@ -2106,7 +2150,7 @@
         "evidence": "algo_api.apiGetTripSchedule has InitAsync type Future<List<TripScheduleItem>> (0x98881c) and maps elements with TripScheduleItem.fromJson at 0x9889d4."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -2152,7 +2196,7 @@
         "evidence": "algo_api.apiGetClosestAdressByCoordinates has InitAsync type Future<String> (0xa45bdc) and returns response.data after a FutureOr<String> test at 0xa45cdc. LocationAddressResponse is a string model."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
       }
     },
     {
@@ -2364,16 +2408,16 @@
             "model": "PhoneNumberModel",
             "fields": {
               "id": {
-                "type": "float64",
-                "evidence": "Key 'id' read at 0xa3a0f4 (num check)."
+                "type": "integer",
+                "evidence": "Key 'id' is checked as num at 0xa3a130 and converted to int at 0xa204."
               },
               "phoneNumber": {
                 "type": "string",
                 "evidence": "Key 'phoneNumber' read at 0xa3a180 (String check)."
               },
               "phoneNumberType": {
-                "type": "string",
-                "evidence": "Key 'phoneNumberType' read at 0xa3a1dc; enum-like token with no proven domain."
+                "type": "string | integer",
+                "evidence": "PhoneNumberType.fromJson compares both a String field (0xa3a2f4) and an int field (0xa3a320), so the wire value may be either."
               }
             },
             "evidence": "PhoneNumberModel.fromJson parses each element of UserConfig.phoneNumbers."
@@ -2382,8 +2426,8 @@
             "model": "ServiceSettings",
             "fields": {
               "boatSeasonClosed": {
-                "type": "string",
-                "evidence": "Key 'boatSeasonClosed' read at 0xa3a010 and transformed by the client at 0xa3a040; the wire representation is not proven."
+                "type": "integer",
+                "evidence": "Key 'boatSeasonClosed' is compared to Smi 1 at 0xa3a040; the client stores the derived bool locally."
               }
             },
             "evidence": "ServiceSettings.fromJson parses UserConfig.serviceSettings."

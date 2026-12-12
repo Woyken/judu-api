@@ -144,8 +144,8 @@ op SearchAddress(@body body?: AddressSearchRequest): AddressSearchResult[];
     evidence: "Empty data map passed to POST /api-algo/get-stops; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
   }
 )
-@doc("The client sends this POST without a request body. The response is a list decoded element-wise by BusStop.fromMap.")
-op GetBusStops(): BusStop[];
+@doc("The client sends an empty JSON object as the request body. The response is a list decoded element-wise by BusStop.fromMap.")
+op GetBusStops(@body body?: EmptyRequest): BusStop[];
 
 @route("/api-algo/get-bus-list")
 @post
@@ -162,8 +162,8 @@ op GetBusStops(): BusStop[];
     evidence: "Empty data map passed to POST /api-algo/get-bus-list; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("The client sends this POST without a request body. The response list is grouped by each item's type field; the cached items are decoded by Bus.fromMap.")
-op GetBusList(): Bus[];
+@doc("The client sends an empty JSON object as the request body. The response list is grouped by each item's type field; the cached items are decoded by Bus.fromMap.")
+op GetBusList(@body body?: EmptyRequest): Bus[];
 
 @route("/api-algo/get-routes")
 @post
@@ -254,6 +254,6 @@ op GetTripSchedule(@body body?: GetTripScheduleRequest): TripScheduleItem[];
 )
 @doc("Request body contains a coordinate and language code. The decoded body is a String address cast at 0xa45cdc.")
 op GetLocationAddress(@body body?: GetLocationAddressRequest): {
-  @header contentType: "application/json";
+  @header contentType: "*/*";
   @body body: LocationAddressResponse;
 };
