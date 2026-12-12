@@ -28,6 +28,25 @@ Local research directory: `/tmp/opencode/judu-analysis/`
   - `objs.txt`, `pp.txt` — object pool dumps (class names, fields, literals).
 - Blutter source: `/tmp/opencode/blutter` (patched for this engine).
 
+Key Blutter findings (already verified):
+
+- `ApiClient.makeGatewayRequest(url, body, method)` posts to
+  `https://core.judu.lt/api/app-curl-gateway` with the JSON body
+  `{"url": <target>, "body": <string>, "method": <http method>, "authenticated": 2}`.
+- Most `api/partner/...` string literals are **gateway targets**, not directly
+  reachable routes on `core.judu.lt`. Do not add them as OpenAPI paths. Track
+  them in `evidence/gateway-operations.json` and `GATEWAY.md`. The exceptions are
+  direct calls, confirmed individually in disassembly.
+- `api/judu/...` string literals are direct HTTPS calls to
+  `mtis2.m-transportas.lt` made by `algo_api._post(..., domain: ...)` or
+  `feedback_provider`. `api/partner/user/PhoneNumberDetect` and
+  `api/notifications/{fcmToken}` are also direct calls to mtis2 (the former over
+  plain HTTP).
+- `api-algo/...`, `/api/shelters`, `/api/disabled-parking`, `/api/user-car/...`,
+  auth, `/mtis-authorization`, and `/api/app-curl-gateway` are direct HTTPS calls
+  to `core.judu.lt`.
+- Per-operation host is recorded in `x-host`; OpenAPI paths are host-relative.
+
 If the files are gone, re-extract from the APK:
 
 ```bash
