@@ -536,6 +536,18 @@
               "numberPlate": {
                 "type": "string",
                 "evidence": "Key 'numberPlate' read at 0xba7c4c (String check)."
+              },
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "isRegitraVerified": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "LicensePlatesProvider.loadPlates builds LicensePlate from each 'vehicles' element."
@@ -750,6 +762,38 @@
           "personalizedAds": {
             "type": "boolean",
             "evidence": "Key 'personalizedAds' read at 0xa3af84 (bool? check)."
+          },
+          "bankCards": {
+            "type": "array<BankCard>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "banks": {
+            "type": "array<Bank>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "mobile": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "mobileRevalidateRequired": {
+            "type": "boolean",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "ticketPaymentTypes": {
+            "type": "array<PaymentTypeSelection>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "parkingPaymentTypes": {
+            "type": "array<PaymentTypeSelection>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "termsAndConditionsVersion": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "oldUserAccountIsMerged": {
+            "type": "boolean",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -807,9 +851,103 @@
               "personalizedAds": {
                 "type": "boolean",
                 "evidence": "Nested key 'personalizedAds' read at 0xa3b738 (bool? check)."
+              },
+              "vatNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "locale": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "emailConfirmed": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "phoneNumberConfirmed": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "User.fromJson reads these keys from the nested 'user' map stored at 0xa3a72c."
+          },
+          {
+            "model": "BankCard",
+            "fields": {
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "cardName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "expiryDate": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "pan": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "scheme": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses BankCard."
+          },
+          {
+            "model": "Bank",
+            "fields": {
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "logoUrl": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "description": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selected": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses Bank."
+          },
+          {
+            "model": "PaymentTypeSelection",
+            "fields": {
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selected": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selectedId": {
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses PaymentTypeSelection."
           }
         ],
         "evidence": "pal_api._getUserData has InitAsync type Future<User> (0xa3a53c) and calls User.fromJson at 0xa3a6a4."
@@ -1265,7 +1403,7 @@
             "evidence": "Key 'lng' read at 0xbbb000 (double check)."
           },
           "price": {
-            "type": "float64",
+            "type": "integer",
             "evidence": "Key 'price' read at 0xbbb088 (num check)."
           },
           "workingHours": {
@@ -1283,6 +1421,14 @@
           "note": {
             "type": "string",
             "evidence": "Key 'note' read at 0xbbb230 (String check)."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "capacity": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "evidence": "park_and_ride_lots_provider.fetchLots maps the decoded list with ParkAndRideLot.fromJson at 0xbbaea8."
@@ -1382,6 +1528,18 @@
           "infrastructure_segments": {
             "type": "BikeInfrastructureSegment[]",
             "evidence": "Key 'infrastructure_segments' mapped with BikeInfrastructureSegment.fromJson at 0x6e7310."
+          },
+          "route_name": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "distance": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "_is_preferred_operator": {
+            "type": "boolean",
+            "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -1435,6 +1593,10 @@
               "side": {
                 "type": "string",
                 "evidence": "Key 'side' read at 0x6e7b50 (String? check)."
+              },
+              "stop": {
+                "type": "Record<unknown>",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "Instruction.fromJson parses each element of RouteSegment.instructions."
@@ -1459,6 +1621,14 @@
               "color": {
                 "type": "string",
                 "evidence": "Key 'color' read at 0x6e75ac (String check)."
+              },
+              "shape": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "dotted": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "ApiPolyline.fromJson parses each element of RouteSegment.polylines."
@@ -1467,12 +1637,20 @@
             "model": "BikeInfrastructure",
             "fields": {
               "total_distance": {
-                "type": "float64",
+                "type": "integer",
                 "evidence": "Key 'total_distance' read with a num check at 0x6e715c."
               },
               "bike": {
                 "type": "BikeInfrastructureSummary",
                 "evidence": "Key 'bike' read as Map<String,dynamic> and passed to BikeInfrastructureSummary.fromJson at 0x6e71d8."
+              },
+              "stairs": {
+                "type": "BikeInfrastructureSummary",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "other": {
+                "type": "BikeInfrastructureSummary",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "BikeInfrastructure.fromJson at 0x6e7120."
@@ -1481,8 +1659,12 @@
             "model": "BikeInfrastructureSummary",
             "fields": {
               "percent": {
-                "type": "float64",
+                "type": "integer",
                 "evidence": "Key 'percent' read with a num check at 0x6e7268."
+              },
+              "distance": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "BikeInfrastructureSummary.fromJson at 0x6e722c."
@@ -1497,6 +1679,30 @@
               "category": {
                 "type": "string",
                 "evidence": "category is compared as a String by BikeInfrastructureSegment.fromJson."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "surface": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "surface_type": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "color": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "distance": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU search-route (bike mode) response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "BikeInfrastructureSegment.fromJson at 0x6e7328."
@@ -1551,6 +1757,22 @@
           "departures": {
             "type": "array<StopDeparture>",
             "evidence": "StopDashboardResponse.fromJson key 'departures' at 0x6e9abc (List? check) mapped to StopDeparture.fromJson."
+          },
+          "stopId": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "stopName": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "generatedAt": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "minutes": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -1588,6 +1810,22 @@
               "tripId": {
                 "type": "string",
                 "evidence": "Key 'tripId' read at 0x6e9fe8 (String check)."
+              },
+              "scheduledDeparture": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "delayMinutes": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "alerts": {
+                "type": "array<Record<unknown>>",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "realtimeState": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "StopDeparture.fromJson parses each element of StopDashboardResponse.departures."
@@ -1711,6 +1949,10 @@
           "type": {
             "type": "string",
             "evidence": "Key 'type' read at 0xa75798 (String check)."
+          },
+          "id": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "evidence": "pal_api._apiSearchArcGisAddress has InitAsync type Future<List<AddressSearchResult>> (0xa75340) and maps elements with AddressSearchResult.fromJson."
@@ -1769,6 +2011,10 @@
           "buses": {
             "type": "Record<StopBus>",
             "evidence": "Key 'buses' read at 0x5f7334 (Map? check) and mapped to Map<String, StopBus> at 0x5f73a4."
+          },
+          "extId": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -1839,6 +2085,10 @@
           "sides": {
             "type": "array<BusRouteSide>",
             "evidence": "Key 'sides' read at 0x7113f4 (List check) and mapped to List<BusRouteSide>."
+          },
+          "color": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -1986,6 +2236,46 @@
               "stops": {
                 "type": "array<SingleRouteStop>",
                 "evidence": "Key 'stops' read from the route map at 0x987378 (List check), each element converted to a Map."
+              },
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "routeId": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "bus": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "title": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "directionName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "color": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "side": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "shape": {
+                "type": "array<RouteShapePoint>",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "feedVersionId": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "SingleRouteProvider.loadRoute reads shape_encoded and stops from the object under the route key (0x9872fc-0x98738c)."
@@ -1996,9 +2286,39 @@
               "id": {
                 "type": "string",
                 "evidence": "Key 'id' read with a String check at 0x9879ac and parsed with int.parse at 0x987a04."
+              },
+              "lat": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "lng": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "direction": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
             "evidence": "SingleRouteProvider's stops closure reads id as a String and parses it to int at 0x9879ac-0x987a04."
+          },
+          {
+            "model": "RouteShapePoint",
+            "fields": {
+              "lat": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "lng": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses RouteShapePoint."
           }
         ],
         "evidence": "algo_api.apiGetSingleRoute returns response.data without a generated model; SingleRouteProvider.loadRoute reads route, route.shape_encoded, route.stops and the top-level positions list."
@@ -2126,44 +2446,158 @@
         "kind": "model",
         "model": "TripScheduleResponse",
         "fields": {
+          "tripId": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          "serviceDate": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          "direction": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          "tripShortName": {
+            "type": "string | null",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          "directionId": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          "route": {
+            "type": "TripRoute",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
           "stops": {
-            "type": "array<TripScheduleItem>",
-            "evidence": "Key 'stops' read as a List at 0x9888d0/0x988910 and mapped with TripScheduleItem.fromJson at 0x9889d4."
+            "type": "array<TripScheduleStop>",
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
           }
         },
         "nested": [
           {
-            "model": "TripScheduleItem",
+            "model": "TripRoute",
             "fields": {
-              "stopId": {
-                "type": "integer | string",
-                "evidence": "Key 'stopId' read at 0x988a18; the client calls toString() then int.parse at 0x988a60, so the wire value may be an integer or numeric string."
-              },
-              "departure": {
+              "routeId": {
                 "type": "string",
-                "evidence": "Key 'departure' read at 0x988a7c (String check)."
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "shortName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "longName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              }
+            },
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+          },
+          {
+            "model": "TripScheduleStop",
+            "fields": {
+              "position": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "stopId": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "stopCode": {
+                "type": "string | null",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
               },
               "name": {
                 "type": "string",
-                "evidence": "Key 'name' read at 0x988adc (String check)."
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "lat": {
+                "type": "float64",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "lng": {
+                "type": "float64",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "platformCode": {
+                "type": "string | null",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "headsign": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "arrival": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "departure": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "scheduledArrival": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
               },
               "scheduledDeparture": {
                 "type": "string",
-                "evidence": "Key 'scheduledDeparture' read at 0x988b30 (String check)."
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "arrivalDateTime": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "departureDateTime": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "arrivalDelayMinutes": {
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "departureDelayMinutes": {
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
               },
               "realtime": {
                 "type": "boolean",
-                "evidence": "Key 'realtime' read at 0x988b90 (bool check)."
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "realtimeState": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
               },
               "status": {
                 "type": "string",
-                "evidence": "Key 'status' read at 0x988be8; canceled is derived client-side at 0x988c0c."
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "pickupAllowed": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "dropoffAllowed": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "selected": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "passed": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
+              },
+              "minutesUntilDeparture": {
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
               }
             },
-            "evidence": "TripScheduleItem.fromJson parses each stops element."
+            "evidence": "Observed in an authenticated read-only JUDU trip-schedule response on 2026-12-12."
           }
         ],
-        "evidence": "apiGetTripSchedule casts response.data to Map at 0x9888b4, reads key stops at 0x9888d0 and maps each element with TripScheduleItem.fromJson at 0x9889d4."
+        "evidence": "Authenticated read-only trip-schedule response: wrapper with trip metadata, route and stops; no longer a bare array."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401 JWT Token not found"
@@ -2417,6 +2851,38 @@
           "serviceSettings": {
             "type": "ServiceSettings",
             "evidence": "Key 'serviceSettings' at 0xa39f7c (Map check) passed to ServiceSettings.fromJson at 0xa39fb4."
+          },
+          "bankCards": {
+            "type": "array<BankCard>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "banks": {
+            "type": "array<Bank>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "mobile": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "mobileRevalidateRequired": {
+            "type": "boolean",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "phoneNumber": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "ticketPaymentTypes": {
+            "type": "array<PaymentTypeSelection>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "parkingPaymentTypes": {
+            "type": "array<PaymentTypeSelection>",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "user": {
+            "type": "UserAccount",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
@@ -2447,6 +2913,162 @@
               }
             },
             "evidence": "ServiceSettings.fromJson parses UserConfig.serviceSettings."
+          },
+          {
+            "model": "UserAccount",
+            "fields": {
+              "userId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "email": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "phoneNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "firstName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "lastName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "legal": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "legalName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "registryNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "vatNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "address": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "city": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "country": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selfEmployedCertificateNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "locale": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "hasLegacyUserId": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "legacyPhoneNumber": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "newsletter1": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "personalizedAds": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses UserAccount."
+          },
+          {
+            "model": "BankCard",
+            "fields": {
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "cardName": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "expiryDate": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "pan": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "scheme": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses BankCard."
+          },
+          {
+            "model": "Bank",
+            "fields": {
+              "id": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "logoUrl": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "description": {
+                "type": "string",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selected": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses Bank."
+          },
+          {
+            "model": "PaymentTypeSelection",
+            "fields": {
+              "paymentTypeId": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selected": {
+                "type": "boolean",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "selectedId": {
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Fields observed in authenticated read-only sample; client parses PaymentTypeSelection."
           }
         ],
         "evidence": "algo_api.getUserConfig has InitAsync type Future<UserConfig> (0xa39ce4) and calls UserConfig.fromJson at 0xa39e34."
@@ -2495,44 +3117,66 @@
         "kind": "model",
         "model": "ParkingFareInfo",
         "fields": {
-          "fareStructure": {
-            "type": "Record<unknown>",
-            "evidence": "ParkingFareInfo.fromJson key 'fareStructure' at 0xa64794 (Map<String, dynamic> check)."
+          "zoneId": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           },
           "accountingIntervalMinutes": {
             "type": "integer",
-            "evidence": "Key 'accountingIntervalMinutes' at 0xa647d4 (int check)."
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           },
-          "type": {
+          "minimumParkingMinutes": {
             "type": "integer",
-            "evidence": "Key 'type' at 0xa64830 (int check)."
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           },
-          "fares": {
-            "type": "array<ParkingFare>",
-            "evidence": "Key 'fares' at 0xa648a0 (List check) mapped with ParkingFare.fromJson."
+          "autoNumber": {
+            "type": "string",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "vehicleTypeId": {
+            "type": "integer",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          "fareStructure": {
+            "type": "ParkingFareStructure",
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         },
         "nested": [
           {
+            "model": "ParkingFareStructure",
+            "fields": {
+              "type": {
+                "type": "integer",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              },
+              "fares": {
+                "type": "array<ParkingFare>",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+              }
+            },
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
+          },
+          {
             "model": "ParkingFare",
             "fields": {
               "durationMinutes": {
-                "type": "integer",
-                "evidence": "Key 'durationMinutes' read at 0xa64a34 (int? check)."
+                "type": "integer | null",
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               },
               "ratePerInterval": {
                 "type": "float64",
-                "evidence": "Key 'ratePerInterval' read at 0xa64a90 (num check)."
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               },
               "pricePerHour": {
                 "type": "float64",
-                "evidence": "Key 'pricePerHour' read at 0xa64b18 (num check)."
+                "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
               }
             },
-            "evidence": "ParkingFare.fromJson parses each element of ParkingFareInfo.fares."
+            "evidence": "Observed in an authenticated read-only JUDU response on 2026-12-12; field name and wire type from the JSON body."
           }
         ],
-        "evidence": "algo_api.getParkingFareInfo has InitAsync type Future<ParkingFareInfo> (0xa6460c)."
+        "evidence": "Authenticated read-only parking-fare quote on mtis2; request zoneId/autoNumber/vehicleTypeId and response shape observed directly."
       },
       "runtime": {
         "probe": "POST empty body -> 401"

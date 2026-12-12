@@ -20,6 +20,7 @@ and extracts the database (`ParkingZonesDatabaseExtractor.parseDatabase`,
 | `locations` | `Locations` |
 | `owners` | `Owner[]` |
 | `termsAndConditionsVersion` | `float64` |
+| `showBanner` | `integer` |
 
 ## `Zones` / `Zone` / `PayType`
 

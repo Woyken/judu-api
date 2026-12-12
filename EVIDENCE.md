@@ -112,6 +112,17 @@ and field numbers are documented in [REALTIME.md](REALTIME.md) and mirrored in
   `fonts.gstatic.com`, `itunes.apple.com/lookup`, `clarity.ms`,
   `sisp-m-transportas.firebaseio.com`) were not catalogued as operations.
 
+## Authenticated read-only validation
+
+On 2026-12-12 the project owner supplied a JUDU account for additional validation.
+The login credentials and JWT were kept in owner-only temporary files outside the
+repository and were never committed or printed. Only authenticated **read-only**
+requests were made (profile/config, vehicles, stops, routes, schedules, fare
+quotes, ticket/parking reads). No purchases, ticket activation/transfer, parking
+sessions, profile changes, or account mutations were performed. Runtime evidence
+is recorded as field-name/wire-type observations only; raw private responses and
+identifier values are not published.
+
 ## Non-goals
 
 - No authenticated account actions, purchases, parking sessions, or writes.
