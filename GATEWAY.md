@@ -393,7 +393,7 @@ gatewayGetParkingPrice reads paymentCost at 0xbd9570 and returns it as double.
 
 ### `ParsedResponse`
 
-parking_models.dart ParsedResponse.fromJson; served by the server-controlled parking-zones URL returned by api/partner/parking/config.
+ParsedResponse.fromJson parses the api/partner/parking/config gateway reply at 0xbbb92c. Its map.mapUrl points to a ZIP parking-zone database fetched by _fetchParkingZonesFromUrl 0xbbd784 and decoded with ZipDecoder at 0xbbd868.
 
 | Field | Type | Evidence |
 | --- | --- | --- |

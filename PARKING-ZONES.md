@@ -1,12 +1,11 @@
 # Parking-zones database body
 
-The parking-zones screen fetches a JSON document from a URL returned inside the
-`api/partner/parking/config` gateway response. That URL is server-controlled, so
-it is not a fixed OpenAPI path, but the body shape is statically visible in the
-client's generated parking models.
-
-Evidence: `parking_zones_service._fetchParkingZonesFromUrl` at 0xbbd784 reads the
-URL and parses the body into `ParsedResponse.fromJson`; the models live in
+The `api/partner/parking/config` gateway reply is parsed directly into
+`ParsedResponse` (`getUpdatedZonesData`, 0xbbb92c). Its `map.mapUrl` value points
+to a server-controlled ZIP parking-zone database; the client fetches that URL
+(`_fetchParkingZonesFromUrl`, 0xbbd784), decodes the ZIP (`ZipDecoder`, 0xbbd868)
+and extracts the database (`ParkingZonesDatabaseExtractor.parseDatabase`,
+0xbbd918). The generated models live in
 `package:judu/data/models/parking_models.dart`.
 
 ## `ParsedResponse`

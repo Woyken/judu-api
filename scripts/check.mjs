@@ -364,6 +364,7 @@ for (const target of targets) {
 const responseKinds = ["map", "array", "model", "scalar", "void", "binary"];
 const builtinResponses = new Set(["GatewayResponse", "String", "float64", "bytes", "void"]);
 const responseModels = gateway.responseModels ?? {};
+const responseDoc = gatewayDoc.slice(gatewayDoc.indexOf("## Response shapes"));
 for (const target of targets) {
   assert.ok(target.response, `${target.id}: missing response shape`);
   assert.ok(responseKinds.includes(target.response.kind), `${target.id}: invalid response kind`);
@@ -373,11 +374,8 @@ for (const target of targets) {
   if (!builtinResponses.has(target.response.model)) {
     assert.ok(responseModels[target.response.model], `${target.id}: response model ${target.response.model} is not declared`);
   }
-  assert.ok(gatewayDoc.includes(`| ${target.id} |`), `${target.id}: missing response row in GATEWAY.md`);
-  assert.ok(
-    gatewayDoc.includes(`\`${target.response.model}\``),
-    `${target.id}: response model ${target.response.model} is not referenced in GATEWAY.md`,
-  );
+  const row = `| ${target.id} | ${target.response.kind} \`${target.response.model}\` | \`${target.repositoryReturn}\` |`;
+  assert.ok(responseDoc.includes(row), `${target.id}: missing or stale response row in GATEWAY.md`);
 }
 for (const [name, model] of Object.entries(responseModels)) {
   assert.ok(model.evidence, `gateway response model ${name}: missing evidence`);
@@ -388,7 +386,7 @@ for (const [name, model] of Object.entries(responseModels)) {
     assert.notEqual(field.type, "unknown", `gateway response model ${name}.${fieldName}: type is unknown`);
     assert.ok(field.evidence, `gateway response model ${name}.${fieldName}: missing evidence`);
   }
-  assert.ok(gatewayDoc.includes(`### \`${name}\``), `gateway response model ${name}: missing section in GATEWAY.md`);
+  assert.ok(responseDoc.includes(`### \`${name}\``), `gateway response model ${name}: missing section in GATEWAY.md`);
 }
 
 const messageCount = channels.reduce((total, channel) => total + (channel.messages?.serverMessages?.length ?? 0), 0);
