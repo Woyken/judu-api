@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.tsp text
+*.json text
+*.md text
+*.yaml text
+*.yml text
+*.sh text eol=lf

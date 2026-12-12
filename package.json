@@ -3,7 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Evidence-backed description of the JUDU 1.10.0 Android client's HTTP and WebSocket behavior",
+  "description": "Unofficial evidence-backed TypeSpec/OpenAPI description of the JUDU 1.10.0 Android client API",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Woyken/judu-api.git"
+  },
+  "homepage": "https://github.com/Woyken/judu-api#readme",
+  "bugs": {
+    "url": "https://github.com/Woyken/judu-api/issues"
+  },
+  "keywords": [
+    "judu",
+    "vilnius",
+    "public-transport",
+    "openapi",
+    "typespec",
+    "reverse-engineering",
+    "android",
+    "flutter"
+  ],
   "scripts": {
     "build": "tsp compile .",
     "check": "npm run build && node scripts/check.mjs",

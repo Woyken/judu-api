@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a wrong endpoint, field or type in the specification
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include credentials, tokens or raw private API responses.
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: Operation ID, gateway target, route or model
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Disassembly address, public probe result or redacted shape
+    validations:
+      required: true

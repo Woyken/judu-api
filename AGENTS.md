@@ -20,7 +20,7 @@ that the client can call. "Complete" means:
 
 ## Source material
 
-Local research directory: `/tmp/opencode/judu-analysis/`
+Local research directory (not committed): `${RESEARCH:-/tmp/opencode/judu-analysis}`.
 
 - `judu-1.10.0-base.apk`, `judu-1.10.0-arm64.apk` — original inputs. Never commit.
 - `arm64_x/lib/arm64-v8a/libapp.so` — Dart AOT snapshot.
@@ -28,7 +28,7 @@ Local research directory: `/tmp/opencode/judu-analysis/`
 - `blutter-out/` — Blutter disassembly when available:
   - `asm/` per-library pseudo-disassembly with Dart symbols.
   - `objs.txt`, `pp.txt` — object pool dumps (class names, fields, literals).
-- Blutter source: `/tmp/opencode/blutter` (patched for this engine).
+- Blutter source: `${BLUTTER:-/tmp/opencode/blutter}` (patched for this engine).
 
 Key Blutter findings (already verified):
 
@@ -52,11 +52,12 @@ Key Blutter findings (already verified):
 If the files are gone, re-extract from the APK:
 
 ```bash
-mkdir -p /tmp/opencode/judu-analysis
-unzip -o /path/to/base.apk 'assets/flutter_assets/*' -d /tmp/opencode/judu-analysis/base_x
-unzip -o /path/to/arm64.apk -d /tmp/opencode/judu-analysis/arm64_x
-strings -a -n 3 /tmp/opencode/judu-analysis/arm64_x/lib/arm64-v8a/libapp.so \
-  > /tmp/opencode/judu-analysis/libapp.strings.txt
+RESEARCH=${RESEARCH:-/tmp/opencode/judu-analysis}
+mkdir -p "$RESEARCH"
+unzip -o /path/to/base.apk 'assets/flutter_assets/*' -d "$RESEARCH/base_x"
+unzip -o /path/to/arm64.apk -d "$RESEARCH/arm64_x"
+strings -a -n 3 "$RESEARCH/arm64_x/lib/arm64-v8a/libapp.so" \
+  > "$RESEARCH/libapp.strings.txt"
 ```
 
 ## Provenance rules
@@ -111,8 +112,9 @@ Confirmed by string literals and runtime probes:
 1. Re-read `evidence/endpoints.json` and list covered operations.
 2. Search for new routes:
    ```bash
-   grep -oE '(/)?api[a-zA-Z0-9_./(){}-]*' /tmp/opencode/judu-analysis/libapp.strings.txt | sort -u
-   grep -RIn "api-algo\|api/partner\|api/judu\|wss://" /tmp/opencode/judu-analysis/blutter-out/asm | head -100
+   RESEARCH=${RESEARCH:-/tmp/opencode/judu-analysis}
+   grep -oE '(/)?api[a-zA-Z0-9_./(){}-]*' "$RESEARCH/libapp.strings.txt" | sort -u
+   grep -RIn "api-algo\|api/partner\|api/judu\|wss://" "$RESEARCH/blutter-out/asm" | head -100
    ```
 3. For each candidate, find the caller and confirm method/path/body/auth.
 4. Probe route existence with `curl -sS -i -X OPTIONS https://core.judu.lt<path>`
