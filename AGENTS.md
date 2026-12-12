@@ -71,9 +71,11 @@ strings -a -n 3 "$RESEARCH/arm64_x/lib/arm64-v8a/libapp.so" \
   codes from UI labels or field names.
 - Every operation in `evidence/endpoints.json` needs a `source` object naming
   the Dart file and symbol/hex offset. Add a short `evidence` sentence.
-- Runtime probes are limited to unauthenticated `OPTIONS`, `GET`, and empty-body
-  `POST` requests. Record the exact status and `Allow` header. Do not attempt
-  credential stuffing, create accounts, or send real user data.
+- Runtime probes are limited to `OPTIONS`, `GET`, and empty-body `POST` requests
+  without credentials. Authenticated read-only probes require the account
+  owner's consent and must not perform purchases, activation/transfer, parking
+  sessions, profile changes or account mutations. Record the exact status and
+  `Allow` header. Do not attempt credential stuffing or create accounts.
 - Never commit tokens, credentials, raw private responses, or APK binaries.
 
 ## Base URLs and constants
