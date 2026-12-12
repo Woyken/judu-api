@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(await readFile(resolve(root, "evidence/endpoints.json"), "utf8"));
 const gateway = JSON.parse(await readFile(resolve(root, "evidence/gateway-operations.json"), "utf8"));
 const gatewayDoc = await readFile(resolve(root, "GATEWAY.md"), "utf8");
+const realtimeDoc = await readFile(resolve(root, "REALTIME.md"), "utf8");
 const document = parse(await readFile(resolve(root, "tsp-output/openapi/openapi.yaml"), "utf8"));
 
 const methods = ["get", "post", "put", "patch", "delete", "head", "options"];
@@ -80,6 +81,16 @@ for (const [id, entry] of catalogued) {
   assert.ok(actual.operation["x-host"], `${id}: OpenAPI operation lacks x-host extension`);
   assert.equal(actual.operation["x-host"], entry.host, `${id}: x-host does not match catalog host`);
 
+  // The catalog auth disposition must match the compiled security requirement:
+  // bearer operations carry @useAuth, none/unknown operations carry none.
+  const operationSecurity = actual.operation.security;
+  const hasSecurity = Array.isArray(operationSecurity) && operationSecurity.length > 0;
+  assert.equal(
+    hasSecurity,
+    entry.auth === "bearer",
+    `${id}: auth disposition ${entry.auth} does not match the compiled security requirement`,
+  );
+
   const parameters = actual.operation.parameters ?? [];
   for (const parameter of parameters) {
     assert.ok(parameter.name, `${id}: parameter without a name`);
@@ -110,12 +121,73 @@ for (const [name, schema] of Object.entries(document.components?.schemas ?? {}))
 // --- realtime channels -----------------------------------------------------
 const channels = catalog.channels ?? [];
 const channelUrls = new Set();
+const wireTypes = ["varint", "length-delimited", "fixed32", "fixed64"];
 for (const channel of channels) {
   assert.ok(channel.name, "Channel is missing a name");
   assert.ok(channel.url, `Channel ${channel.name} is missing a URL`);
   assert.ok(channel.evidence, `Channel ${channel.name} is missing evidence`);
   assert.ok(!channelUrls.has(channel.url), `Duplicate channel URL ${channel.url}`);
   channelUrls.add(channel.url);
+  assert.ok(realtimeDoc.includes(channel.url), `Channel ${channel.name}: URL is not documented in REALTIME.md`);
+
+  const messages = channel.messages;
+  assert.ok(messages, `Channel ${channel.name} is missing messages`);
+  assert.equal(messages.kind, "protobuf", `Channel ${channel.name}: messages.kind must be protobuf`);
+  assert.ok(messages.evidence, `Channel ${channel.name}: messages are missing evidence`);
+
+  const framing = messages.framing ?? {};
+  for (const direction of ["clientToServer", "serverToClient"]) {
+    assert.ok(framing[direction]?.encoding, `Channel ${channel.name}: missing ${direction} encoding`);
+    assert.ok(framing[direction]?.format, `Channel ${channel.name}: missing ${direction} format`);
+    assert.ok(framing[direction]?.evidence, `Channel ${channel.name}: missing ${direction} evidence`);
+  }
+
+  const clientMessages = messages.clientMessages ?? [];
+  assert.ok(clientMessages.length > 0, `Channel ${channel.name}: no client messages recorded`);
+  for (const message of clientMessages) {
+    assert.ok(message.name, `Channel ${channel.name}: client message without a name`);
+    assert.ok(message.encoding, `Channel ${channel.name}/${message.name}: missing encoding`);
+    assert.ok(message.evidence, `Channel ${channel.name}/${message.name}: missing evidence`);
+    const fieldNames = Object.keys(message.fields ?? {});
+    assert.ok(fieldNames.length > 0, `Channel ${channel.name}/${message.name}: no fields recorded`);
+    for (const fieldName of fieldNames) {
+      assert.ok(
+        realtimeDoc.includes(`\`${fieldName}\``),
+        `Channel ${channel.name}/${message.name}: field ${fieldName} is not documented in REALTIME.md`,
+      );
+    }
+  }
+
+  const serverMessages = messages.serverMessages ?? [];
+  assert.ok(serverMessages.length > 0, `Channel ${channel.name}: no server messages recorded`);
+  const messageNames = new Set();
+  for (const message of serverMessages) {
+    assert.ok(message.name, `Channel ${channel.name}: server message without a name`);
+    assert.ok(!messageNames.has(message.name), `Duplicate server message ${message.name}`);
+    messageNames.add(message.name);
+    assert.ok(
+      realtimeDoc.includes(`\`${message.name}\``),
+      `Channel ${channel.name}: message ${message.name} is not documented in REALTIME.md`,
+    );
+    assert.ok(Array.isArray(message.fields) && message.fields.length > 0, `${message.name}: no fields recorded`);
+    const numbers = new Set();
+    const names = new Set();
+    for (const field of message.fields) {
+      assert.ok(Number.isInteger(field.number) && field.number > 0, `${message.name}: invalid field number`);
+      assert.ok(!numbers.has(field.number), `${message.name}: duplicate field number ${field.number}`);
+      numbers.add(field.number);
+      assert.ok(typeof field.name === "string" && field.name.length > 0, `${message.name}: field without a name`);
+      assert.ok(!names.has(field.name), `${message.name}: duplicate field name ${field.name}`);
+      names.add(field.name);
+      assert.ok(field.type, `${message.name}.${field.name}: missing type`);
+      assert.ok(wireTypes.includes(field.wireType), `${message.name}.${field.name}: invalid wire type`);
+      assert.ok(field.evidence, `${message.name}.${field.name}: missing evidence`);
+      assert.ok(
+        realtimeDoc.includes(`\`${field.name}\``),
+        `${message.name}.${field.name}: field is not documented in REALTIME.md`,
+      );
+    }
+  }
 }
 
 // --- unresolved notes ------------------------------------------------------
@@ -170,6 +242,12 @@ for (const target of targets) {
   assert.ok(gatewayDoc.includes(target.path), `${target.id}: ${target.path} is not documented in GATEWAY.md`);
   assert.ok(gatewayDoc.includes(target.id), `${target.id}: target id is not documented in GATEWAY.md`);
 
+  // Target ids and operationIds share one namespace for readers of the catalog.
+  assert.ok(
+    !catalogued.has(target.id),
+    `${target.id}: gateway target id collides with an OpenAPI operationId`,
+  );
+
   // Gateway targets are proxied inside the gateway request and must never be
   // described as reachable OpenAPI paths on their own.
   for (const [id, entry] of catalogued) {
@@ -181,7 +259,9 @@ for (const target of targets) {
   }
 }
 
+const messageCount = channels.reduce((total, channel) => total + (channel.messages?.serverMessages?.length ?? 0), 0);
 console.log(
   `OK: ${catalogued.size} HTTP operations, ${targets.length} gateway targets, ` +
-    `${channels.length} realtime channels, ${Object.keys(document.components?.schemas ?? {}).length} component schemas`,
+    `${channels.length} realtime channels (${messageCount} server message types), ` +
+    `${Object.keys(document.components?.schemas ?? {}).length} component schemas`,
 );

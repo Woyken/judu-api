@@ -80,7 +80,7 @@
       "evidence": "gatewayParkingsHistory (0x970a88) builds the paging body and reads response key parkings."
     },
     {
-      "id": "GetUserConfig",
+      "id": "GetPartnerUserConfig",
       "method": "POST",
       "path": "api/partner/user/config",
       "caller": {

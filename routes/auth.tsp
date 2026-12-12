@@ -14,10 +14,10 @@ namespace Judu;
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_login",
     addr: "0xb6b224",
-    evidence: "Body keys email/password built by auth_repository.login 0xb6b0f0/0xb6b104; OPTIONS -> 405 Allow: POST",
+    evidence: "Body keys email/password built by auth_repository.login 0xb6b0f0/0xb6b104; _login sets request option extra {useAuth: false} at 0xb6b260, so no Authorization header is attached; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data",
   }
 )
-@doc("Request body keys are built by auth_repository.login. Response fields token and refresh_token are read by Token.fromJson.")
+@doc("Request body keys are built by auth_repository.login. Response fields token and refresh_token are read by Token.fromJson. The call explicitly opts out of the bearer header.")
 op ApplicationLogin(@body body?: ApplicationLoginRequest):
   | TokenResponse
   | UnresolvedResponse;
@@ -52,10 +52,15 @@ op GoogleMobileLogin(@body body?: GoogleMobileLoginRequest):
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_apiRequestPasswordReset",
     addr: "0xbb35fc",
-    evidence: "Body key email built at forgot_password_email_step 0xbb41f8 and forgot_password_code_step 0xbb34d8; OPTIONS -> 405 Allow: POST",
+    evidence: "Body key email built at forgot_password_email_step 0xbb41f8 and forgot_password_code_step 0xbb34d8; sent on ApiClient._dio with no useAuth opt-out; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request",
   }
 )
-@doc("Request body contains the e-mail address entered in the forgot-password flow.")
+@doc("""
+  Request body contains the e-mail address entered in the forgot-password flow.
+  The call runs on the authenticated Dio instance, which attaches a stored bearer
+  token, but probes returned a validation error rather than an auth challenge, so
+  no @useAuth is claimed.
+  """)
 op RequestPasswordReset(@body body?: PasswordResetRequest): UnresolvedResponse;
 
 @route("/api/app-password-reset-check-code")
@@ -69,10 +74,15 @@ op RequestPasswordReset(@body body?: PasswordResetRequest): UnresolvedResponse;
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_apiCheckResetCode",
     addr: "0xbb318c",
-    evidence: "Body keys email/password_reset_code at 0xbb3038/0xbb305c; OPTIONS -> 405 Allow: POST",
+    evidence: "Body keys email/password_reset_code at 0xbb3038/0xbb305c; sent on ApiClient._dio with no useAuth opt-out; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request",
   }
 )
-@doc("Request body contains the e-mail address and the password reset code.")
+@doc("""
+  Request body contains the e-mail address and the password reset code. The call
+  runs on the authenticated Dio instance, which attaches a stored bearer token,
+  but probes returned a validation error rather than an auth challenge, so no
+  @useAuth is claimed.
+  """)
 op CheckPasswordResetCode(
   @body body?: PasswordResetCheckCodeRequest,
 ): UnresolvedResponse;
@@ -88,10 +98,15 @@ op CheckPasswordResetCode(
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_apiSetNewPassword",
     addr: "0xbb4d1c",
-    evidence: "Body keys email/password_reset_code/new_password at 0xbb4bb8/0xbb4bdc/0xbb4bf4; OPTIONS -> 405 Allow: POST",
+    evidence: "Body keys email/password_reset_code/new_password at 0xbb4bb8/0xbb4bdc/0xbb4bf4; sent on ApiClient._dio with no useAuth opt-out; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request",
   }
 )
-@doc("Request body contains the e-mail address, the reset code and the new password.")
+@doc("""
+  Request body contains the e-mail address, the reset code and the new password.
+  The call runs on the authenticated Dio instance, which attaches a stored bearer
+  token, but probes returned a validation error rather than an auth challenge, so
+  no @useAuth is claimed.
+  """)
 op CompletePasswordReset(
   @body body?: PasswordResetVerificationRequest,
 ): UnresolvedResponse;
@@ -126,10 +141,15 @@ op RefreshToken(@body body?: TokenRefreshRequest):
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_apiPalRegister",
     addr: "0xb6f388",
-    evidence: "RegisterRequest.toJson keys 0xaec32c-0xaec478; OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required",
+    evidence: "RegisterRequest.toJson keys 0xaec32c-0xaec478; sent on ApiClient._dio with no useAuth opt-out; OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required",
   }
 )
-@doc("Request body is RegisterRequest.toJson. The registration page constructs type='natural'.")
+@doc("""
+  Request body is RegisterRequest.toJson. The registration page constructs
+  type='natural'. The call runs on the authenticated Dio instance, which attaches
+  a stored bearer token, but probes returned a validation error rather than an auth
+  challenge, so no @useAuth is claimed.
+  """)
 op RegisterMtisAuthorization(
   @body body?: RegisterMtisRequest,
 ): UnresolvedResponse;

@@ -29,6 +29,12 @@ unauthenticated probes. It is not a claim about the server's complete contract.
 5. Compile the catalog into TypeSpec. Unknown response bodies remain
    `UnresolvedResponse`.
 
+Probe notes: `core.judu.lt` answers `OPTIONS` with `405` plus an `Allow` header.
+`mtis2.m-transportas.lt` answers `OPTIONS` with `404` for the `api/judu/*` and
+`api/notifications/*` paths, so those routes were confirmed with an empty-body
+`POST` or a `GET` instead (401). A 404 on `core.judu.lt` would mean the path is not
+served; none was observed for a catalogued path.
+
 ## Hosts
 
 The compiled document declares two `@server` entries to make the two primary hosts
@@ -60,11 +66,24 @@ gateway targets.
 - `bearer`: the client sends the request on the authenticated Dio instance
   (`ApiClient._dio`, whose interceptor adds `Authorization: Bearer <token>`) and an
   unauthenticated probe returned an auth challenge (401/302), so `@useAuth` is claimed.
-- `none`: the request is made with `ApiClient._publicDio` or through
-  `package:http` with no credentials.
-- `unknown`: the client sends a bearer token but no probe proved a server-side
-  requirement. `AddFcmToken` (400 on empty body) and `DetectPhoneNumber`
-  (400 on empty body) stay `unknown` and carry no `@useAuth`.
+- `none`: no credentials are attached on this flow. The request uses
+  `ApiClient._publicDio`, `package:http`, or the authenticated client with an
+  explicit `extra: {useAuth: false}` opt-out. The opt-out is observed only for
+  `ApplicationLogin` (`_login` 0xb6b260); `AuthInterceptor.onRequest` reads that
+  option at 0xd22f90 before adding the header.
+- `unknown`: the request is issued on the authenticated Dio instance, which
+  attaches a stored bearer token, but no probe proved a server-side requirement.
+  `AddFcmToken`, `DetectPhoneNumber`, `RequestPasswordReset`,
+  `CheckPasswordResetCode`, `CompletePasswordReset` and
+  `RegisterMtisAuthorization` all returned 400 validation errors rather than 401,
+  so they stay `unknown` and carry no `@useAuth`.
+
+## Realtime channel
+
+The client opens one WebSocket, `wss://avl.judu.lt:5001/ws/vehicles`, and exchanges
+a JSON subscribe message for protobuf `Envelope` snapshots. Framing, message types
+and field numbers are documented in [REALTIME.md](REALTIME.md) and mirrored in
+`channels[0].messages` of `evidence/endpoints.json`.
 
 ## Unresolved items
 
@@ -74,6 +93,12 @@ gateway targets.
   `maps.judu.lt`, not from client literals.
 - Firebase SDK transports (project `sisp-m-transportas`) are not app-level routes.
 - Gateway target host resolution is server-side and unknown.
+- The `https://experience.arcgis.com/experience/...` URL is loaded by
+  `webview_page.dart` (0xbdeeac) and `app_drawer.dart` (0xbb1bb0) as in-app web
+  content, not called as a data API by the client.
+- Literals owned by plugins rather than the app (`api.mapbox.com`,
+  `fonts.gstatic.com`, `itunes.apple.com/lookup`, `clarity.ms`,
+  `sisp-m-transportas.firebaseio.com`) were not catalogued as operations.
 
 ## Non-goals
 

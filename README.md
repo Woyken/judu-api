@@ -16,6 +16,7 @@ TypeSpec/OpenAPI description of the HTTP and WebSocket behavior of the **JUDU
 - Partner/MTIS requests proxied through `/api/app-curl-gateway` (targets in
   [`GATEWAY.md`](GATEWAY.md), not OpenAPI paths)
 - Live vehicle WebSocket on `wss://avl.judu.lt:5001/ws/vehicles`
+  (see [`REALTIME.md`](REALTIME.md))
 
 The canonical operation list lives in
 [`evidence/endpoints.json`](evidence/endpoints.json). The compiled OpenAPI

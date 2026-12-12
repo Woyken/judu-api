@@ -16,6 +16,12 @@ host, so server-side host resolution is not established. These targets are
 therefore **not** OpenAPI paths on `core.judu.lt`; they are listed here and in
 `evidence/gateway-operations.json` only.
 
+Target ids live in the same namespace as OpenAPI operationIds, so a target that
+would collide with a direct operation carries a `Partner` infix: the gateway
+target `GetPartnerUserConfig` (`api/partner/user/config`) versus the direct
+`GetUserConfig` (`api/judu/user/config` on mtis2). `scripts/check.mjs` rejects any
+gateway target id that matches a catalogued operationId.
+
 ## Targets
 
 | Id | Method | Target path | Caller | Request body |
@@ -23,7 +29,7 @@ therefore **not** OpenAPI paths on `core.judu.lt`; they are listed here and in
 | ReactivateTicket | POST | `api/partner/ticket/single` | `mtis_api_gateway.gatewayReactivateTicket` 0x6fea60 | `{ticketId, deviceId}` |
 | TicketsHistory | POST | `api/partner/ticket/history` | `gatewayTicketsHistory` 0x96fb94 | `{skip, take, sortExpression:"PayDoneTime DESC"}` |
 | ParkingsHistory | POST | `api/partner/parking/history` | `gatewayParkingsHistory` 0x970a88 | `{skip, take, sortExpression:"startTime DESC"}` |
-| GetUserConfig | POST | `api/partner/user/config` | `gatewayGetUserConfig` 0x98fae4 | `{deviceId, locale}` |
+| GetPartnerUserConfig | POST | `api/partner/user/config` | `gatewayGetUserConfig` 0x98fae4 | `{deviceId, locale}` |
 | GetTransferTicketsList | POST | `api/partner/ticket/transfer/TicketList` | `gatewayGetTransferTicketsList` 0x9a8b04 | empty string |
 | StartParking | POST | `api/partner/parking` | `gatewayStartParking` 0xa64bd4 | caller body: `{autoNumber, vehicleTypeId, zoneId, paymentTypeId, cardId, autoStopTime, reminder}` |
 | ActivateTicket | POST | `api/partner/ticket/activate` | `gatewayActivateTicket` 0xa655d0 | `{productId, deviceId}` |

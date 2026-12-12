@@ -18,7 +18,7 @@
         "symbol": "_login",
         "addr": "0xb6b224"
       },
-      "evidence": "pal_api.dart _login (0xb6b224) builds Options(method POST) for /api/application-login and merges the argument map into the request data; auth_repository.login (0xb6b080) constructs {email, password}. Response is decoded by Token.fromJson (token, refresh_token). Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "evidence": "pal_api.dart _login (0xb6b224) builds Options(method POST) for /api/application-login and merges the argument map into the request data; auth_repository.login (0xb6b080) constructs {email, password}. _login supplies the request option extra {'useAuth': false} (0xb6b260), so AuthInterceptor does not attach an Authorization header even when a token is stored. Response is decoded by Token.fromJson (token, refresh_token). Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -47,7 +47,7 @@
         "evidence": "auth_repository.login calls Token.fromJson; Token.fromJson reads keys 'token' and 'refresh_token' (token.dart 0xaed750/0xaed76c)."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data"
       }
     },
     {
@@ -97,14 +97,14 @@
       "path": "/api/app-password-reset",
       "tag": "Authentication",
       "summary": "Request a password reset verification code",
-      "auth": "none",
+      "auth": "unknown",
       "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/pal_api.dart",
         "symbol": "_apiRequestPasswordReset",
         "addr": "0xbb35fc"
       },
-      "evidence": "pal_api.dart _apiRequestPasswordReset (0xbb35fc) posts a caller map; forgot_password_email_step and forgot_password_code_step construct {email}. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "evidence": "pal_api.dart _apiRequestPasswordReset (0xbb35fc) posts a caller map; forgot_password_email_step and forgot_password_code_step construct {email}. The call goes through _AppApi, which always uses the authenticated Dio instance ApiClient._dio (load at 0x71bc7c) and has no useAuth opt-out for this path, so a stored token would be attached. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -124,7 +124,7 @@
         "evidence": "Callers ignore the decoded response body."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
       }
     },
     {
@@ -133,14 +133,14 @@
       "path": "/api/app-password-reset-check-code",
       "tag": "Authentication",
       "summary": "Check a password reset verification code",
-      "auth": "none",
+      "auth": "unknown",
       "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/pal_api.dart",
         "symbol": "_apiCheckResetCode",
         "addr": "0xbb318c"
       },
-      "evidence": "pal_api.dart _apiCheckResetCode (0xbb318c) posts a caller map; forgot_password_code_step constructs {email, password_reset_code}. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "evidence": "pal_api.dart _apiCheckResetCode (0xbb318c) posts a caller map; forgot_password_code_step constructs {email, password_reset_code}. The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -164,7 +164,7 @@
         "evidence": "Caller ignores the decoded response body."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
       }
     },
     {
@@ -173,14 +173,14 @@
       "path": "/api/app-password-reset-verification",
       "tag": "Authentication",
       "summary": "Set a new password after reset verification",
-      "auth": "none",
+      "auth": "unknown",
       "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/pal_api.dart",
         "symbol": "_apiSetNewPassword",
         "addr": "0xbb4d1c"
       },
-      "evidence": "pal_api.dart _apiSetNewPassword (0xbb4d1c) posts a caller map; forgot_password_password_step constructs {email, password_reset_code, new_password}. Runtime probe: OPTIONS -> 405 Allow: POST.",
+      "evidence": "pal_api.dart _apiSetNewPassword (0xbb4d1c) posts a caller map; forgot_password_password_step constructs {email, password_reset_code, new_password}. The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -208,7 +208,7 @@
         "evidence": "Caller ignores the decoded response body."
       },
       "runtime": {
-        "probe": "OPTIONS -> 405 Allow: POST"
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
       }
     },
     {
@@ -258,14 +258,14 @@
       "path": "/mtis-authorization",
       "tag": "Authentication",
       "summary": "Create an MTIS-linked application account",
-      "auth": "none",
+      "auth": "unknown",
       "host": "https://core.judu.lt",
       "source": {
         "file": "package:judu/data/api/pal_api.dart",
         "symbol": "_apiPalRegister",
         "addr": "0xb6f388"
       },
-      "evidence": "pal_api.dart _apiPalRegister (0xb6f388) posts a RegisterRequest; registration_page and registration_legal_page build RegisterRequest(type:'natural', ...). Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required.",
+      "evidence": "pal_api.dart _apiPalRegister (0xb6f388) posts a RegisterRequest; registration_page and registration_legal_page build RegisterRequest(type:'natural', ...). The call goes through _AppApi, which always uses ApiClient._dio and has no useAuth opt-out for this path. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required (no auth challenge), so the server-side requirement is not proven and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -1710,10 +1710,207 @@
         "file": "package:judu/logic/services/bus_websocket_service.dart",
         "symbol": "BusWebSocketService"
       },
-      "evidence": "WebSocket URL literal in libapp.so; consumed by BusWebSocketService with protobuf messages.",
+      "evidence": "bus_websocket_service.dart connect (0x6ebe84) parses the literal 'wss://avl.judu.lt:5001/ws/vehicles' at 0x6ebee4 and calls AdapterWebSocketChannel.connect at 0x6ebef8 with one positional argument, so no headers or credentials are attached. LiveBusLocationProvider sends a JSON subscribe text frame after connecting and _handleMessage accepts only binary frames, which it decodes as protobuf Envelope. The socket is opened on demand by LiveBusLocationProvider (locators 0x7130e4 constructs the service).",
       "messages": {
-        "kind": "unknown",
-        "evidence": "Protobuf message schema not yet traced."
+        "kind": "protobuf",
+        "evidence": "Generated message classes in package:judu/logic/data_models/protos/realtime.pb.dart. Field numbers and names are read from each class's BuilderInfo initializer: Envelope._i 0xab6ce0, SnapshotMessage._i 0xab7018, ControlMessage._i 0xab6f58, VehicleSnapshot._i 0xab7164. Scalar kinds are taken from the generated accessor used by app code ($_getIZ for int, $_getSZ for String, $_getI64 for Int64) and from the BuilderInfo registration method (aI, aOS, aInt64, aOM, pPM).",
+        "framing": {
+          "clientToServer": {
+            "encoding": "text",
+            "format": "json",
+            "evidence": "BusWebSocketService.sendSubscribe (0x6eb2c0) builds a map, encodes it with jsonEncode at 0x6eb93c and writes it to the WebSocket sink at 0x6eb948."
+          },
+          "serverToClient": {
+            "encoding": "binary",
+            "format": "protobuf",
+            "evidence": "_handleMessage (0x6f14c0) logs '[LiveBus] Received non-binary message: ' (0x6f1594) for text frames and parses binary payloads with Envelope.fromBuffer (0x6f15e0). Parse failures are logged as '[LiveBus] Error parsing message: ' (0x6f17f4)."
+          }
+        },
+        "clientMessages": [
+          {
+            "name": "Subscribe",
+            "encoding": "json",
+            "evidence": "sendSubscribe 0x6eb2c0-0x6eb948; invoked by LiveBusLocationProvider._sendSubscribe (0x6eb134) after the socket connects.",
+            "fields": {
+              "type": {
+                "type": "string",
+                "constant": "subscribe",
+                "evidence": "Keys 'type'/'subscribe' inserted at 0x6eb46c/0x6eb484."
+              },
+              "viewport": {
+                "type": "object",
+                "evidence": "Map inserted under key 'viewport' at 0x6eb6ec; literal is typed Map<String, num> at 0x6eb6d4.",
+                "fields": {
+                  "minLat": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb4a0; value boxed as a double."
+                  },
+                  "maxLat": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb510; value boxed as a double."
+                  },
+                  "minLon": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb578; value boxed as a double."
+                  },
+                  "maxLon": {
+                    "type": "float64",
+                    "evidence": "Key at 0x6eb5e4; value boxed as a double."
+                  },
+                  "zoom": {
+                    "type": "integer",
+                    "evidence": "Key at 0x6eb64c; the client rounds the camera zoom with round() at 0x6eb664 before encoding, so the field is an integer."
+                  }
+                }
+              },
+              "routefilter": {
+                "type": "array<object>",
+                "optional": true,
+                "evidence": "Key 'routefilter' at 0x6eb90c; value is a growable List<Map<String, String>> (type argument at 0x6eb720). The key is omitted when the caller supplies no route filters (null check at 0x6eb718 jumps straight to jsonEncode).",
+                "itemFields": {
+                  "route": {
+                    "type": "string",
+                    "evidence": "Key 'route' at 0x6eb82c."
+                  },
+                  "side": {
+                    "type": "string",
+                    "evidence": "Key 'side' at 0x6eb848."
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "serverMessages": [
+          {
+            "name": "Envelope",
+            "evidence": "Envelope._i 0xab6ce0; parsed by Envelope.fromBuffer at 0x6f15e0 and dispatched with whichPayload at 0x6f15ec.",
+            "oneof": "payload",
+            "oneofEvidence": "Envelope_Payload is a 3-entry enum mapping (0x6f2520); only a control or snapshot payload is handled, an empty payload logs '[LiveBus] Empty envelope received' (0x6f17c0).",
+            "fields": [
+              {
+                "number": 1,
+                "name": "protocolVersion",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab6d88; exact integer declaration (int32/sint32/uint32) is not proven."
+              },
+              {
+                "number": 2,
+                "name": "serverTimestampMs",
+                "type": "int64",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aInt64 at 0xab6d9c; read as Int64 via $_getI64 at 0x6f1644 and compared with the last accepted timestamp."
+              },
+              {
+                "number": 3,
+                "name": "control",
+                "type": "ControlMessage",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOM<ControlMessage> at 0xab6dd0; Envelope.control getter at 0x6f2498, decoded into BusWsControl at 0x6f1604."
+              },
+              {
+                "number": 4,
+                "name": "snapshot",
+                "type": "SnapshotMessage",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOM<SnapshotMessage> at 0xab6e04; Envelope.snapshot getter at 0x6f1848, decoded into BusWsSnapshot at 0x6f1780."
+              }
+            ]
+          },
+          {
+            "name": "SnapshotMessage",
+            "evidence": "SnapshotMessage._i 0xab7018.",
+            "fields": [
+              {
+                "number": 1,
+                "name": "vehicles",
+                "type": "repeated VehicleSnapshot",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo pPM<VehicleSnapshot> at 0xab7088; read through SnapshotMessage.vehicles at 0x718e78 (LiveBusLocationProvider 0x713fe8)."
+              }
+            ]
+          },
+          {
+            "name": "ControlMessage",
+            "evidence": "ControlMessage._i 0xab6f58; wrapped in BusWsControl at 0x6f1604.",
+            "fields": [
+              {
+                "number": 1,
+                "name": "type",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab6fa4; getter uses $_getSZ(0) at 0x713f38."
+              },
+              {
+                "number": 2,
+                "name": "message",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab6fb4; getter uses $_getSZ(1) at 0x713e4c."
+              }
+            ]
+          },
+          {
+            "name": "VehicleSnapshot",
+            "evidence": "VehicleSnapshot._i 0xab7164; elements of SnapshotMessage.vehicles, read by LiveBusLocationProvider (0x714110-0x714160) and GetRoutesRequest.fromVehicleSnapshot (0x718de4).",
+            "fields": [
+              {
+                "number": 1,
+                "name": "vehicleId",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab71c4; read with $_getIZ(0) at 0x714118 and used as the live-vehicle key."
+              },
+              {
+                "number": 2,
+                "name": "transportType",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab71d8; read with $_getSZ(1) at 0x718e28 and passed to BusType.fromSnapshot."
+              },
+              {
+                "number": 3,
+                "name": "route",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab71ec; read with $_getSZ(2) at 0x718e08."
+              },
+              {
+                "number": 4,
+                "name": "latitudeE6",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab7204; read with $_getIZ(3) at 0x714128 and divided by 1e6 at 0x714130, so the unit is micro-degrees."
+              },
+              {
+                "number": 5,
+                "name": "longitudeE6",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab721c; read with $_getIZ(4) at 0x714144 and divided by 1e6 at 0x71414c."
+              },
+              {
+                "number": 6,
+                "name": "heading",
+                "type": "int",
+                "wireType": "varint",
+                "evidence": "BuilderInfo aI at 0xab7234; no read of this field was located in the reachable app code, so its unit is unknown."
+              },
+              {
+                "number": 7,
+                "name": "side",
+                "type": "string",
+                "wireType": "length-delimited",
+                "evidence": "BuilderInfo aOS at 0xab7248; read with $_getSZ(6) at 0x718e18."
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "No client unsubscribe message was found: the only message type literal in the live-bus service is 'subscribe'.",
+          "The WebSocket handshake is opened with a single Uri argument, so the client sends no Authorization header on this channel."
+        ]
       }
     }
   ]
