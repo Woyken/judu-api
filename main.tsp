@@ -32,9 +32,12 @@ using TypeSpec.OpenAPI;
   rather than the @server list to route a request.
   
   Evidence is static: Dart AOT string literals and Blutter disassembly from the
-  shipped libapp.so, plus bounded unauthenticated runtime probes (OPTIONS/GET/POST
-  with empty bodies) used only to confirm route existence and allowed methods.
-  Authenticated responses and server-side validation are not established.
+  shipped libapp.so, plus bounded unauthenticated runtime probes used to confirm
+  route existence and allowed methods. Additional models were filled from
+  authenticated read-only observations with the account owner's consent; no
+  purchases, activation/transfer, parking sessions, profile changes or account
+  mutations were performed. Authenticated response completeness and server-side
+  validation are not established.
   
   Response schemas are partial client-read views, not complete server contracts.
   The 200 status emitted for typed response models is the compiler's default, not
