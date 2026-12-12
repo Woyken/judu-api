@@ -36,6 +36,10 @@ using TypeSpec.OpenAPI;
   with empty bodies) used only to confirm route existence and allowed methods.
   Authenticated responses and server-side validation are not established.
   
+  Response schemas are partial client-read views, not complete server contracts.
+  The 200 status emitted for typed response models is the compiler's default, not
+  proof that the server always answers 200.
+  
   See AGENTS.md, EVIDENCE.md and evidence/endpoints.json for provenance and scope.
   """)
 namespace Judu;

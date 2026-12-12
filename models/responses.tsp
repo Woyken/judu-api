@@ -346,7 +346,7 @@ model IgnoredResponseBody is Record<unknown>;
 @doc("Response used where the client awaits the call only for completion and does not read the body; status and media type are unknown.")
 model IgnoredResponse {
   @header contentType: "*/*";
-  @body body: IgnoredResponseBody;
+  @body body?: IgnoredResponseBody;
 }
 
 @doc("Binary invoice response returned by the gateway invoice targets. Not used by a direct operation.")
