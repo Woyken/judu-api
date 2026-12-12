@@ -236,12 +236,12 @@ Authenticated read-only sample; ticket/account envelope.
 | `infoVersion` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `websiteVersion` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `currency` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `locationVersion` | string | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `locationVersion` | string \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `ownersVersion` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `systemTransferLimit` | float64 | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `paidTickets` | array<PaidTicket> | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `activeTickets` | array<ActiveTicket> | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `closedTickets` | array<ClosedTicket> | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `closedTickets` | array<ClosedTicket> \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `expireSoonTickets` | array<ExpireSoonTicket> | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 
 ### `PaidTicket`
@@ -304,7 +304,7 @@ Product.fromJson at 0x99daa0; authenticated read-only sample supplied the comple
 | `maxLimit` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `sort` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `validFrom` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `validTo` | string | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `validTo` | string \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `status` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `quickActivation` | boolean | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `ownerId` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
@@ -314,7 +314,7 @@ Product.fromJson at 0x99daa0; authenticated read-only sample supplied the comple
 | `minutes` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `weekends` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `vatPercent` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `days` | integer | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `days` | integer \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `category` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `juduAppTitle_LT` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `juduAppSubTitle_LT` | string | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
@@ -443,9 +443,9 @@ Authenticated read-only sample; paged expired-ticket envelope.
 | `skip` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `take` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `closedTickets` | array<ClosedTicket> | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `paidTickets` | array<PaidTicket> | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `activeTickets` | array<ActiveTicket> | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `expireSoonTickets` | array<ExpireSoonTicket> | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `paidTickets` | array<PaidTicket> \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `activeTickets` | array<ActiveTicket> \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `expireSoonTickets` | array<ExpireSoonTicket> \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 
 ### `AddBankCardResponse`
 
@@ -530,7 +530,7 @@ Authenticated read-only sample.
 | --- | --- | --- |
 | `paymentTypeId` | integer | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 | `selected` | boolean | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
-| `selectedId` | integer | null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
+| `selectedId` | integer \| null | Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body. |
 
 ### `UserAccount`
 
