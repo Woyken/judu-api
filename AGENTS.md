@@ -77,15 +77,19 @@ strings -a -n 3 /tmp/opencode/judu-analysis/arm64_x/lib/arm64-v8a/libapp.so \
 
 Confirmed by string literals and runtime probes:
 
-- HTTP API: `https://core.judu.lt`
+- HTTP API: `https://core.judu.lt`; second API host `https://mtis2.m-transportas.lt`
 - Route prefixes: `/api/...` and `/api-algo/...`
 - Live vehicle WebSocket: `wss://avl.judu.lt:5001/ws/vehicles`
 - Map style: `https://maps.judu.lt/styles/bright/style.json`
+- Third-party company registry: `https://rekvizitai.vz.lt/api-xml/`
 - Auth request headers observed in the client: `Authorization: Bearer <token>`,
   `X-App-Version`, `X-App-Platform`, `Content-Type: application/json`
 - Unauthenticated protected routes answer `401 {"code":401,"message":"JWT Token not found"}`.
 - Unknown routes answer Laravel HTML `404`; wrong methods answer `405` with an
   `Allow` header.
+- The compiled document declares two `@server` entries (core and mtis2). It cannot
+  express scheme variants or hosts without a server entry, so `x-host` remains the
+  authoritative destination of every operation; `scripts/check.mjs` enforces it.
 
 ## Repository layout
 

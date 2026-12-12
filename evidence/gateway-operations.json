@@ -515,10 +515,45 @@
       },
       "response": "unknown",
       "evidence": "api_actions.getUpdatedZonesData (0xbbb8bc) calls makeGatewayRequest('api/partner/parking/config', '', 'GET')."
+    },
+    {
+      "id": "GetMigrationResults",
+      "method": "POST",
+      "path": "/api/partner/ticket/legacy",
+      "caller": {
+        "file": "package:judu/logic/repositories/migration_repository.dart",
+        "symbol": "getMigrationResults",
+        "addr": "0x9a7654"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the request body at 0x9a76e0."
+      },
+      "response": "partnerTicketResponse",
+      "evidence": "getMigrationResults (0x9a7654) builds a GatewayRequest with url '/api/partner/ticket/legacy' (literal at 0x9a76d4), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0x9a76e8) and authenticated=1 (0x9a76f4), serialises it with GatewayRequest.toJson (0x9a76fc) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0x9a76b4). The response body is decoded by PartnerTicketResponse.fromJson (0x9a7764)."
+    },
+    {
+      "id": "UnlinkLegacyAccount",
+      "method": "POST",
+      "path": "/api/partner/user/removelegacyaccount",
+      "caller": {
+        "file": "package:judu/logic/repositories/migration_repository.dart",
+        "symbol": "unlinkAccount",
+        "addr": "0xa387dc"
+      },
+      "body": {
+        "kind": "json-string",
+        "fields": [],
+        "evidence": "Passes an empty string as the request body at 0xa38830."
+      },
+      "response": "ignored",
+      "evidence": "unlinkAccount (0xa387dc) builds a GatewayRequest with url '/api/partner/user/removelegacyaccount' (literal at 0xa38824), body \"\", HttpMethod POST (Obj HttpMethod@e467d1 at 0xa38838) and authenticated=1 (0xa38844), serialises it with GatewayRequest.toJson (0xa3884c) and posts it to /api/app-curl-gateway with the authenticated ApiClient._dio (LoadStaticField 0x17dc at 0xa38804); the response body is ignored."
     }
   ],
   "notes": [
     "Target paths are host-relative and are not reachable as OpenAPI paths on core.judu.lt.",
-    "The gateway request does not encode the target host; host resolution is server-side and remains unknown."
+    "The gateway request does not encode the target host; host resolution is server-side and remains unknown.",
+    "The two migration_repository targets are the only ones written with a leading slash ('/api/partner/...'); all other targets omit it. The literal is recorded as observed and the server may normalise it."
   ]
 }

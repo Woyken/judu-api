@@ -14,10 +14,14 @@ namespace Judu;
     file: "package:judu/data/api/pal_api.dart",
     symbol: "_apiAddFcmToken",
     addr: "0xbb7b30",
-    evidence: "Body key fcmToken built at push_notification_service 0xbb78a4; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data",
+    evidence: "Body key fcmToken built at push_notification_service 0xbb78a4; post goes through the authenticated _AppApi Dio; OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data",
   }
 )
-@doc("Request body contains the current FCM token. The route did not return an authentication challenge in an empty-body probe; the client uses its authenticated Dio instance.")
+@doc("""
+  Request body contains the current FCM token. The client uses its authenticated
+  Dio instance, but an empty-body probe returned 400 rather than a 401 challenge,
+  so the server-side auth requirement stays unknown and no @useAuth is claimed.
+  """)
 op AddFcmToken(@body body?: AddFcmTokenRequest): UnresolvedResponse;
 
 @route("/api/app-updated-user-data")

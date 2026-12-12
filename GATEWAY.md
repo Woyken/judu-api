@@ -45,6 +45,14 @@ therefore **not** OpenAPI paths on `core.judu.lt`; they are listed here and in
 | GetTickets | POST | `api/partner/ticket` | `gatewayGetTickets` 0x99a04c | `{DeviceId}` |
 | GetTicketProducts | GET | `api/partner/ticket/products` | `getUpdatedProductsAndDiscounts` 0x99bb30 | empty string |
 | GetParkingConfig | GET | `api/partner/parking/config` | `api_actions.getUpdatedZonesData` 0xbbb8bc | empty string |
+| GetMigrationResults | POST | `/api/partner/ticket/legacy` | `migration_repository.getMigrationResults` 0x9a7654 | empty string |
+| UnlinkLegacyAccount | POST | `/api/partner/user/removelegacyaccount` | `migration_repository.unlinkAccount` 0xa387dc | empty string |
+
+The two `migration_repository` rows are built with `GatewayRequest.toJson` and posted
+directly through `Dio.post('/api/app-curl-gateway', ...)` on the authenticated
+`ApiClient._dio`, with `authenticated: 1` and `HttpMethod` POST
+(`Obj HttpMethod@e467d1`). They are also the only targets whose string literal keeps a
+leading slash (`"/api/partner/..."`); the literal is recorded as observed.
 
 ## Exception: direct `api/partner/...` call
 

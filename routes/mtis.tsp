@@ -7,7 +7,6 @@ namespace Judu;
 @get
 @tag("User")
 @summary("Detect the current user's phone number via MTIS")
-@useAuth(JuduBearerAuth)
 @extension("x-host", "http://mtis2.m-transportas.lt")
 @extension(
   "x-source",
@@ -15,10 +14,16 @@ namespace Judu;
     file: "package:judu/data/api/api_actions.dart",
     symbol: "apiDetectNumber",
     addr: "0x990660",
-    evidence: "Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect'); response key mobileToken at 0x990714; GET -> 400 userPhoneDetectFailed",
+    evidence: "Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect') at 0x990694; authenticated Dio getUri at 0x9906bc; response key mobileToken at 0x990714; GET -> 400 userPhoneDetectFailed",
   }
 )
-@doc("This call uses plain HTTP. The response field mobileToken is read by apiDetectNumber.")
+@doc("""
+  This call uses plain HTTP. The client sends it on the authenticated Dio
+  instance, so it attaches `Authorization: Bearer <token>` when a token is stored,
+  but an unauthenticated GET returned 400 userPhoneDetectFailed rather than 401.
+  The server-side authentication requirement is therefore not proven and no
+  @useAuth is claimed for this operation.
+  """)
 op DetectPhoneNumber(): PhoneDetectResponse | UnresolvedResponse;
 
 @route("/api/judu/user/config")

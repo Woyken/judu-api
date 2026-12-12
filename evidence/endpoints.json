@@ -357,7 +357,7 @@
         "symbol": "_apiAddFcmToken",
         "addr": "0xbb7b30"
       },
-      "evidence": "pal_api.dart _apiAddFcmToken (0xbb7b30) posts a caller map; push_notification_service constructs {fcmToken}. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed).",
+      "evidence": "pal_api.dart _apiAddFcmToken (0xbb7b30) posts a caller map through the authenticated _AppApi client (Dio instance ApiClient._dio, so 'Authorization: Bearer <token>' is attached when a token is stored); push_notification_service constructs {fcmToken} at 0xbb78a4. Runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data. No auth challenge was observed, so the server-side auth requirement stays unknown and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -1419,7 +1419,7 @@
         "symbol": "makeGatewayRequest",
         "addr": "0x6feb60"
       },
-      "evidence": "api_actions.makeGatewayRequest (0x6feb60) and pal_api._makeGatewayRequest (0x990338) post to /api/app-curl-gateway. Repository call sites build GatewayRequest objects with url/body/method/authenticated (e.g. mtis_repository 0x98ffcc). Runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401.",
+      "evidence": "api_actions.makeGatewayRequest (0x6feb60) and pal_api._makeGatewayRequest (0x990338) post to /api/app-curl-gateway. Repository call sites build GatewayRequest objects with url/body/method/authenticated (e.g. mtis_repository 0x98ffcc). pal_api._getPartnerTicket/_getPartnerTicketExpired and migration_repository.getMigrationResults (0x9a7654)/unlinkAccount (0xa387dc) post GatewayRequest.toJson bodies to the same path directly on the authenticated Dio. Runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -1457,7 +1457,7 @@
     {
       "operationId": "GetNotifications",
       "method": "get",
-      "path": "/api/notifications/{token}",
+      "path": "/api/notifications/{fcmToken}",
       "tag": "Notifications",
       "summary": "Fetch app notifications for an FCM token",
       "auth": "bearer",
@@ -1467,13 +1467,13 @@
         "symbol": "apiGetNotifications",
         "addr": "0x99e250"
       },
-      "evidence": "api_actions.apiGetNotifications (0x99e250) interpolates the FCM token into 'api/notifications/' and issues Dio.getUri against https://mtis2.m-transportas.lt. Runtime probe on mtis2: GET -> 401.",
+      "evidence": "api_actions.apiGetNotifications (0x99e250) awaits FirebaseMessaging.getToken() (0x99e288), interpolates the token after the literal 'api/notifications/' (0x99e2a8) and issues Dio.getUri (authenticated _dio) against https://mtis2.m-transportas.lt (0x99e2c8-0x99e300). Runtime probe on mtis2: GET -> 401.",
       "request": {
         "pathParams": [
           {
-            "name": "token",
+            "name": "fcmToken",
             "type": "string",
-            "evidence": "Interpolated from FirebaseMessaging.getToken() into 'api/notifications/' at 0x99e2a8."
+            "evidence": "The path segment is the Firebase Cloud Messaging token returned by FirebaseMessaging.getToken() at 0x99e288 and interpolated at 0x99e2a8."
           }
         ],
         "query": [],
@@ -1500,14 +1500,14 @@
       "path": "/api/partner/user/PhoneNumberDetect",
       "tag": "User",
       "summary": "Detect the current user's phone number via MTIS",
-      "auth": "bearer",
+      "auth": "unknown",
       "host": "http://mtis2.m-transportas.lt",
       "source": {
         "file": "package:judu/data/api/api_actions.dart",
         "symbol": "apiDetectNumber",
         "addr": "0x990660"
       },
-      "evidence": "api_actions.apiDetectNumber (0x990660) calls Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect') and Dio.getUri. Runtime probe on mtis2: GET -> 400 JSON userPhoneDetectFailed (route exists, no auth challenge observed).",
+      "evidence": "api_actions.apiDetectNumber (0x990660) calls Uri.http('mtis2.m-transportas.lt','api/partner/user/PhoneNumberDetect') (0x990684-0x990694) and Dio.getUri on the authenticated ApiClient._dio (LoadStaticField 0x17dc, 0x99069c), so the client attaches 'Authorization: Bearer <token>' when a token is stored. An unauthenticated GET returned 400 JSON userPhoneDetectFailed rather than 401, so the server-side auth requirement is not proven and @useAuth is not claimed.",
       "request": {
         "pathParams": [],
         "query": [],
@@ -1525,7 +1525,7 @@
         "evidence": "apiDetectNumber reads response key 'mobileToken' at 0x990714."
       },
       "runtime": {
-        "probe": "GET -> 400 JSON userPhoneDetectFailed"
+        "probe": "GET -> 400 JSON userPhoneDetectFailed (route exists; no auth challenge observed)"
       }
     },
     {
@@ -1611,7 +1611,94 @@
       "runtime": {
         "probe": "POST empty body -> 401"
       }
+    },
+    {
+      "operationId": "GetCompanyData",
+      "method": "get",
+      "path": "/api-xml/",
+      "tag": "User",
+      "summary": "Look up Lithuanian company details by company code",
+      "auth": "none",
+      "host": "https://rekvizitai.vz.lt",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "getCompanyData",
+        "addr": "0xb964a0"
+      },
+      "evidence": "algo_api.getCompanyData (0xb964a0) inserts the query keys apiKey (hardcoded, redacted), clientId '1', method 'companyDetails' and code at 0xb964d8-0xb96528, then calls Uri._makeHttpUri('https', 'rekvizitai.vz.lt', 'api-xml/', <the query map>) at 0xb96540-0xb96554 and Dio.getUri on the unauthenticated ApiClient._publicDio (LoadStaticField 0x17e0 at 0xb9655c). registration_legal_page's company-code lookup closure (0xb9645c) passes the code typed by the user. The response is parsed as XML by XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb965fc).",
+      "request": {
+        "pathParams": [],
+        "query": [
+          {
+            "name": "apiKey",
+            "type": "string",
+            "evidence": "Key 'apiKey' inserted at 0xb964d8 with a hardcoded literal credential, redacted here."
+          },
+          {
+            "name": "clientId",
+            "type": "string",
+            "evidence": "Key 'clientId' inserted at 0xb964f0 with constant '1'."
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "evidence": "Key 'method' inserted at 0xb96508 with constant 'companyDetails'."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "evidence": "Key 'code' inserted at 0xb9651c from the company-code argument supplied by the registration page closure 0xb9645c."
+          }
+        ],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "The response is an XML document parsed by XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb965fc); individual fields were not catalogued."
+      },
+      "runtime": {
+        "probe": "GET /api-xml/ without query parameters -> 404 HTML; OPTIONS -> 404 HTML (the route demands the hardcoded apiKey/clientId parameters, so no credentialed probe was made)"
+      }
+    },
+    {
+      "operationId": "GetMapStyle",
+      "method": "get",
+      "path": "/styles/bright/style.json",
+      "tag": "Mobility",
+      "summary": "Fetch the vector map style document",
+      "auth": "none",
+      "host": "https://maps.judu.lt",
+      "source": {
+        "file": "package:judu/main.dart",
+        "symbol": "MapStyleProvider closure",
+        "addr": "0xbf472c"
+      },
+      "evidence": "main.dart's MapStyleProvider closure (0xbf472c) builds flutter_map_vector_tiles StyleReader(url: 'https://maps.judu.lt/styles/bright/style.json', headers: const {}, ...) at 0xbf474c-0xbf4764. StyleReader.read (0xbf4e1c) performs the fetch through package:http (_Loader._fetch 0xbf6c04 -> BaseClient._sendUnstreamed), i.e. a GET with no Authorization header. The body is a Mapbox GL style document that points at further https://maps.judu.lt assets (data/lithuania.json source, sprite, glyphs).",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "none",
+          "evidence": "No request body is constructed for this GET."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "The response is a Mapbox GL style JSON document (observed version 8, name 'Bright'); its internal structure is not catalogued field by field."
+      },
+      "runtime": {
+        "probe": "GET -> 200 application/json"
+      }
     }
+  ],
+  "notes": [
+    "Unresolved dynamic URL: parking_zones_service._fetchParkingZonesFromUrl (0xbbd784) parses a URL that comes from the api/partner/parking/config response (getUpdatedZonesData 0xbbb8bc reads a per-zone field and calls ParkingZonesService.getParkingZones with it, 0xbbbdd4-0xbbbe08). The host and path are server-controlled, so no static endpoint is claimed.",
+    "Unresolved dynamic URLs: the map style document served by maps.judu.lt references https://maps.judu.lt/data/lithuania.json, /styles/bright/sprite and /fonts/{fontstack}/{range}.pbf. These are data in the style document, not client string literals, so they are not catalogued as operations.",
+    "Out of scope: Firebase SDK endpoints (FirebaseOptions databaseURL https://sisp-m-transportas.firebaseio.com, storage bucket sisp-m-transportas.appspot.com, FCM and Analytics transports) are managed inside the Firebase plugins and are not app-level routes.",
+    "Gateway target host resolution is server-side and unknown; see evidence/gateway-operations.json."
   ],
   "channels": [
     {
