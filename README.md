@@ -78,7 +78,9 @@ A hosted API reference with live request testing is deployed to GitHub Pages:
 routes test requests through Scalar's public CORS proxy. Use a **short-lived test
 token**, not a production credential. The `mtis2.m-transportas.lt` host allows the
 Pages origin directly. Requests are sent to each operation's observed `x-host`,
-not to the global server list.
+not to the global server list. For browser testing, the two legacy `http://` calls
+are sent over `https://` to the same host; the client-observed scheme remains
+recorded in `x-host`.
 
 To build the Pages artifact locally:
 

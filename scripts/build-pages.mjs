@@ -24,7 +24,19 @@ for (const [path, item] of Object.entries(doc.paths ?? {})) {
 
     const host = operation["x-host"];
     if (host) {
-      operation.servers = [{ url: host, description: "Observed client destination" }];
+      // The browser cannot call http:// from an HTTPS Pages origin. The servers
+      // accept TLS on the same host, so use HTTPS for Try It Out and note the
+      // client-observed scheme difference.
+      const url = host.replace(/^http:\/\//, "https://");
+      operation.servers = [
+        {
+          url,
+          description:
+            url === host
+              ? "Observed client destination"
+              : "HTTPS used for browser Try It Out; the client observed plain HTTP for this call.",
+        },
+      ];
     }
 
     operation.parameters = operation.parameters ?? [];
