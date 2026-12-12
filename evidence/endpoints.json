@@ -40,11 +40,17 @@
       "response": {
         "kind": "model",
         "model": "TokenResponse",
-        "fields": [
-          "token",
-          "refresh_token"
-        ],
-        "evidence": "auth_repository.login calls Token.fromJson; Token.fromJson reads keys 'token' and 'refresh_token' (token.dart 0xaed750/0xaed76c)."
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "auth_repository.login awaits _AppApi.login, whose InitAsync type is Future<Token> (0xb6b248); the decoded map is passed to Token.fromJson (0xb6b430) and returned to the repository."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data"
@@ -81,11 +87,17 @@
       "response": {
         "kind": "model",
         "model": "TokenResponse",
-        "fields": [
-          "token",
-          "refresh_token"
-        ],
-        "evidence": "loginWithGoogle reads response map keys 'token' (0xb6a81c) and 'refresh_token' (0xb6a87c)."
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "loginWithGoogle reads response keys 'token' (0xb6a81c) and 'refresh_token' (0xb6a87c) directly from the decoded map."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -120,8 +132,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Callers ignore the decoded response body."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiRequestPasswordReset returns Dio response.data but forgot_password_email_step and forgot_password_code_step await the call only for completion; no response key is read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
@@ -160,8 +174,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Caller ignores the decoded response body."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiCheckResetCode returns Dio response.data; forgot_password_code_step awaits it only for completion; no response key is read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
@@ -204,8 +220,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Caller ignores the decoded response body."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiSetNewPassword returns Dio response.data; forgot_password_password_step awaits it only for completion; no response key is read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid request"
@@ -242,11 +260,17 @@
       "response": {
         "kind": "model",
         "model": "TokenResponse",
-        "fields": [
-          "token",
-          "refresh_token"
-        ],
-        "evidence": "The refresh response is decoded by Token.fromJson (token/refresh_token keys)."
+        "fields": {
+          "token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'token' at 0xb6b430 (String)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "evidence": "Token.fromJson key 'refresh_token' at 0xb6b48c (String)."
+          }
+        },
+        "evidence": "AuthInterceptor._performTokenRefresh posts the refresh token and decodes the reply with Token.fromJson (token/refresh_token keys)."
       },
       "runtime": {
         "probe": "OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token"
@@ -273,72 +297,74 @@
           "kind": "object",
           "fields": {
             "type": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'type' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "userEmail": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'userEmail' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "password": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'password' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "firstName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'firstName' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "lastName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'lastName' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "companyCode": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'companyCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "companyName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'companyName' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "vatCode": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'vatCode' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "country": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'country' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "city": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'city' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "address": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'address' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "selfEmploymentCertificateNumber": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'selfEmploymentCertificateNumber' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "mtisUserId": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'mtisUserId' emitted by RegisterRequest.toJson (0xaec32c onward)."
             },
             "newsletter1": {
-              "type": "unknown",
-              "evidence": "Key 'newsletter1' emitted by RegisterRequest.toJson (0xaec32c onward)."
+              "type": "boolean",
+              "evidence": "Key 'newsletter1' emitted by RegisterRequest.toJson at 0xaec460; the same key is read back as bool by User.fromJson at 0xa3aef8."
             },
             "personalizedAds": {
-              "type": "unknown",
-              "evidence": "Key 'personalizedAds' emitted by RegisterRequest.toJson (0xaec32c onward)."
+              "type": "boolean",
+              "evidence": "Key 'personalizedAds' emitted by RegisterRequest.toJson at 0xaec478; the same key is read back as bool by User.fromJson at 0xa3af84."
             }
           },
           "evidence": "RegisterRequest.toJson inserts exactly these keys (register_request.dart 0xaec32c-0xaec478); registration_page 0xb6f1f0 constructs the request and sets type='natural'."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is consumed as dynamic by apiPalRegister."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "apiPalRegister returns Dio response.data and guardedSubmitHookRequest's onSuccess callback ignores it (registration_page 0xb6edec only navigates)."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 userEmail is required"
@@ -373,8 +399,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is ignored by FutureExtensions.ignore()."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "push_notification_service calls FutureExtensions.ignore() on the apiAddFcmToken future at 0xbb78dc; the body is not read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)"
@@ -401,60 +429,62 @@
           "kind": "object",
           "fields": {
             "firstName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'firstName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "lastName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'lastName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "phoneNumber": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'phoneNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "companyCode": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'companyCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "companyName": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'companyName' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "vatCode": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'vatCode' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "country": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'country' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "city": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'city' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "address": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'address' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "selfEmploymentCertificateNumber": {
-              "type": "unknown",
+              "type": "string",
               "evidence": "Key 'selfEmploymentCertificateNumber' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
             },
             "newsletter1": {
-              "type": "unknown",
-              "evidence": "Key 'newsletter1' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+              "type": "boolean",
+              "evidence": "Key 'newsletter1' emitted by UserUpdateRequest.toJson at 0xaec784; the same key is read back as bool by User.fromJson at 0xa3aef8."
             },
             "personalizedAds": {
-              "type": "unknown",
-              "evidence": "Key 'personalizedAds' emitted by UserUpdateRequest.toJson (0xaec694 onward)."
+              "type": "boolean",
+              "evidence": "Key 'personalizedAds' emitted by UserUpdateRequest.toJson at 0xaec79c; the same key is read back as bool by User.fromJson at 0xa3af84."
             }
           },
           "evidence": "UserUpdateRequest.toJson inserts exactly these keys (user_update_request.dart 0xaec694-0xaec7a8)."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Callers ignore the decoded response body."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "update_details_page and user_profile await apiUpdateUserData and then only update local flags; no response key is read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401"
@@ -485,10 +515,33 @@
       "response": {
         "kind": "model",
         "model": "UserVehiclesResponse",
-        "fields": [
-          "vehicles"
+        "fields": {
+          "vehicles": {
+            "type": "array<UserVehicle>",
+            "evidence": "Response key 'vehicles' read at license_plates_provider 0xba79b4 and iterated as a List at 0xba7a44."
+          }
+        },
+        "nested": [
+          {
+            "model": "UserVehicle",
+            "fields": {
+              "isActive": {
+                "type": "boolean",
+                "evidence": "Key 'isActive' read at 0xba7b88 (bool check)."
+              },
+              "mtisVehicleTypeId": {
+                "type": "integer",
+                "evidence": "Key 'mtisVehicleTypeId' read at 0xba7c04; the value is stored without a type check and used as the MTIS vehicle type id."
+              },
+              "numberPlate": {
+                "type": "string",
+                "evidence": "Key 'numberPlate' read at 0xba7c4c (String check)."
+              }
+            },
+            "evidence": "LicensePlatesProvider.loadPlates builds LicensePlate from each 'vehicles' element."
+          }
         ],
-        "evidence": "license_plates_provider (0xba79b4) reads response key 'vehicles'."
+        "evidence": "getUserVehicles returns Dio response.data; LicensePlatesProvider.loadPlates casts it to Map<String, dynamic> at 0xba7994 and reads 'vehicles'."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session"
@@ -519,16 +572,18 @@
               "evidence": "Key 'numberPlate' inserted at license_plates_provider 0xba7718."
             },
             "vehicleType": {
-              "type": "unknown",
-              "evidence": "Key 'vehicleType' inserted at 0xba7734."
+              "type": "string",
+              "evidence": "Key 'vehicleType' inserted at license_plates_provider 0xba7734 from a VehicleType enum selected at 0xba75f4; LicensePlate.fromJson maps the same kind of value from a string 'type' via EnumByName.byName at 0x9fa10c, so the wire form is a scalar string."
             }
           },
           "evidence": "Map literal keys at license_plates_provider 0xba7718/0xba7734."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is ignored; the provider refreshes from local state."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "LicensePlatesProvider.addPlate awaits addUserVehicle and then reloads from local state; the response body is not read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -563,8 +618,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is ignored; the provider refreshes from local state."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "LicensePlatesProvider.removePlate awaits removeUserVehicle and then reloads from local state; the response body is not read."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: DELETE"
@@ -599,8 +656,163 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is decoded by User.fromJson (many fields); individual HTTP fields were not catalogued."
+        "kind": "model",
+        "model": "User",
+        "fields": {
+          "user": {
+            "type": "UserDetails",
+            "evidence": "Top-level key 'user' read at 0xa3a708 as Map<String, dynamic>?."
+          },
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' read at 0xa3a750 (int check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0xa3a7ac (String? check)."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read at 0xa3a808 (String? check)."
+          },
+          "email": {
+            "type": "string",
+            "evidence": "Key 'email' read at 0xa3a864 (String check)."
+          },
+          "firstName": {
+            "type": "string",
+            "evidence": "Key 'firstName' read at 0xa3a8c4 (String? check)."
+          },
+          "lastName": {
+            "type": "string",
+            "evidence": "Key 'lastName' read at 0xa3a924 (String? check)."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "Key 'address' read at 0xa3a984 (String? check)."
+          },
+          "companyCode": {
+            "type": "string",
+            "evidence": "Key 'companyCode' read at 0xa3a9e0 (String? check)."
+          },
+          "companyName": {
+            "type": "string",
+            "evidence": "Key 'companyName' read at 0xa3aa40 (String? check)."
+          },
+          "vatCode": {
+            "type": "string",
+            "evidence": "Key 'vatCode' read at 0xa3aaa0 (String? check)."
+          },
+          "country": {
+            "type": "string",
+            "evidence": "Key 'country' read at 0xa3ab00 (String? check)."
+          },
+          "city": {
+            "type": "string",
+            "evidence": "Key 'city' read at 0xa3ab60 (String? check)."
+          },
+          "phoneCountryCode": {
+            "type": "string",
+            "evidence": "Key 'phoneCountryCode' read at 0xa3abc0 (String? check)."
+          },
+          "phoneNumber": {
+            "type": "string",
+            "evidence": "Key 'phoneNumber' read at 0xa3ac20 (String? check)."
+          },
+          "selfEmployedCertificateNumber": {
+            "type": "string",
+            "evidence": "Key 'selfEmployedCertificateNumber' read at 0xa3ac80 (String? check)."
+          },
+          "mtis_user_id": {
+            "type": "string",
+            "evidence": "Key 'mtis_user_id' read at 0xa3ace0 (String check)."
+          },
+          "fcmToken": {
+            "type": "string",
+            "evidence": "Key 'fcmToken' read at 0xa3ad40 (String? check)."
+          },
+          "gtfsVersion": {
+            "type": "string",
+            "evidence": "Key 'gtfsVersion' read at 0xa3ada0 (String check)."
+          },
+          "legacyPhoneNumber": {
+            "type": "string",
+            "evidence": "Key 'legacyPhoneNumber' read at 0xa3adfc (String? check)."
+          },
+          "hasLegacyUserId": {
+            "type": "boolean",
+            "evidence": "Key 'hasLegacyUserId' read at 0xa3ae6c (bool? check)."
+          },
+          "newsletter1": {
+            "type": "boolean",
+            "evidence": "Key 'newsletter1' read at 0xa3aef8 (bool? check)."
+          },
+          "personalizedAds": {
+            "type": "boolean",
+            "evidence": "Key 'personalizedAds' read at 0xa3af84 (bool? check)."
+          }
+        },
+        "nested": [
+          {
+            "model": "UserDetails",
+            "fields": {
+              "legal": {
+                "type": "boolean",
+                "evidence": "Nested key 'legal' read at 0xa3b134 (bool? check)."
+              },
+              "legalName": {
+                "type": "string",
+                "evidence": "Nested key 'legalName' read at 0xa3b1f0 (String? check)."
+              },
+              "registryNumber": {
+                "type": "string",
+                "evidence": "Nested key 'registryNumber' read at 0xa3b268 (String? check)."
+              },
+              "country": {
+                "type": "string",
+                "evidence": "Nested key 'country' read at 0xa3b2e0 (String? check)."
+              },
+              "city": {
+                "type": "string",
+                "evidence": "Nested key 'city' read at 0xa3b358 (String? check)."
+              },
+              "address": {
+                "type": "string",
+                "evidence": "Nested key 'address' read at 0xa3b3d0 (String? check)."
+              },
+              "vatCode": {
+                "type": "string",
+                "evidence": "Nested key 'vatCode' read at 0xa3b444 (String? check)."
+              },
+              "selfEmployedCertificateNumber": {
+                "type": "string",
+                "evidence": "Nested key 'selfEmployedCertificateNumber' read at 0xa3b4bc (String? check)."
+              },
+              "phoneNumber": {
+                "type": "string",
+                "evidence": "Nested key 'phoneNumber' read at 0xa3b534 (String? check)."
+              },
+              "legacyPhoneNumber": {
+                "type": "string",
+                "evidence": "Nested key 'legacyPhoneNumber' read at 0xa3b5ac (String? check)."
+              },
+              "hasLegacyUserId": {
+                "type": "boolean",
+                "evidence": "Nested key 'hasLegacyUserId' read at 0xa3b624 (bool? check)."
+              },
+              "newsletter1": {
+                "type": "boolean",
+                "evidence": "Nested key 'newsletter1' read at 0xa3b6b0 (bool? check)."
+              },
+              "personalizedAds": {
+                "type": "boolean",
+                "evidence": "Nested key 'personalizedAds' read at 0xa3b738 (bool? check)."
+              }
+            },
+            "evidence": "User.fromJson reads these keys from the nested 'user' map stored at 0xa3a72c."
+          }
+        ],
+        "evidence": "pal_api._getUserData has InitAsync type Future<User> (0xa3a53c) and calls User.fromJson at 0xa3a6a4."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
@@ -635,8 +847,27 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is decoded by EmailLinkageStatus.fromJson; fields were not catalogued."
+        "kind": "model",
+        "model": "EmailLinkageStatus",
+        "fields": {
+          "requiresConfirmation": {
+            "type": "boolean",
+            "evidence": "EmailLinkageStatus.fromJson key 'requiresConfirmation' at 0xa69f8c (bool check)."
+          },
+          "oldAccountMtisUserId": {
+            "type": "integer",
+            "evidence": "Key 'oldAccountMtisUserId' at 0xa69fe8 (int? check)."
+          },
+          "mticketLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mticketLegacy' at 0xa6a03c (bool check)."
+          },
+          "mparkingLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mparkingLegacy' at 0xa6a094 (bool check)."
+          }
+        },
+        "evidence": "algo_api.getEmailLinkageStatus has InitAsync type Future<EmailLinkageStatus> (0xa69e5c) and calls EmailLinkageStatus.fromJson at 0xa69f44."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -675,8 +906,27 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is decoded by EmailLinkageStatus.fromJson; fields were not catalogued."
+        "kind": "model",
+        "model": "EmailLinkageStatus",
+        "fields": {
+          "requiresConfirmation": {
+            "type": "boolean",
+            "evidence": "EmailLinkageStatus.fromJson key 'requiresConfirmation' at 0xa69f8c (bool check)."
+          },
+          "oldAccountMtisUserId": {
+            "type": "integer",
+            "evidence": "Key 'oldAccountMtisUserId' at 0xa69fe8 (int? check)."
+          },
+          "mticketLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mticketLegacy' at 0xa6a03c (bool check)."
+          },
+          "mparkingLegacy": {
+            "type": "boolean",
+            "evidence": "Key 'mparkingLegacy' at 0xa6a094 (bool check)."
+          }
+        },
+        "evidence": "algo_api.confirmEmailPin has InitAsync type Future<EmailLinkageStatus> (0xa6b04c) and calls EmailLinkageStatus.fromJson at 0xa6b148."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -715,8 +965,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Caller does not decode a typed response."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "sendPhoneVerificationPin returns the Dio Response; the entry and verification steps await it only for completion (0xa698f0, 0xa6a798)."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -759,8 +1011,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Caller does not decode a typed response."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "confirmPhoneVerificationPin returns the Dio Response; _submitVerification awaits it and only navigates (0xa6aa20)."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -795,8 +1049,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Caller does not decode a typed response."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "algo_api.removePhoneNumber returns the Dio Response and the caller awaits it only for completion."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -812,7 +1068,7 @@
       "host": "https://mtis2.m-transportas.lt",
       "source": {
         "file": "package:judu/logic/providers/feedback_provider.dart",
-        "symbol": "_submit",
+        "symbol": "submit",
         "addr": "0xa60008"
       },
       "evidence": "feedback_provider.submit (0xa60008) posts {score, feedback, service, appversion, acceptance} directly to https://mtis2.m-transportas.lt/api/judu/user/feedback. Runtime probe on mtis2: POST empty body -> 401.",
@@ -839,16 +1095,18 @@
               "evidence": "Key 'appversion' inserted at 0xa60124; value is an interpolated string."
             },
             "acceptance": {
-              "type": "unknown",
-              "evidence": "Key 'acceptance' inserted at 0xa60208."
+              "type": "boolean",
+              "evidence": "Key 'acceptance' inserted at 0xa60208 from the contact-consent value passed to FeedbackContactConsentBottomSheet; stored in a Map<String, Object> and sent without a runtime type check."
             }
           },
           "evidence": "Map literal keys at 0xa60068-0xa60208."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is ignored; the provider returns void."
+        "kind": "ignored",
+        "model": "IgnoredResponseBody",
+        "fields": {},
+        "evidence": "FeedbackProvider.submit has return type Future<void> (0xa6004c) and the caller awaits it for completion."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -877,8 +1135,31 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<DisabledPersonParking>; individual fields were not catalogued."
+        "kind": "array",
+        "model": "DisabledPersonParking",
+        "fields": {
+          "adresas": {
+            "type": "string",
+            "evidence": "Key 'adresas' read at 0x9ac31c (String check)."
+          },
+          "tipas": {
+            "type": "string",
+            "evidence": "Key 'tipas' read at 0x9ac37c (String check)."
+          },
+          "vietu_skaicius": {
+            "type": "float64",
+            "evidence": "Key 'vietu_skaicius' read at 0x9ac3d4 (num check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0x9ac460 (num check)."
+          },
+          "lon": {
+            "type": "float64",
+            "evidence": "Key 'lon' read at 0x9ac4e8 (num check)."
+          }
+        },
+        "evidence": "pal_api._getDisabledParking has InitAsync type Future<List<DisabledPersonParking>> (0x9ac0b4) and maps elements with DisabledPersonParking.fromJson."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -907,8 +1188,35 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<Shelter>; individual fields were not catalogued."
+        "kind": "array",
+        "model": "Shelter",
+        "fields": {
+          "adresas": {
+            "type": "string",
+            "evidence": "Key 'adresas' read at 0x972460 (String check)."
+          },
+          "pavadinimas": {
+            "type": "string",
+            "evidence": "Key 'pavadinimas' read at 0x9724c0 (String? check)."
+          },
+          "talpa": {
+            "type": "float64",
+            "evidence": "Key 'talpa' read at 0x972520 (num? check)."
+          },
+          "pritaikyta_neigaliesiems": {
+            "type": "boolean",
+            "evidence": "Key 'pritaikyta_neigaliesiems' read at 0x9725c8 (bool? check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0x972624 (num check)."
+          },
+          "lon": {
+            "type": "float64",
+            "evidence": "Key 'lon' read at 0x9726ac (num check)."
+          }
+        },
+        "evidence": "pal_api._getShelters has InitAsync type Future<List<Shelter>> (0x9721f8) and maps elements with Shelter.fromJson."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -937,8 +1245,47 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<ParkAndRideLot>; individual fields were not catalogued."
+        "kind": "array",
+        "model": "ParkAndRideLot",
+        "fields": {
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' read at 0xbbaeec (int check)."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read at 0xbbaf48 (String check)."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0xbbafa4 (double check)."
+          },
+          "lng": {
+            "type": "float64",
+            "evidence": "Key 'lng' read at 0xbbb000 (double check)."
+          },
+          "price": {
+            "type": "float64",
+            "evidence": "Key 'price' read at 0xbbb088 (num check)."
+          },
+          "workingHours": {
+            "type": "string",
+            "evidence": "Key 'workingHours' read at 0xbbb114 (String check)."
+          },
+          "description": {
+            "type": "string",
+            "evidence": "Key 'description' read at 0xbbb174 (String check)."
+          },
+          "instructions": {
+            "type": "string",
+            "evidence": "Key 'instructions' read at 0xbbb1d4 (String check)."
+          },
+          "note": {
+            "type": "string",
+            "evidence": "Key 'note' read at 0xbbb230 (String check)."
+          }
+        },
+        "evidence": "park_and_ride_lots_provider.fetchLots maps the decoded list with ParkAndRideLot.fromJson at 0xbbaea8."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -1001,8 +1348,123 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is used as List<RouteSegment>; individual fields were not catalogued."
+        "kind": "array",
+        "model": "RouteSegment",
+        "fields": {
+          "arrival": {
+            "type": "string",
+            "evidence": "Key 'arrival' read at 0x6e6b5c (String check)."
+          },
+          "departure": {
+            "type": "string",
+            "evidence": "Key 'departure' read at 0x6e6bbc (String check)."
+          },
+          "duration": {
+            "type": "integer",
+            "evidence": "Key 'duration' read at 0x6e6c1c (int check)."
+          },
+          "instructions": {
+            "type": "array<RouteInstruction>",
+            "evidence": "Key 'instructions' read at 0x6e6c74 (List check) and mapped to Instruction.fromJson."
+          },
+          "polylines": {
+            "type": "array<RoutePolyline>",
+            "evidence": "Key 'polylines' read at 0x6e6d50 (List check) and mapped to ApiPolyline.fromJson."
+          },
+          "route_type": {
+            "type": "string",
+            "evidence": "Key 'route_type' read at 0x6e6e2c (String? check)."
+          },
+          "infrastructure": {
+            "type": "Record<unknown>",
+            "evidence": "Key 'infrastructure' read at 0x6e6f2c (Map<String, dynamic> check)."
+          },
+          "infrastructure_segments": {
+            "type": "array<Record<unknown>>",
+            "evidence": "Key 'infrastructure_segments' read at 0x6e6f84 (List? check)."
+          }
+        },
+        "nested": [
+          {
+            "model": "RouteInstruction",
+            "fields": {
+              "duration": {
+                "type": "integer",
+                "evidence": "Key 'duration' read at 0x6e7694 (int check)."
+              },
+              "travel_mode": {
+                "type": "string",
+                "evidence": "Key 'travel_mode' read at 0x6e76ec (String check)."
+              },
+              "distance": {
+                "type": "integer",
+                "evidence": "Key 'distance' read at 0x6e774c (int? check)."
+              },
+              "last": {
+                "type": "boolean",
+                "evidence": "Key 'last' read at 0x6e77a8 (bool? check)."
+              },
+              "route_id": {
+                "type": "string",
+                "evidence": "Key 'route_id' read at 0x6e77fc (String? check)."
+              },
+              "departure_stop_id": {
+                "type": "string",
+                "evidence": "Key 'departure_stop_id' read at 0x6e785c (String? check)."
+              },
+              "arrival_stop_id": {
+                "type": "string",
+                "evidence": "Key 'arrival_stop_id' read at 0x6e78bc (String? check)."
+              },
+              "departure_time": {
+                "type": "string",
+                "evidence": "Key 'departure_time' read at 0x6e791c (String? check)."
+              },
+              "arrival_time": {
+                "type": "string",
+                "evidence": "Key 'arrival_time' read at 0x6e797c (String? check)."
+              },
+              "headsign": {
+                "type": "string",
+                "evidence": "Key 'headsign' read at 0x6e79dc (String? check)."
+              },
+              "intermediate_stops": {
+                "type": "array<RouteIntermediateStop>",
+                "evidence": "Key 'intermediate_stops' read at 0x6e7a3c (List? check)."
+              },
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x6e7b50 (String? check)."
+              }
+            },
+            "evidence": "Instruction.fromJson parses each element of RouteSegment.instructions."
+          },
+          {
+            "model": "RouteIntermediateStop",
+            "fields": {
+              "id": {
+                "type": "string",
+                "evidence": "Key 'id' read at 0x6e7c9c (String check)."
+              }
+            },
+            "evidence": "IntermediateStop.fromJson parses each element of Instruction.intermediate_stops."
+          },
+          {
+            "model": "RoutePolyline",
+            "fields": {
+              "encoded": {
+                "type": "string",
+                "evidence": "Key 'encoded' read at 0x6e7550 (String check)."
+              },
+              "color": {
+                "type": "string",
+                "evidence": "Key 'color' read at 0x6e75ac (String check)."
+              }
+            },
+            "evidence": "ApiPolyline.fromJson parses each element of RouteSegment.polylines."
+          }
+        ],
+        "evidence": "pal_api._apiSearchRoute has InitAsync type Future<List<RouteSegment>> (0x6d8a6c) and maps elements with RouteSegment.fromJson."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
@@ -1045,8 +1507,55 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is decoded into StopDashboardResponse; fields were not catalogued."
+        "kind": "model",
+        "model": "StopDashboardResponse",
+        "fields": {
+          "departures": {
+            "type": "array<StopDeparture>",
+            "evidence": "StopDashboardResponse.fromJson key 'departures' at 0x6e9abc (List? check) mapped to StopDeparture.fromJson."
+          }
+        },
+        "nested": [
+          {
+            "model": "StopDeparture",
+            "fields": {
+              "route": {
+                "type": "string",
+                "evidence": "Key 'route' read at 0x6e9c48 (String check)."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Key 'type' read at 0x6e9cc0 (String check)."
+              },
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x6e9d34 (String check)."
+              },
+              "direction": {
+                "type": "string",
+                "evidence": "Key 'direction' read at 0x6e9dac (String check)."
+              },
+              "secondsUntilDeparture": {
+                "type": "integer",
+                "evidence": "Key 'secondsUntilDeparture' read at 0x6e9e24 (int check)."
+              },
+              "realtime": {
+                "type": "boolean",
+                "evidence": "Key 'realtime' read at 0x6e9e98 (bool check)."
+              },
+              "status": {
+                "type": "string",
+                "evidence": "Key 'status' read at 0x6e9f0c and compared to scheduled/on_time/delayed/early/canceled at 0x6e9f34-0x6e9fcc."
+              },
+              "tripId": {
+                "type": "string",
+                "evidence": "Key 'tripId' read at 0x6e9fe8 (String check)."
+              }
+            },
+            "evidence": "StopDeparture.fromJson parses each element of StopDashboardResponse.departures."
+          }
+        ],
+        "evidence": "pal_api._getStopDepartures has InitAsync type Future<StopDashboardResponse> (0x6e98fc) and calls StopDashboardResponse.fromJson at 0x6e9a64."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1075,8 +1584,27 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<BikeLocker>; individual fields were not catalogued."
+        "kind": "array",
+        "model": "BikeLocker",
+        "fields": {
+          "locker_number": {
+            "type": "integer",
+            "evidence": "Key 'locker_number' read at 0x9aaa94 (int check)."
+          },
+          "locker_name": {
+            "type": "string",
+            "evidence": "Key 'locker_name' read at 0x9aaaf0 (String check)."
+          },
+          "latitude": {
+            "type": "float64",
+            "evidence": "Key 'latitude' read at 0x9aab50 (num check)."
+          },
+          "longitude": {
+            "type": "float64",
+            "evidence": "Key 'longitude' read at 0x9aabd8 (num check)."
+          }
+        },
+        "evidence": "pal_api._getBikeLockers has InitAsync type Future<List<BikeLocker>> (0x9aa82c) and maps elements with BikeLocker.fromJson."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
@@ -1119,8 +1647,35 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<AddressSearchResult>; fields were not catalogued."
+        "kind": "array",
+        "model": "AddressSearchResult",
+        "fields": {
+          "placeId": {
+            "type": "string",
+            "evidence": "Key 'placeId' read at 0xa755cc (String? check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0xa75624 (String check)."
+          },
+          "subtitle": {
+            "type": "string",
+            "evidence": "Key 'subtitle' read at 0xa75680 (String check)."
+          },
+          "lat": {
+            "type": "string",
+            "evidence": "Key 'lat' read at 0xa756dc (String check); parsed with double.parse at 0xa75854."
+          },
+          "lng": {
+            "type": "string",
+            "evidence": "Key 'lng' read at 0xa7573c (String check); parsed with double.parse at 0xa75868."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0xa75798 (String check)."
+          }
+        },
+        "evidence": "pal_api._apiSearchArcGisAddress has InitAsync type Future<List<AddressSearchResult>> (0xa75340) and maps elements with AddressSearchResult.fromJson."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1149,8 +1704,51 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<BusStop>; fields were not catalogued."
+        "kind": "array",
+        "model": "BusStop",
+        "fields": {
+          "stopId": {
+            "type": "integer",
+            "evidence": "Key 'stopId' read at 0x5f70bc (int check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0x5f7118, null-coalesced to \"\"."
+          },
+          "lat": {
+            "type": "float64",
+            "evidence": "Key 'lat' read at 0x5f718c, parsed with double._parse at 0x5f71f0."
+          },
+          "lng": {
+            "type": "float64",
+            "evidence": "Key 'lng' read at 0x5f721c, parsed with double._parse at 0x5f7280."
+          },
+          "direction": {
+            "type": "string",
+            "evidence": "Key 'direction' read at 0x5f72ac."
+          },
+          "buses": {
+            "type": "Record<StopBus>",
+            "evidence": "Key 'buses' read at 0x5f7334 (Map? check) and mapped to Map<String, StopBus> at 0x5f73a4."
+          }
+        },
+        "nested": [
+          {
+            "model": "StopBus",
+            "fields": {
+              "bus": {
+                "type": "string",
+                "evidence": "Key 'bus' read at 0x5f9308 (String check)."
+              },
+              "type": {
+                "type": "string",
+                "evidence": "Key 'type' read at 0x5f9364 (String check)."
+              }
+            },
+            "evidence": "StopBus.fromMap parses each element of BusStop.buses."
+          }
+        ],
+        "evidence": "pal_api._getStops returns Dio response.data; MtisRepository.getUpdatedBusStops caches the list and local_data_storage.getCachedBusStops maps elements with BusStop.fromMap at 0x5f7078."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
@@ -1179,8 +1777,47 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into Map<BusType, List<Bus>>; fields were not catalogued."
+        "kind": "array",
+        "model": "Bus",
+        "fields": {
+          "id": {
+            "type": "string",
+            "evidence": "Key 'id' read at 0x711270 (String check)."
+          },
+          "bus": {
+            "type": "string",
+            "evidence": "Key 'bus' read at 0x7112d0 (String check)."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "Key 'title' read at 0x711330 (String check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' read at 0x71138c (String check)."
+          },
+          "sides": {
+            "type": "array<BusRouteSide>",
+            "evidence": "Key 'sides' read at 0x7113f4 (List check) and mapped to List<BusRouteSide>."
+          }
+        },
+        "nested": [
+          {
+            "model": "BusRouteSide",
+            "fields": {
+              "side": {
+                "type": "string",
+                "evidence": "Key 'side' read at 0x711580 (String check)."
+              },
+              "name": {
+                "type": "string",
+                "evidence": "Key 'name' read at 0x7115dc (String check)."
+              }
+            },
+            "evidence": "BusRouteSide.fromMap parses each element of Bus.sides."
+          }
+        ],
+        "evidence": "pal_api._getBuses returns Dio response.data; MtisRepository.getUpdatedBuses iterates the list, reads title at 0xbcc03c and type at 0xbcc1e8, groups by type, caches the grouping, and local_data_storage.getCachedBuses maps elements with Bus.fromMap at 0x71122c."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1215,8 +1852,27 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<GetRoutesResponse>; fields were not catalogued."
+        "kind": "array",
+        "model": "GetRoutesResponse",
+        "fields": {
+          "bus": {
+            "type": "string",
+            "evidence": "GetRoutesResponse.fromJson key 'bus' at 0x718a50 (String check)."
+          },
+          "side": {
+            "type": "string",
+            "evidence": "Key 'side' at 0x718ab0 (String check)."
+          },
+          "type": {
+            "type": "string",
+            "evidence": "Key 'type' at 0x718b10 (String check)."
+          },
+          "shape_encoded": {
+            "type": "string",
+            "evidence": "Key 'shape_encoded' at 0x718b78 (String check)."
+          }
+        },
+        "evidence": "algo_api.apiGetRoutes has InitAsync type Future<List<GetRoutesResponse>> (0x718758) and maps elements with _$GetRoutesResponseFromJson at 0x718a0c."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
@@ -1243,16 +1899,16 @@
           "kind": "object",
           "fields": {
             "bus": {
-              "type": "unknown",
-              "evidence": "Key 'bus' at 0x987740."
+              "type": "string",
+              "evidence": "Key 'bus' at 0x987740; string route descriptor supplied by SingleRouteProvider.loadRoute."
             },
             "side": {
-              "type": "unknown",
-              "evidence": "Key 'side' at 0x987754."
+              "type": "string",
+              "evidence": "Key 'side' at 0x987754; string route side supplied by SingleRouteProvider.loadRoute."
             },
             "type": {
-              "type": "unknown",
-              "evidence": "Key 'type' at 0x987768."
+              "type": "string",
+              "evidence": "Key 'type' at 0x987768; string transport type supplied by SingleRouteProvider.loadRoute."
             },
             "lat": {
               "type": "float64",
@@ -1267,8 +1923,37 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response type was not catalogued."
+        "kind": "model",
+        "model": "SingleRouteResponse",
+        "fields": {
+          "route": {
+            "type": "SingleRouteDetails",
+            "evidence": "Response key 'route' read at 0x9872c8 (Map check)."
+          }
+        },
+        "nested": [
+          {
+            "model": "SingleRouteDetails",
+            "fields": {
+              "shape_encoded": {
+                "type": "string",
+                "evidence": "Key 'shape_encoded' read from the route map at 0x98730c (String check) and decoded at 0x987360."
+              },
+              "stops": {
+                "type": "array<SingleRouteStop>",
+                "evidence": "Key 'stops' read from the route map at 0x987378 (List check), each element converted to a Map."
+              }
+            },
+            "evidence": "SingleRouteProvider.loadRoute reads shape_encoded and stops from the object under the route key (0x9872fc-0x98738c)."
+          },
+          {
+            "model": "SingleRouteStop",
+            "fields": {},
+            "open": true,
+            "evidence": "Each stops element is cast to Map and iterated as int->int at 0x9873d4-0x9874e8; no named key is read."
+          }
+        ],
+        "evidence": "algo_api.apiGetSingleRoute has InitAsync type Future<Map> (0x98772c) and returns response.data without a generated model; SingleRouteProvider.loadRoute reads only route/shape_encoded/stops."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1295,28 +1980,63 @@
           "kind": "object",
           "fields": {
             "bus": {
-              "type": "unknown",
-              "evidence": "Key 'bus' at 0x987e6c."
+              "type": "string",
+              "evidence": "Key 'bus' at 0x987e6c; provider field_23 passed from the selected route at single_stop_schedule 0xa306e4."
             },
             "stop": {
-              "type": "unknown",
-              "evidence": "Key 'stop' at 0x987e80."
+              "type": "integer",
+              "evidence": "Key 'stop' at 0x987e80; BoxInt64Instr at 0x987e90 boxes the provider's stop id."
             },
             "type": {
-              "type": "unknown",
-              "evidence": "Key 'type' at 0x987ea8."
+              "type": "string",
+              "evidence": "Key 'type' at 0x987ea8; provider field_27 passed from the selected route at single_stop_schedule 0xa306dc."
             },
             "day": {
-              "type": "unknown",
-              "evidence": "Key 'day' at 0x987eb8."
+              "type": "string",
+              "evidence": "Key 'day' at 0x987eb8; constant 'sunday' at 0x990e78 and sibling day literals."
             }
           },
           "evidence": "Map literal keys at algo_api 0x987e6c-0x987eb8."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<ScheduleItem>; fields were not catalogued."
+        "kind": "array",
+        "model": "ScheduleItem",
+        "fields": {
+          "departure": {
+            "type": "string",
+            "evidence": "Key 'departure' read at 0x9881c0 (String check)."
+          },
+          "tripId": {
+            "type": "string",
+            "evidence": "Key 'tripId' read at 0x98822c (String check)."
+          },
+          "direction": {
+            "type": "string",
+            "evidence": "Key 'direction' read at 0x988298 (String check)."
+          },
+          "serviceDate": {
+            "type": "string",
+            "evidence": "Key 'serviceDate' read at 0x988304 (String check)."
+          },
+          "scheduledDeparture": {
+            "type": "string",
+            "evidence": "Key 'scheduledDeparture' read at 0x988370 (String check)."
+          },
+          "realtime": {
+            "type": "boolean",
+            "evidence": "Key 'realtime' read at 0x9883dc (bool check)."
+          },
+          "status": {
+            "type": "string",
+            "evidence": "Key 'status' read at 0x988444; the canceled flag is derived client-side."
+          },
+          "side": {
+            "type": "string",
+            "evidence": "Key 'side' read at 0x988494 (String check)."
+          }
+        },
+        "evidence": "algo_api.apiGetStopBusScheduleByDay has InitAsync type Future<List<ScheduleItem>> (0x987e50) and maps elements with ScheduleItem.fromJson at 0x988184."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1343,20 +2063,47 @@
           "kind": "object",
           "fields": {
             "tripId": {
-              "type": "unknown",
-              "evidence": "Key 'tripId' at 0x988834."
+              "type": "string",
+              "evidence": "Key 'tripId' at 0x988834; the same identifier is read as String by ScheduleItem.fromJson at 0x98822c."
             },
             "serviceDate": {
-              "type": "unknown",
-              "evidence": "Key 'serviceDate' at 0x988848."
+              "type": "string",
+              "evidence": "Key 'serviceDate' at 0x988848; the same identifier is read as String by ScheduleItem.fromJson at 0x988304."
             }
           },
           "evidence": "Map literal keys at algo_api 0x988834/0x988848."
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is mapped into List<TripScheduleItem>; fields were not catalogued."
+        "kind": "array",
+        "model": "TripScheduleItem",
+        "fields": {
+          "stopId": {
+            "type": "integer",
+            "evidence": "Key 'stopId' read at 0x988a18 and parsed with int.parse at 0x988a60."
+          },
+          "departure": {
+            "type": "string",
+            "evidence": "Key 'departure' read at 0x988a7c (String check)."
+          },
+          "name": {
+            "type": "string",
+            "evidence": "Key 'name' read at 0x988adc (String check)."
+          },
+          "scheduledDeparture": {
+            "type": "string",
+            "evidence": "Key 'scheduledDeparture' read at 0x988b30 (String check)."
+          },
+          "realtime": {
+            "type": "boolean",
+            "evidence": "Key 'realtime' read at 0x988b90 (bool check)."
+          },
+          "status": {
+            "type": "string",
+            "evidence": "Key 'status' read at 0x988be8; canceled is derived client-side at 0x988c0c."
+          }
+        },
+        "evidence": "algo_api.apiGetTripSchedule has InitAsync type Future<List<TripScheduleItem>> (0x98881c) and maps elements with TripScheduleItem.fromJson at 0x9889d4."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1399,8 +2146,10 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response type was not catalogued."
+        "kind": "model",
+        "model": "LocationAddressResponse",
+        "fields": {},
+        "evidence": "algo_api.apiGetClosestAdressByCoordinates has InitAsync type Future<String> (0xa45bdc) and returns response.data after a FutureOr<String> test at 0xa45cdc. LocationAddressResponse is a string model."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST"
@@ -1447,8 +2196,11 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "The gateway response body is decoded per target by the caller."
+        "kind": "model",
+        "model": "GatewayResponse",
+        "fields": {},
+        "open": true,
+        "evidence": "makeGatewayRequest returns Dio response.data; each caller decodes its own target shape (for example PartnerTicketResponse.fromJson), so only an open JSON object is established."
       },
       "runtime": {
         "probe": "OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"
@@ -1485,10 +2237,41 @@
       "response": {
         "kind": "model",
         "model": "NotificationsResponse",
-        "fields": [
-          "notifications"
+        "fields": {
+          "notifications": {
+            "type": "array<JuduNotification>",
+            "evidence": "NotificationsResponse.fromJson key 'notifications' at 0x99e3b8 (List? check) mapped with JuduNotification.fromJson at 0x99e500."
+          }
+        },
+        "nested": [
+          {
+            "model": "JuduNotification",
+            "fields": {
+              "imageUrl": {
+                "type": "string",
+                "evidence": "Key 'imageUrl' read at 0x99e544 (String? check)."
+              },
+              "clickUrl": {
+                "type": "string",
+                "evidence": "Key 'clickUrl' read at 0x99e5a0 (String? check)."
+              },
+              "dateTime": {
+                "type": "string",
+                "evidence": "Key 'dateTime' read at 0x99e600 (String check)."
+              },
+              "title": {
+                "type": "string",
+                "evidence": "Key 'title' read at 0x99e688 (String check)."
+              },
+              "body": {
+                "type": "string",
+                "evidence": "Key 'body' read at 0x99e6f8 (String check)."
+              }
+            },
+            "evidence": "JuduNotification.fromJson parses each element of NotificationsResponse.notifications."
+          }
         ],
-        "evidence": "Response is decoded by NotificationsResponse.fromJson, which reads key 'notifications' (notification.dart 0x99e3b8)."
+        "evidence": "api_actions.apiGetNotifications decodes the reply with NotificationsResponse.fromJson."
       },
       "runtime": {
         "probe": "GET -> 401"
@@ -1519,10 +2302,13 @@
       "response": {
         "kind": "model",
         "model": "PhoneDetectResponse",
-        "fields": [
-          "mobileToken"
-        ],
-        "evidence": "apiDetectNumber reads response key 'mobileToken' at 0x990714."
+        "fields": {
+          "mobileToken": {
+            "type": "string",
+            "evidence": "Response key 'mobileToken' read at 0x990714."
+          }
+        },
+        "evidence": "api_actions.apiDetectNumber reads response key 'mobileToken' directly from the decoded map."
       },
       "runtime": {
         "probe": "GET -> 400 JSON userPhoneDetectFailed (route exists; no auth challenge observed)"
@@ -1561,8 +2347,49 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response type was not catalogued."
+        "kind": "model",
+        "model": "UserConfig",
+        "fields": {
+          "phoneNumbers": {
+            "type": "array<PhoneNumberModel>",
+            "evidence": "UserConfig.fromJson key 'phoneNumbers' at 0xa39e74 (List? check) mapped with PhoneNumberModel.fromJson."
+          },
+          "serviceSettings": {
+            "type": "ServiceSettings",
+            "evidence": "Key 'serviceSettings' at 0xa39f7c (Map check) passed to ServiceSettings.fromJson at 0xa39fb4."
+          }
+        },
+        "nested": [
+          {
+            "model": "PhoneNumberModel",
+            "fields": {
+              "id": {
+                "type": "float64",
+                "evidence": "Key 'id' read at 0xa3a0f4 (num check)."
+              },
+              "phoneNumber": {
+                "type": "string",
+                "evidence": "Key 'phoneNumber' read at 0xa3a180 (String check)."
+              },
+              "phoneNumberType": {
+                "type": "string",
+                "evidence": "Key 'phoneNumberType' read at 0xa3a1dc; enum-like token with no proven domain."
+              }
+            },
+            "evidence": "PhoneNumberModel.fromJson parses each element of UserConfig.phoneNumbers."
+          },
+          {
+            "model": "ServiceSettings",
+            "fields": {
+              "boatSeasonClosed": {
+                "type": "string",
+                "evidence": "Key 'boatSeasonClosed' read at 0xa3a010 and transformed by the client at 0xa3a040; the wire representation is not proven."
+              }
+            },
+            "evidence": "ServiceSettings.fromJson parses UserConfig.serviceSettings."
+          }
+        ],
+        "evidence": "algo_api.getUserConfig has InitAsync type Future<UserConfig> (0xa39ce4) and calls UserConfig.fromJson at 0xa39e34."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -1605,8 +2432,47 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "Response is decoded by ParkingFareInfo.fromJson; fields were not catalogued."
+        "kind": "model",
+        "model": "ParkingFareInfo",
+        "fields": {
+          "fareStructure": {
+            "type": "Record<unknown>",
+            "evidence": "ParkingFareInfo.fromJson key 'fareStructure' at 0xa64794 (Map<String, dynamic> check)."
+          },
+          "accountingIntervalMinutes": {
+            "type": "integer",
+            "evidence": "Key 'accountingIntervalMinutes' at 0xa647d4 (int check)."
+          },
+          "type": {
+            "type": "integer",
+            "evidence": "Key 'type' at 0xa64830 (int check)."
+          },
+          "fares": {
+            "type": "array<ParkingFare>",
+            "evidence": "Key 'fares' at 0xa648a0 (List check) mapped with ParkingFare.fromJson."
+          }
+        },
+        "nested": [
+          {
+            "model": "ParkingFare",
+            "fields": {
+              "durationMinutes": {
+                "type": "integer",
+                "evidence": "Key 'durationMinutes' read at 0xa64a34 (int? check)."
+              },
+              "ratePerInterval": {
+                "type": "float64",
+                "evidence": "Key 'ratePerInterval' read at 0xa64a90 (num check)."
+              },
+              "pricePerHour": {
+                "type": "float64",
+                "evidence": "Key 'pricePerHour' read at 0xa64b18 (num check)."
+              }
+            },
+            "evidence": "ParkingFare.fromJson parses each element of ParkingFareInfo.fares."
+          }
+        ],
+        "evidence": "algo_api.getParkingFareInfo has InitAsync type Future<ParkingFareInfo> (0xa6460c)."
       },
       "runtime": {
         "probe": "POST empty body -> 401"
@@ -1656,8 +2522,55 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "The response is an XML document parsed by XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb965fc); individual fields were not catalogued."
+        "kind": "model",
+        "model": "CompanyData",
+        "fields": {
+          "country": {
+            "type": "string",
+            "evidence": "XML tag 'country' looked up by CompanyData._find at 0xb9665c."
+          },
+          "code": {
+            "type": "string",
+            "evidence": "XML tag 'code' looked up at 0xb96680."
+          },
+          "title": {
+            "type": "string",
+            "evidence": "XML tag 'title' looked up at 0xb9668c."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "XML tag 'address' looked up at 0xb96698."
+          },
+          "postCode": {
+            "type": "string",
+            "evidence": "XML tag 'postCode' looked up at 0xb966a8."
+          },
+          "email": {
+            "type": "string",
+            "evidence": "XML tag 'email' looked up at 0xb966b8."
+          },
+          "pvmCode": {
+            "type": "string",
+            "evidence": "XML tag 'pvmCode' looked up at 0xb966c8."
+          },
+          "mobile": {
+            "type": "string",
+            "evidence": "XML tag 'mobile' looked up at 0xb966d8 and spaces removed at 0xb966f4."
+          },
+          "city": {
+            "type": "string",
+            "evidence": "XML tag 'city' looked up at 0xb966fc."
+          },
+          "street": {
+            "type": "string",
+            "evidence": "XML tag 'street' looked up at 0xb9670c."
+          },
+          "houseNo": {
+            "type": "string",
+            "evidence": "XML tag 'houseNo' looked up at 0xb96720."
+          }
+        },
+        "evidence": "algo_api.getCompanyData has InitAsync type Future<CompanyData?> (0xb964c0); the body is parsed with XmlDocument.parse (0xb965f0) and CompanyData.fromXml (0xb96638)."
       },
       "runtime": {
         "probe": "GET /api-xml/ without query parameters -> 404 HTML; OPTIONS -> 404 HTML (the route demands the hardcoded apiKey/clientId parameters, so no credentialed probe was made)"
@@ -1686,8 +2599,11 @@
         }
       },
       "response": {
-        "kind": "unknown",
-        "evidence": "The response is a Mapbox GL style JSON document (observed version 8, name 'Bright'); its internal structure is not catalogued field by field."
+        "kind": "model",
+        "model": "MapStyleDocument",
+        "fields": {},
+        "open": true,
+        "evidence": "StyleReader fetches the document and renders it; the client does not read named keys in app code. The runtime probe observed 200 application/json with a Mapbox GL style object (version 8, name 'Bright')."
       },
       "runtime": {
         "probe": "GET -> 200 application/json"

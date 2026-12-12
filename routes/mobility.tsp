@@ -18,8 +18,8 @@ namespace Judu;
     evidence: "GET /api/disabled-parking; OPTIONS -> 405 Allow: GET; GET -> 401",
   }
 )
-@doc("The response is mapped into disabled-person parking objects; individual fields were not catalogued.")
-op GetDisabledParking(): UnresolvedResponse;
+@doc("The response is a list decoded element-wise by DisabledPersonParking.fromJson.")
+op GetDisabledParking(): DisabledPersonParking[];
 
 @route("/api/shelters")
 @get
@@ -36,8 +36,8 @@ op GetDisabledParking(): UnresolvedResponse;
     evidence: "GET /api/shelters; OPTIONS -> 405 Allow: GET; GET -> 401",
   }
 )
-@doc("The response is mapped into shelter objects; individual fields were not catalogued.")
-op ListShelters(): UnresolvedResponse;
+@doc("The response is a list decoded element-wise by Shelter.fromJson.")
+op ListShelters(): Shelter[];
 
 @route("/api-algo/park-and-ride")
 @get
@@ -54,8 +54,8 @@ op ListShelters(): UnresolvedResponse;
     evidence: "Uri.http('core.judu.lt','/api-algo/park-and-ride') then Dio.getUri; OPTIONS -> 405 Allow: GET; GET -> 401",
   }
 )
-@doc("The client uses plain HTTP for this call. The response is mapped into park-and-ride lot objects.")
-op GetParkAndRide(): UnresolvedResponse;
+@doc("The client uses plain HTTP for this call. The response is a list decoded element-wise by ParkAndRideLot.fromJson.")
+op GetParkAndRide(): ParkAndRideLot[];
 
 @route("/api-algo/search-route")
 @post
@@ -72,8 +72,8 @@ op GetParkAndRide(): UnresolvedResponse;
     evidence: "Body keys at route_planner_repository 0x6d7b0c-0x6d7d4c; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
   }
 )
-@doc("Request body contains the origin, destination, departure flag, ISO-8601 departure time and route mode.")
-op SearchRoute(@body body?: SearchRouteRequest): UnresolvedResponse;
+@doc("Request body contains the origin, destination, departure flag, ISO-8601 departure time and route mode. The response is a list of RouteSegment values.")
+op SearchRoute(@body body?: SearchRouteRequest): RouteSegment[];
 
 @route("/api-algo/stop-board")
 @post
@@ -90,8 +90,8 @@ op SearchRoute(@body body?: SearchRouteRequest): UnresolvedResponse;
     evidence: "Body keys stop/minutes/limit at dashboard_provider 0x6e96f4-0x6e973c; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the stop id, the look-ahead minutes and a result limit.")
-op GetStopBoard(@body body?: StopBoardRequest): UnresolvedResponse;
+@doc("Request body contains the stop id, the look-ahead minutes and a result limit. The response is decoded by StopDashboardResponse.fromJson.")
+op GetStopBoard(@body body?: StopBoardRequest): StopDashboardResponse;
 
 @route("/api-algo/bike-lockers")
 @get
@@ -108,8 +108,8 @@ op GetStopBoard(@body body?: StopBoardRequest): UnresolvedResponse;
     evidence: "GET /api-algo/bike-lockers; OPTIONS -> 405 Allow: GET; GET -> 401",
   }
 )
-@doc("The response is mapped into bike locker objects.")
-op GetBikeLockers(): UnresolvedResponse;
+@doc("The response is a list decoded element-wise by BikeLocker.fromJson.")
+op GetBikeLockers(): BikeLocker[];
 
 @route("/api-algo/search-address")
 @post
@@ -126,8 +126,8 @@ op GetBikeLockers(): UnresolvedResponse;
     evidence: "Body keys search/limit/language at route_planner_repository 0xa75164-0xa7518c; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the search text, a result limit and a language code.")
-op SearchAddress(@body body?: AddressSearchRequest): UnresolvedResponse;
+@doc("Request body contains the search text, a result limit and a language code. The response is a list of AddressSearchResult values.")
+op SearchAddress(@body body?: AddressSearchRequest): AddressSearchResult[];
 
 @route("/api-algo/get-stops")
 @post
@@ -144,8 +144,8 @@ op SearchAddress(@body body?: AddressSearchRequest): UnresolvedResponse;
     evidence: "Empty data map passed to POST /api-algo/get-stops; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
   }
 )
-@doc("The client sends this POST without a request body.")
-op GetBusStops(): UnresolvedResponse;
+@doc("The client sends this POST without a request body. The response is a list decoded element-wise by BusStop.fromMap.")
+op GetBusStops(): BusStop[];
 
 @route("/api-algo/get-bus-list")
 @post
@@ -162,8 +162,8 @@ op GetBusStops(): UnresolvedResponse;
     evidence: "Empty data map passed to POST /api-algo/get-bus-list; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("The client sends this POST without a request body.")
-op GetBusList(): UnresolvedResponse;
+@doc("The client sends this POST without a request body. The response list is grouped by each item's type field; the cached items are decoded by Bus.fromMap.")
+op GetBusList(): Bus[];
 
 @route("/api-algo/get-routes")
 @post
@@ -180,8 +180,8 @@ op GetBusList(): UnresolvedResponse;
     evidence: "Body key routes at 0x718774, list of GetRoutesRequest.toJson; OPTIONS -> 405 Allow: POST; POST empty body -> 401",
   }
 )
-@doc("Request body wraps a list of bus/side/type route descriptors under the key routes.")
-op GetRoutes(@body body?: GetRoutesBody): UnresolvedResponse;
+@doc("Request body wraps a list of bus/side/type route descriptors under the key routes. The response is a list decoded element-wise by GetRoutesResponse.fromJson.")
+op GetRoutes(@body body?: GetRoutesBody): GetRoutesResponse[];
 
 @route("/api-algo/get-single-route")
 @post
@@ -198,8 +198,8 @@ op GetRoutes(@body body?: GetRoutesBody): UnresolvedResponse;
     evidence: "Body keys bus/side/type/lat/lng at 0x987740-0x98778c; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the route descriptors and a coordinate.")
-op GetSingleRoute(@body body?: GetSingleRouteRequest): UnresolvedResponse;
+@doc("Request body contains the route descriptors and a coordinate. The response is an object whose route key is read at 0x9872c8.")
+op GetSingleRoute(@body body?: GetSingleRouteRequest): SingleRouteResponse;
 
 @route("/api-algo/stop-schedule")
 @post
@@ -216,8 +216,8 @@ op GetSingleRoute(@body body?: GetSingleRouteRequest): UnresolvedResponse;
     evidence: "Body keys bus/stop/type/day at 0x987e6c-0x987eb8; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the bus, stop, type and day selectors.")
-op GetStopSchedule(@body body?: GetStopScheduleRequest): UnresolvedResponse;
+@doc("Request body contains the bus, stop, type and day selectors. The response is a list decoded element-wise by ScheduleItem.fromJson.")
+op GetStopSchedule(@body body?: GetStopScheduleRequest): ScheduleItem[];
 
 @route("/api-algo/trip-schedule")
 @post
@@ -234,8 +234,8 @@ op GetStopSchedule(@body body?: GetStopScheduleRequest): UnresolvedResponse;
     evidence: "Body keys tripId/serviceDate at 0x988834/0x988848; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains the trip id and service date.")
-op GetTripSchedule(@body body?: GetTripScheduleRequest): UnresolvedResponse;
+@doc("Request body contains the trip id and service date. The response is a list decoded element-wise by TripScheduleItem.fromJson.")
+op GetTripSchedule(@body body?: GetTripScheduleRequest): TripScheduleItem[];
 
 @route("/api-algo/get-location-address")
 @post
@@ -252,7 +252,8 @@ op GetTripSchedule(@body body?: GetTripScheduleRequest): UnresolvedResponse;
     evidence: "Body keys lat/lng/language at 0xa45bf0-0xa45c70; OPTIONS -> 405 Allow: POST",
   }
 )
-@doc("Request body contains a coordinate and language code.")
-op GetLocationAddress(
-  @body body?: GetLocationAddressRequest,
-): UnresolvedResponse;
+@doc("Request body contains a coordinate and language code. The decoded body is a String address cast at 0xa45cdc.")
+op GetLocationAddress(@body body?: GetLocationAddressRequest): {
+  @header contentType: "application/json";
+  @body body: LocationAddressResponse;
+};

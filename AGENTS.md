@@ -14,7 +14,9 @@ that the client can call. "Complete" means:
 2. Every operation has a method, path, authentication disposition, request
    shape, and response disposition grounded in evidence.
 3. `npm run check` passes.
-4. New findings are added without guessing. Unknown stays `unknown`.
+4. New findings are added without guessing. A shape that cannot be traced stays
+   a typed open object with an "unknown shape" note rather than an invented
+   field or an unresolved response.
 
 ## Source material
 
@@ -125,5 +127,8 @@ Confirmed by string literals and runtime probes:
 - Do not duplicate an operation under two operationIds.
 - Do not add speculative endpoints. A string that looks like a path but is
   never passed to an HTTP client is not an endpoint.
-- If a request/response shape cannot be traced, use `unknown` and say so.
+- Request body and query fields must carry a concrete scalar type; `unknown` is
+  rejected by `scripts/check.mjs`. If a response shape cannot be traced, use a
+  typed open model (`Record<unknown>`) with an "unknown shape" evidence note.
+  Do not use an unresolved response model.
 - Keep TypeSpec formatting consistent (`npx tsp format "**/*.tsp"`).

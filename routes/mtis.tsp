@@ -24,7 +24,7 @@ namespace Judu;
   The server-side authentication requirement is therefore not proven and no
   @useAuth is claimed for this operation.
   """)
-op DetectPhoneNumber(): PhoneDetectResponse | UnresolvedResponse;
+op DetectPhoneNumber(): PhoneDetectResponse;
 
 @route("/api/judu/user/config")
 @post
@@ -42,7 +42,7 @@ op DetectPhoneNumber(): PhoneDetectResponse | UnresolvedResponse;
   }
 )
 @doc("Request body contains the device id and locale.")
-op GetUserConfig(@body body?: UserConfigRequest): UnresolvedResponse;
+op GetUserConfig(@body body?: UserConfigRequest): UserConfig;
 
 @route("/api/judu/user/legacy-email")
 @post
@@ -59,8 +59,8 @@ op GetUserConfig(@body body?: UserConfigRequest): UnresolvedResponse;
     evidence: "Body key email at 0xa69eac; POST empty body -> 401",
   }
 )
-@doc("Request body contains the e-mail address to look up.")
-op GetEmailLinkage(@body body?: EmailLinkageRequest): UnresolvedResponse;
+@doc("Request body contains the e-mail address to look up. The response is decoded by EmailLinkageStatus.fromJson.")
+op GetEmailLinkage(@body body?: EmailLinkageRequest): EmailLinkageStatus;
 
 @route("/api/judu/user/legacy-email/confirm")
 @post
@@ -77,8 +77,8 @@ op GetEmailLinkage(@body body?: EmailLinkageRequest): UnresolvedResponse;
     evidence: "Body keys email/pin at 0xa6b09c/0xa6b0b0; POST empty body -> 401",
   }
 )
-@doc("Request body contains the e-mail address and PIN.")
-op ConfirmEmailPin(@body body?: ConfirmEmailPinRequest): UnresolvedResponse;
+@doc("Request body contains the e-mail address and PIN. The response is decoded by EmailLinkageStatus.fromJson.")
+op ConfirmEmailPin(@body body?: ConfirmEmailPinRequest): EmailLinkageStatus;
 
 @route("/api/judu/user/SendPin")
 @post
@@ -95,8 +95,8 @@ op ConfirmEmailPin(@body body?: ConfirmEmailPinRequest): UnresolvedResponse;
     evidence: "Body keys phoneNumberToConfirm/phoneNumberType with constant 'ParkRide' at 0xa6993c-0xa6995c; POST empty body -> 401",
   }
 )
-@doc("Request body contains the phone number to confirm and the constant phoneNumberType 'ParkRide'.")
-op SendPhonePin(@body body?: SendPhonePinRequest): UnresolvedResponse;
+@doc("Request body contains the phone number to confirm and the constant phoneNumberType 'ParkRide'. The awaited response body is not read.")
+op SendPhonePin(@body body?: SendPhonePinRequest): IgnoredResponse;
 
 @route("/api/judu/user/ConfirmPin")
 @post
@@ -113,8 +113,8 @@ op SendPhonePin(@body body?: SendPhonePinRequest): UnresolvedResponse;
     evidence: "Body keys phoneNumber/phoneNumberType/pin at 0xa6ab58-0xa6ab84; POST empty body -> 401",
   }
 )
-@doc("Request body contains the phone number, the constant phoneNumberType 'ParkRide' and the PIN.")
-op ConfirmPhonePin(@body body?: ConfirmPhonePinRequest): UnresolvedResponse;
+@doc("Request body contains the phone number, the constant phoneNumberType 'ParkRide' and the PIN. The awaited response body is not read.")
+op ConfirmPhonePin(@body body?: ConfirmPhonePinRequest): IgnoredResponse;
 
 @route("/api/judu/user/phone-numbers/deactivate")
 @post
@@ -134,7 +134,7 @@ op ConfirmPhonePin(@body body?: ConfirmPhonePinRequest): UnresolvedResponse;
 @doc("Request body contains the numeric phone-number id.")
 op DeactivatePhoneNumber(
   @body body?: DeactivatePhoneNumberRequest,
-): UnresolvedResponse;
+): IgnoredResponse;
 
 @route("/api/judu/user/feedback")
 @post
@@ -152,7 +152,7 @@ op DeactivatePhoneNumber(
   }
 )
 @doc("Request body contains a numeric score, free-text feedback, service name, app version string and an acceptance value.")
-op SubmitFeedback(@body body?: SubmitFeedbackRequest): UnresolvedResponse;
+op SubmitFeedback(@body body?: SubmitFeedbackRequest): IgnoredResponse;
 
 @route("/api/judu/parking/fare")
 @post
@@ -170,4 +170,4 @@ op SubmitFeedback(@body body?: SubmitFeedbackRequest): UnresolvedResponse;
   }
 )
 @doc("Request body contains a zone id, the vehicle plate and a vehicle type id. The response is decoded by ParkingFareInfo.fromJson.")
-op GetParkingFare(@body body?: ParkingFareRequest): UnresolvedResponse;
+op GetParkingFare(@body body?: ParkingFareRequest): ParkingFareInfo;

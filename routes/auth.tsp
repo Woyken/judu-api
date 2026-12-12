@@ -18,9 +18,7 @@ namespace Judu;
   }
 )
 @doc("Request body keys are built by auth_repository.login. Response fields token and refresh_token are read by Token.fromJson. The call explicitly opts out of the bearer header.")
-op ApplicationLogin(@body body?: ApplicationLoginRequest):
-  | TokenResponse
-  | UnresolvedResponse;
+op ApplicationLogin(@body body?: ApplicationLoginRequest): TokenResponse;
 
 @route("/api/auth/google/mobile")
 @post
@@ -37,9 +35,7 @@ op ApplicationLogin(@body body?: ApplicationLoginRequest):
   }
 )
 @doc("The client posts the Google id_token with the public Dio client and reads token and refresh_token from the response.")
-op GoogleMobileLogin(@body body?: GoogleMobileLoginRequest):
-  | TokenResponse
-  | UnresolvedResponse;
+op GoogleMobileLogin(@body body?: GoogleMobileLoginRequest): TokenResponse;
 
 @route("/api/app-password-reset")
 @post
@@ -61,7 +57,7 @@ op GoogleMobileLogin(@body body?: GoogleMobileLoginRequest):
   token, but probes returned a validation error rather than an auth challenge, so
   no @useAuth is claimed.
   """)
-op RequestPasswordReset(@body body?: PasswordResetRequest): UnresolvedResponse;
+op RequestPasswordReset(@body body?: PasswordResetRequest): IgnoredResponse;
 
 @route("/api/app-password-reset-check-code")
 @post
@@ -85,7 +81,7 @@ op RequestPasswordReset(@body body?: PasswordResetRequest): UnresolvedResponse;
   """)
 op CheckPasswordResetCode(
   @body body?: PasswordResetCheckCodeRequest,
-): UnresolvedResponse;
+): IgnoredResponse;
 
 @route("/api/app-password-reset-verification")
 @post
@@ -109,7 +105,7 @@ op CheckPasswordResetCode(
   """)
 op CompletePasswordReset(
   @body body?: PasswordResetVerificationRequest,
-): UnresolvedResponse;
+): IgnoredResponse;
 
 @route("/api/token/refresh")
 @post
@@ -126,9 +122,7 @@ op CompletePasswordReset(
   }
 )
 @doc("The client posts the stored refresh token and decodes the response with Token.fromJson.")
-op RefreshToken(@body body?: TokenRefreshRequest):
-  | TokenResponse
-  | UnresolvedResponse;
+op RefreshToken(@body body?: TokenRefreshRequest): TokenResponse;
 
 @route("/mtis-authorization")
 @post
@@ -150,6 +144,4 @@ op RefreshToken(@body body?: TokenRefreshRequest):
   a stored bearer token, but probes returned a validation error rather than an auth
   challenge, so no @useAuth is claimed.
   """)
-op RegisterMtisAuthorization(
-  @body body?: RegisterMtisRequest,
-): UnresolvedResponse;
+op RegisterMtisAuthorization(@body body?: RegisterMtisRequest): IgnoredResponse;

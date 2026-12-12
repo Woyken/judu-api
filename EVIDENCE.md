@@ -26,8 +26,9 @@ unauthenticated probes. It is not a claim about the server's complete contract.
    handling, and response consumption in `evidence/endpoints.json`.
 4. Confirm route existence and allowed methods only with unauthenticated
    probes. Protected routes normally return 401 before validation.
-5. Compile the catalog into TypeSpec. Unknown response bodies remain
-   `UnresolvedResponse`.
+5. Compile the catalog into TypeSpec. Every operation names a typed response
+   model (or a typed array element); request body and query fields are typed.
+   A response the client never reads uses `IgnoredResponse`.
 
 Probe notes: `core.judu.lt` answers `OPTIONS` with `405` plus an `Allow` header.
 `mtis2.m-transportas.lt` answers `OPTIONS` with `404` for the `api/judu/*` and
@@ -35,13 +36,22 @@ Probe notes: `core.judu.lt` answers `OPTIONS` with `405` plus an `Allow` header.
 `POST` or a `GET` instead (401). A 404 on `core.judu.lt` would mean the path is not
 served; none was observed for a catalogued path.
 
+Typed shapes: each operation names a response model (or an array element model)
+derived from the Dart `fromJson`/`fromMap`/`fromXml` method that consumes the
+reply. Every property is optional; types come from the runtime checks in that
+method (`String`, `int`, `bool`, `num`/`double`, `List`, `Map`, or a nested
+model). Operations whose reply the client never reads use `IgnoredResponse`.
+Open JSON bodies use `Record<unknown>` and carry an explicit evidence note.
+`scripts/check.mjs` rejects an unresolved response, a response without a model,
+and an `unknown` request body or query field.
+
 ## Hosts
 
 The compiled document declares two `@server` entries to make the two primary hosts
 visible:
 
 - `https://core.judu.lt` — auth, user, shelters, `/api-algo/*`, gateway
-- `https://mtis2.m-transportas.lt` — notifications, `api/judu/*` account calls, `PhoneNumberDetect`
+- `https://mtis2.m-transportas.lt` — notifications and `api/judu/*` account calls
 
 OpenAPI paths are host-relative, so those two servers cannot describe everything the
 client does. **`x-host` is the authoritative destination of each operation** (the

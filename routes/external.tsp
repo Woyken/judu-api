@@ -29,7 +29,10 @@ op GetCompanyData(
   @query clientId?: string,
   @query method?: string,
   @query code?: string,
-): UnresolvedResponse;
+): {
+  @header contentType: "*/*";
+  @body body: CompanyData;
+};
 
 @route("/styles/bright/style.json")
 @get
@@ -46,9 +49,9 @@ op GetCompanyData(
   }
 )
 @doc("""
-  The map widget loads this Mapbox GL style document over plain HTTP GET with no
+  The map widget loads this Mapbox GL style document over HTTPS GET with no
   Authorization header. The style then references further maps.judu.lt assets
   (vector source JSON, sprite, glyphs) whose URLs come from the document rather
   than from client literals.
   """)
-op GetMapStyle(): UnresolvedResponse;
+op GetMapStyle(): MapStyleDocument;

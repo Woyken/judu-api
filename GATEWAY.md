@@ -26,29 +26,29 @@ gateway target id that matches a catalogued operationId.
 
 | Id | Method | Target path | Caller | Request body |
 | --- | --- | --- | --- | --- |
-| ReactivateTicket | POST | `api/partner/ticket/single` | `mtis_api_gateway.gatewayReactivateTicket` 0x6fea60 | `{ticketId, deviceId}` |
-| TicketsHistory | POST | `api/partner/ticket/history` | `gatewayTicketsHistory` 0x96fb94 | `{skip, take, sortExpression:"PayDoneTime DESC"}` |
-| ParkingsHistory | POST | `api/partner/parking/history` | `gatewayParkingsHistory` 0x970a88 | `{skip, take, sortExpression:"startTime DESC"}` |
-| GetPartnerUserConfig | POST | `api/partner/user/config` | `gatewayGetUserConfig` 0x98fae4 | `{deviceId, locale}` |
+| ReactivateTicket | POST | `api/partner/ticket/single` | `mtis_api_gateway.gatewayReactivateTicket` 0x6fea60 | `{ticketId: integer, deviceId: string}` |
+| TicketsHistory | POST | `api/partner/ticket/history` | `gatewayTicketsHistory` 0x96fb94 | `{skip: integer, take: integer, sortExpression: string("PayDoneTime DESC")}` |
+| ParkingsHistory | POST | `api/partner/parking/history` | `gatewayParkingsHistory` 0x970a88 | `{skip: integer, take: integer, sortExpression: string("startTime DESC")}` |
+| GetPartnerUserConfig | POST | `api/partner/user/config` | `gatewayGetUserConfig` 0x98fae4 | `{deviceId: string, locale: string}` |
 | GetTransferTicketsList | POST | `api/partner/ticket/transfer/TicketList` | `gatewayGetTransferTicketsList` 0x9a8b04 | empty string |
-| StartParking | POST | `api/partner/parking` | `gatewayStartParking` 0xa64bd4 | caller body: `{autoNumber, vehicleTypeId, zoneId, paymentTypeId, cardId, autoStopTime, reminder}` |
-| ActivateTicket | POST | `api/partner/ticket/activate` | `gatewayActivateTicket` 0xa655d0 | `{productId, deviceId}` |
-| PurchaseTicket | POST | `api/partner/ticket/order` | `gatewayPurchaseTicket` 0xa66834 | `{items, paymentTypeId, cardId|banklinkId}` (built in `api_actions.purchaseTickets`) |
-| AddBankCard | POST | `api/partner/bankCard/SetupDirect` | `gatewayAddBankCard` 0xa66be0 | `{ownerType:"individual", firstName, lastName, email, address:"Unknown"}` |
-| SendPin | POST | `api/partner/user/SendPin` | `gatewaySendPin` 0xa6a11c | `{phoneNumberToConfirm, deviceId}` |
-| ConfirmPin | POST | `api/partner/user/confirmPin` | `gatewayConfirmPin` 0xa6b1c8 | `{pin, phoneNumberToConfirm, deviceId}` |
-| TransferTickets | POST | `api/partner/ticket/transfer` | `gatewayTransferTickets` 0xa78da8 | `{items:[{productId, quantity, receiverEmail}]}` (built in `api_actions.transferTickets`) |
-| StopParking | POST | `api/partner/parking/{id}/stop` | `gatewayStopParking` 0xba277c | `{paymentTypeId, cardId, zoneId}` |
+| StartParking | POST | `api/partner/parking` | `gatewayStartParking` 0xa64bd4 | `{autoNumber: string, vehicleTypeId: integer, zoneId: integer, paymentTypeId: integer, cardId: integer, autoStopTime: string, reminder: boolean}` |
+| ActivateTicket | POST | `api/partner/ticket/activate` | `gatewayActivateTicket` 0xa655d0 | `{productId: integer, deviceId: string}` |
+| PurchaseTicket | POST | `api/partner/ticket/order` | `gatewayPurchaseTicket` 0xa66834 | `{items: array<{productId: integer, discountId: integer, amount: integer}>, paymentTypeId: integer, cardId: integer, banklinkId: integer}` |
+| AddBankCard | POST | `api/partner/bankCard/SetupDirect` | `gatewayAddBankCard` 0xa66be0 | `{ownerType: string("individual"), firstName: string, lastName: string, email: string, address: string("Unknown")}` |
+| SendPin | POST | `api/partner/user/SendPin` | `gatewaySendPin` 0xa6a11c | `{phoneNumberToConfirm: string, deviceId: string}` |
+| ConfirmPin | POST | `api/partner/user/confirmPin` | `gatewayConfirmPin` 0xa6b1c8 | `{pin: string, phoneNumberToConfirm: string, deviceId: string}` |
+| TransferTickets | POST | `api/partner/ticket/transfer` | `gatewayTransferTickets` 0xa78da8 | `{items: array<{productId: integer, quantity: integer, receiverEmail: string}>}` |
+| StopParking | POST | `api/partner/parking/{id}/stop` | `gatewayStopParking` 0xba277c | `{paymentTypeId: integer, cardId: integer, zoneId: integer}` |
 | GetActiveParkings | POST | `api/partner/parking/listall` | `gatewayGetActiveParkings` 0xba6c18 | empty string |
-| UpdateFcmDevice | POST | `api/partner/device` | `updateMtisFCM` 0xbb7904 | `{serviceId:"JuduApp", providerKey, providerType:"FCM", deviceId}` |
+| UpdateFcmDevice | POST | `api/partner/device` | `updateMtisFCM` 0xbb7904 | `{serviceId: string("JuduApp"), providerKey: string, providerType: string("FCM"), deviceId: string}` |
 | DeleteAccount | POST | `api/partner/user/gdpr_delete` | `gatewayDeleteAccount` 0xbd162c | empty string |
-| RemoveBankCard | POST | `api/partner/bankCard/delete` | `gatewayRemoveBankCard` 0xbd246c | `{bankCardId}` |
-| GetParkingPrice | POST | `api/partner/parking/price` | `gatewayGetParkingPrice` 0xbd9478 | `{id, OrderInitializationType}` |
-| ParkingHistoryInvoice | POST | `api/partner/parking/invoice` | `gatewayParkingHistoryInvoice` 0xc26bbc | `{id}` (binary response) |
-| TicketHistoryInvoice | POST | `api/partner/ticket/invoice` | `gatewayTicketHistoryInvoice` 0xc27640 | `{id}` (binary response) |
-| VerifyPhoneNumberHHE | POST | `api/partner/user/PhoneNumber` | `mtis_repository.verifyPhoneNumberHHE` 0x98fef0 | `{mobileToken, deviceId}` |
-| GetExpiredTickets | POST | `api/partner/ticket/expired` | `gatewayGetExpiredTickets` 0x991c48 | `{skip, take}` |
-| GetTickets | POST | `api/partner/ticket` | `gatewayGetTickets` 0x99a04c | `{DeviceId}` |
+| RemoveBankCard | POST | `api/partner/bankCard/delete` | `gatewayRemoveBankCard` 0xbd246c | `{bankCardId: integer}` |
+| GetParkingPrice | POST | `api/partner/parking/price` | `gatewayGetParkingPrice` 0xbd9478 | `{id: integer, OrderInitializationType: integer}` |
+| ParkingHistoryInvoice | POST | `api/partner/parking/invoice` | `gatewayParkingHistoryInvoice` 0xc26bbc | `{id: integer}` (binary response; see `PdfResponse`) |
+| TicketHistoryInvoice | POST | `api/partner/ticket/invoice` | `gatewayTicketHistoryInvoice` 0xc27640 | `{id: integer}` (binary response; see `PdfResponse`) |
+| VerifyPhoneNumberHHE | POST | `api/partner/user/PhoneNumber` | `mtis_repository.verifyPhoneNumberHHE` 0x98fef0 | `{mobileToken: string, deviceId: string}` (response typed by `VerifyPhoneResponse`) |
+| GetExpiredTickets | POST | `api/partner/ticket/expired` | `gatewayGetExpiredTickets` 0x991c48 | `{skip: integer, take: integer}` |
+| GetTickets | POST | `api/partner/ticket` | `gatewayGetTickets` 0x99a04c | `{DeviceId: string}` |
 | GetTicketProducts | GET | `api/partner/ticket/products` | `getUpdatedProductsAndDiscounts` 0x99bb30 | empty string |
 | GetParkingConfig | GET | `api/partner/parking/config` | `api_actions.getUpdatedZonesData` 0xbbb8bc | empty string |
 | GetMigrationResults | POST | `/api/partner/ticket/legacy` | `migration_repository.getMigrationResults` 0x9a7654 | empty string |
@@ -59,6 +59,12 @@ directly through `Dio.post('/api/app-curl-gateway', ...)` on the authenticated
 `ApiClient._dio`, with `authenticated: 1` and `HttpMethod` POST
 (`Obj HttpMethod@e467d1`). They are also the only targets whose string literal keeps a
 leading slash (`"/api/partner/..."`); the literal is recorded as observed.
+
+Typed body fields are mirrored in `evidence/gateway-operations.json`
+(`targets[].body.fields`). The two invoice targets return `Uint8List` from
+`makeGatewayRequestForFile`; that binary shape is described by the `PdfResponse`
+model in `models/responses.tsp` (content type `application/pdf`), not by a direct
+operation.
 
 ## Exception: direct `api/partner/...` call
 

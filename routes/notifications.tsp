@@ -19,6 +19,4 @@ namespace Judu;
   }
 )
 @doc("The fcmToken path segment is the current Firebase Cloud Messaging token. The response notifications array is decoded element-wise by JuduNotification.fromJson.")
-op GetNotifications(@path fcmToken: string):
-  | NotificationsResponse
-  | UnresolvedResponse;
+op GetNotifications(@path fcmToken: string): NotificationsResponse;

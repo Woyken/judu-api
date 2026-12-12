@@ -28,10 +28,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "ticketId",
-          "deviceId"
-        ],
+        "fields": {
+          "ticketId": {
+            "type": "integer",
+            "evidence": "Key 'ticketId' at 0x6feaac; BoxInt64Instr at 0x6feabc boxes the integer argument."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId' at 0x6fead4; value is the getDeviceId() result awaited at 0x6fea94."
+          }
+        },
         "evidence": "Body map keys ticketId at 0x6feaac and deviceId at 0x6fead4; jsonEncode then makeGatewayRequest."
       },
       "response": "unknown",
@@ -48,11 +54,20 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "skip",
-          "take",
-          "sortExpression"
-        ],
+        "fields": {
+          "skip": {
+            "type": "integer",
+            "evidence": "Key 'skip' at 0x96fbc8 with integer zero at 0x96fbd4."
+          },
+          "take": {
+            "type": "integer",
+            "evidence": "Key 'take' at 0x96fbd8 with the integer constant 60 at 0x96fbe4."
+          },
+          "sortExpression": {
+            "type": "string",
+            "evidence": "Key 'sortExpression' at 0x96fbec with the constant 'PayDoneTime DESC' at 0x96fbf8."
+          }
+        },
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'PayDoneTime DESC'."
       },
       "response": "ticketOrders",
@@ -69,11 +84,20 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "skip",
-          "take",
-          "sortExpression"
-        ],
+        "fields": {
+          "skip": {
+            "type": "integer",
+            "evidence": "Key 'skip' at 0x970abc with integer zero at 0x970ac8."
+          },
+          "take": {
+            "type": "integer",
+            "evidence": "Key 'take' at 0x970acc with the integer constant 60 at 0x970ad8."
+          },
+          "sortExpression": {
+            "type": "string",
+            "evidence": "Key 'sortExpression' with the constant 'startTime DESC'."
+          }
+        },
         "evidence": "Body keys skip/take/sortExpression; sortExpression value constant 'startTime DESC'."
       },
       "response": "parkings",
@@ -90,10 +114,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "deviceId",
-          "locale"
-        ],
+        "fields": {
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId'; value supplied by the caller."
+          },
+          "locale": {
+            "type": "string",
+            "evidence": "Key 'locale'; value supplied by the caller."
+          }
+        },
         "evidence": "Body keys deviceId and locale."
       },
       "response": "unknown",
@@ -110,7 +140,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the body (0x9a8b34)."
       },
       "response": "tickets",
@@ -127,15 +157,36 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "autoNumber",
-          "vehicleTypeId",
-          "zoneId",
-          "paymentTypeId",
-          "cardId",
-          "autoStopTime",
-          "reminder"
-        ],
+        "fields": {
+          "autoNumber": {
+            "type": "string",
+            "evidence": "Key 'autoNumber' set from the selected plate string at 0xa636f4."
+          },
+          "vehicleTypeId": {
+            "type": "integer",
+            "evidence": "Key 'vehicleTypeId' set at 0xa63730 from BoxInt64Instr at 0xa63714."
+          },
+          "zoneId": {
+            "type": "integer",
+            "evidence": "Key 'zoneId' set at 0xa63770 from BoxInt64Instr at 0xa63754."
+          },
+          "paymentTypeId": {
+            "type": "integer",
+            "evidence": "Key 'paymentTypeId' set at 0xa637dc from BoxInt64Instr at 0xa637c0."
+          },
+          "cardId": {
+            "type": "integer",
+            "evidence": "Key 'cardId' set at 0xa63818 from BoxInt64Instr at 0xa637fc."
+          },
+          "autoStopTime": {
+            "type": "string",
+            "evidence": "Key 'autoStopTime' set at 0xa63830 from the date formatted with 'yyyy-MM-ddTHH:mm:ss' at 0xa63688."
+          },
+          "reminder": {
+            "type": "boolean",
+            "evidence": "Key 'reminder' set at 0xa6387c from csel true/false at 0xa6386c."
+          }
+        },
         "evidence": "Body is built by active_parking_provider before the call; keys autoNumber/vehicleTypeId/zoneId/paymentTypeId/cardId/autoStopTime/reminder at 0xa636f4-0xa6387c."
       },
       "response": "unknown",
@@ -152,10 +203,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "productId",
-          "deviceId"
-        ],
+        "fields": {
+          "productId": {
+            "type": "integer",
+            "evidence": "Key 'productId' at 0xa6561c; BoxInt64Instr at 0xa65628."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId' at 0xa65640; value is the getDeviceId() result."
+          }
+        },
         "evidence": "Body keys productId and deviceId."
       },
       "response": "unknown",
@@ -172,12 +229,38 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "items",
-          "paymentTypeId",
-          "cardId",
-          "banklinkId"
-        ],
+        "fields": {
+          "items": {
+            "type": "array<object>",
+            "evidence": "Key 'items' at 0xa66638 receives the cart list passed to api_actions.purchaseTickets.",
+            "itemFields": {
+              "productId": {
+                "type": "integer",
+                "evidence": "Element key 'productId' at ticket_cart 0xa6643c; value is an int MapEntry key."
+              },
+              "discountId": {
+                "type": "integer",
+                "evidence": "Element key 'discountId' at 0xa66454; value is an int MapEntry key."
+              },
+              "amount": {
+                "type": "integer",
+                "evidence": "Element key 'amount' at 0xa664b4; BoxInt64Instr at 0xa66474."
+              }
+            }
+          },
+          "paymentTypeId": {
+            "type": "integer",
+            "evidence": "Key 'paymentTypeId' at 0xa666a8; BoxInt64Instr at 0xa6668c."
+          },
+          "cardId": {
+            "type": "integer",
+            "evidence": "Key 'cardId' at 0xa666dc; BoxInt64Instr at 0xa666ec."
+          },
+          "banklinkId": {
+            "type": "integer",
+            "evidence": "Key 'banklinkId' at 0xa66740; BoxInt64Instr at 0xa66750."
+          }
+        },
         "evidence": "Body is built by api_actions.purchaseTickets (0xa66638-0xa66740): items plus paymentTypeId and either cardId or banklinkId."
       },
       "response": "banklinkHtml",
@@ -194,13 +277,28 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "ownerType",
-          "firstName",
-          "lastName",
-          "email",
-          "address"
-        ],
+        "fields": {
+          "ownerType": {
+            "type": "string",
+            "evidence": "Key 'ownerType' at 0xa66c14 with the constant 'individual' at 0xa66c20."
+          },
+          "firstName": {
+            "type": "string",
+            "evidence": "Key 'firstName' at 0xa66c2c."
+          },
+          "lastName": {
+            "type": "string",
+            "evidence": "Key 'lastName' at 0xa66c48."
+          },
+          "email": {
+            "type": "string",
+            "evidence": "Key 'email' at 0xa66c60."
+          },
+          "address": {
+            "type": "string",
+            "evidence": "Key 'address' at 0xa66c78 with the constant 'Unknown'."
+          }
+        },
         "evidence": "Body keys ownerType (constant 'individual'), firstName, lastName, email, address (constant 'Unknown') at 0xa66c14-0xa66c80."
       },
       "response": "goToUrl",
@@ -217,10 +315,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "phoneNumberToConfirm",
-          "deviceId"
-        ],
+        "fields": {
+          "phoneNumberToConfirm": {
+            "type": "string",
+            "evidence": "Key 'phoneNumberToConfirm'."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId'; value is the getDeviceId() result."
+          }
+        },
         "evidence": "Body keys phoneNumberToConfirm and deviceId."
       },
       "response": "unknown",
@@ -237,11 +341,20 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "pin",
-          "phoneNumberToConfirm",
-          "deviceId"
-        ],
+        "fields": {
+          "pin": {
+            "type": "string",
+            "evidence": "Key 'pin'."
+          },
+          "phoneNumberToConfirm": {
+            "type": "string",
+            "evidence": "Key 'phoneNumberToConfirm'."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId'; value is the getDeviceId() result."
+          }
+        },
         "evidence": "Body keys pin, phoneNumberToConfirm and deviceId."
       },
       "response": "unknown",
@@ -258,12 +371,26 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "items",
-          "productId",
-          "quantity",
-          "receiverEmail"
-        ],
+        "fields": {
+          "items": {
+            "type": "array<object>",
+            "evidence": "Key 'items' at api_actions.transferTickets 0xa78b9c.",
+            "itemFields": {
+              "productId": {
+                "type": "integer",
+                "evidence": "Element key 'productId' at 0xa78bc8; BoxInt64Instr at 0xa78bd8."
+              },
+              "quantity": {
+                "type": "integer",
+                "evidence": "Element key 'quantity' at 0xa78bf0; value read from the cart map at 0xa78c00."
+              },
+              "receiverEmail": {
+                "type": "string",
+                "evidence": "Element key 'receiverEmail' at 0xa78d24."
+              }
+            }
+          }
+        },
         "evidence": "Body is built by api_actions.transferTickets (0xa78aec-0xa78d24): items array with productId, quantity, receiverEmail."
       },
       "response": "unknown",
@@ -280,11 +407,20 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "paymentTypeId",
-          "cardId",
-          "zoneId"
-        ],
+        "fields": {
+          "paymentTypeId": {
+            "type": "integer",
+            "evidence": "Key 'paymentTypeId' at 0xba2884; BoxInt64Instr."
+          },
+          "cardId": {
+            "type": "integer",
+            "evidence": "Key 'cardId' at 0xba28c0; BoxInt64Instr."
+          },
+          "zoneId": {
+            "type": "integer",
+            "evidence": "Key 'zoneId' at 0xba28f0; BoxInt64Instr."
+          }
+        },
         "evidence": "Path is interpolated 'api/partner/parking/{id}/stop' at 0xba27b8-0xba27f4. Body keys paymentTypeId/cardId/zoneId at 0xba28a0-0xba290c."
       },
       "response": "unknown",
@@ -301,7 +437,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the body (0xba6c...); target method POST."
       },
       "response": "parkingResponses",
@@ -318,12 +454,24 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "serviceId",
-          "providerKey",
-          "providerType",
-          "deviceId"
-        ],
+        "fields": {
+          "serviceId": {
+            "type": "string",
+            "evidence": "Key 'serviceId' at 0xbb794c with the constant 'JuduApp' at 0xbb7958."
+          },
+          "providerKey": {
+            "type": "string",
+            "evidence": "Key 'providerKey' at 0xbb7964; value is the FCM token."
+          },
+          "providerType": {
+            "type": "string",
+            "evidence": "Key 'providerType' with the constant 'FCM'."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId'; value is the getDeviceId() result."
+          }
+        },
         "evidence": "Body keys serviceId (constant 'JuduApp'), providerKey, providerType (constant 'FCM'), deviceId at 0xbb794c-0xbb79d4."
       },
       "response": "ignored",
@@ -340,7 +488,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the body at 0xbd1658."
       },
       "response": "ignored",
@@ -357,9 +505,12 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "bankCardId"
-        ],
+        "fields": {
+          "bankCardId": {
+            "type": "integer",
+            "evidence": "Key 'bankCardId'; BoxInt64Instr at 0xbd24b4."
+          }
+        },
         "evidence": "Body key bankCardId."
       },
       "response": "unknown",
@@ -376,10 +527,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "id",
-          "OrderInitializationType"
-        ],
+        "fields": {
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' at 0xbd94b4; BoxInt64Instr at 0xbd94c4."
+          },
+          "OrderInitializationType": {
+            "type": "integer",
+            "evidence": "Key 'OrderInitializationType' at 0xbd94dc; BoxInt64Instr at 0xbd94ec."
+          }
+        },
         "evidence": "Body keys id and OrderInitializationType at 0xbd94b4/0xbd94dc."
       },
       "response": "paymentCost",
@@ -396,9 +553,12 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "id"
-        ],
+        "fields": {
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' at 0xc26bf8; BoxInt64Instr at 0xc26c08."
+          }
+        },
         "evidence": "Body key id at 0xc26bf8; posted through makeGatewayRequestForFile (always POST)."
       },
       "response": "binary",
@@ -415,9 +575,12 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "id"
-        ],
+        "fields": {
+          "id": {
+            "type": "integer",
+            "evidence": "Key 'id' at 0xc2767c; BoxInt64Instr at 0xc2768c."
+          }
+        },
         "evidence": "Body key id at 0xc2767c; posted through makeGatewayRequestForFile (always POST)."
       },
       "response": "binary",
@@ -434,10 +597,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "mobileToken",
-          "deviceId"
-        ],
+        "fields": {
+          "mobileToken": {
+            "type": "string",
+            "evidence": "Key 'mobileToken' at 0x98ff84."
+          },
+          "deviceId": {
+            "type": "string",
+            "evidence": "Key 'deviceId' at 0x98ff98."
+          }
+        },
         "evidence": "Body keys mobileToken and deviceId at 0x98ff84/0x98ff98; jsonEncode at 0x98ffc4."
       },
       "response": "unknown",
@@ -454,10 +623,16 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "skip",
-          "take"
-        ],
+        "fields": {
+          "skip": {
+            "type": "integer",
+            "evidence": "Key 'skip' at 0x991cbc."
+          },
+          "take": {
+            "type": "integer",
+            "evidence": "Key 'take' at 0x991cfc with the constant 60."
+          }
+        },
         "evidence": "Body keys skip and take at 0x991cbc/0x991cfc; take is constant 60."
       },
       "response": "closedTickets",
@@ -474,9 +649,12 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [
-          "DeviceId"
-        ],
+        "fields": {
+          "DeviceId": {
+            "type": "string",
+            "evidence": "Key 'DeviceId' at 0x99a0cc."
+          }
+        },
         "evidence": "Body key 'DeviceId' at 0x99a0cc; jsonEncode at 0x99a100."
       },
       "response": "unknown",
@@ -493,7 +671,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the body at 0x99bba4."
       },
       "response": "unknown",
@@ -510,7 +688,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the body at 0xbbb8ec."
       },
       "response": "unknown",
@@ -527,7 +705,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the request body at 0x9a76e0."
       },
       "response": "partnerTicketResponse",
@@ -544,7 +722,7 @@
       },
       "body": {
         "kind": "json-string",
-        "fields": [],
+        "fields": {},
         "evidence": "Passes an empty string as the request body at 0xa38830."
       },
       "response": "ignored",

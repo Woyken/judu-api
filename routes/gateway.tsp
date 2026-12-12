@@ -21,6 +21,8 @@ namespace Judu;
 @doc("""
   The body carries a partner target path plus its method and JSON-encoded body.
   The gateway forwards the request; the target itself is not an OpenAPI path on
-  core.judu.lt. See evidence/gateway-operations.json and GATEWAY.md.
+  core.judu.lt. The reply is decoded per target by the caller, so only an open
+  JSON object is described here. See evidence/gateway-operations.json and
+  GATEWAY.md.
   """)
-op AppCurlGateway(@body body?: AppCurlGatewayRequest): UnresolvedResponse;
+op AppCurlGateway(@body body?: AppCurlGatewayRequest): GatewayResponse;

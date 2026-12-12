@@ -51,8 +51,8 @@ model RegisterMtisRequest {
   address?: string;
   selfEmploymentCertificateNumber?: string;
   mtisUserId?: string;
-  newsletter1?: unknown;
-  personalizedAds?: unknown;
+  newsletter1?: boolean;
+  personalizedAds?: boolean;
 }
 
 @doc("Body map built by push_notification_service.")
@@ -72,14 +72,16 @@ model UserUpdateRequest {
   city?: string;
   address?: string;
   selfEmploymentCertificateNumber?: string;
-  newsletter1?: unknown;
-  personalizedAds?: unknown;
+  newsletter1?: boolean;
+  personalizedAds?: boolean;
 }
 
 @doc("Body map built by LicensePlatesProvider.addUserVehicle.")
 model CreateUserVehicleRequest {
   numberPlate?: string;
-  vehicleType?: unknown;
+
+  @doc("VehicleType enum selected on the plate form; serialized as a scalar string by the client.")
+  vehicleType?: string;
 }
 
 @doc("Body map built by LicensePlatesProvider.removePlate.")
@@ -132,25 +134,25 @@ model GetRoutesBody {
 
 @doc("Body map built by algo_api.apiGetSingleRoute.")
 model GetSingleRouteRequest {
-  bus?: unknown;
-  side?: unknown;
-  type?: unknown;
+  bus?: string;
+  side?: string;
+  type?: string;
   lat?: float64;
   lng?: float64;
 }
 
 @doc("Body map built by algo_api.apiGetStopBusScheduleByDay.")
 model GetStopScheduleRequest {
-  bus?: unknown;
-  stop?: unknown;
-  type?: unknown;
-  day?: unknown;
+  bus?: string;
+  stop?: integer;
+  type?: string;
+  day?: string;
 }
 
 @doc("Body map built by algo_api.apiGetTripSchedule.")
 model GetTripScheduleRequest {
-  tripId?: unknown;
-  serviceDate?: unknown;
+  tripId?: string;
+  serviceDate?: string;
 }
 
 @doc("Body map built by algo_api.apiGetClosestAdressByCoordinates.")
@@ -228,5 +230,7 @@ model SubmitFeedbackRequest {
   feedback?: string;
   service?: string;
   appversion?: string;
-  acceptance?: unknown;
+
+  @doc("Contact-consent value passed from FeedbackContactConsentBottomSheet and written into the map at 0xa60208.")
+  acceptance?: boolean;
 }

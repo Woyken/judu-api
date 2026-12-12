@@ -107,6 +107,92 @@ for (const [id, entry] of catalogued) {
   }
 }
 
+// --- typed responses and request fields ------------------------------------
+const schemas = document.components?.schemas ?? {};
+const refName = (schema) => (schema?.$ref ? schema.$ref.split("/").pop() : undefined);
+
+for (const [id, entry] of catalogued) {
+  const actual = discovered.get(id);
+  const response = entry.response;
+  assert.ok(response, `${id}: catalog entry lacks a response block`);
+  assert.ok(
+    ["model", "array", "ignored"].includes(response.kind),
+    `${id}: response.kind must be model, array or ignored`,
+  );
+  assert.ok(response.model, `${id}: response.model is required`);
+  assert.ok(schemas[response.model], `${id}: response model ${response.model} is not in the compiled schemas`);
+  assert.ok(response.evidence, `${id}: response evidence is required`);
+
+  // Every declared response of the operation must carry a non-empty typed schema.
+  const responses = Object.values(actual.operation.responses ?? {});
+  assert.ok(responses.length > 0, `${id}: operation has no responses`);
+  for (const item of responses) {
+    for (const [mediaType, media] of Object.entries(item.content ?? {})) {
+      const schema = media?.schema;
+      assert.ok(schema && Object.keys(schema).length > 0, `${id}: ${mediaType} response has an empty schema`);
+      const name = refName(schema);
+      assert.notEqual(name, "UnresolvedResponse", `${id}: response still uses UnresolvedResponse`);
+      assert.ok(name || schema.type, `${id}: ${mediaType} response schema has no type or $ref`);
+    }
+  }
+
+  const compareFields = (modelName, fields, label) => {
+    const schema = schemas[modelName];
+    assert.ok(schema, `${id}: ${label} model ${modelName} is not in the compiled schemas`);
+    const properties = Object.keys(schema.properties ?? {});
+    const fromCatalog = Object.keys(fields ?? {});
+    assert.deepEqual(
+      fromCatalog.sort(),
+      properties.sort(),
+      `${id}: ${label} model ${modelName} fields differ from the catalog`,
+    );
+    for (const [fieldName, field] of Object.entries(fields ?? {})) {
+      assert.ok(field.type, `${id}: ${label} ${modelName}.${fieldName} lacks a type`);
+      assert.notEqual(field.type, "unknown", `${id}: ${label} ${modelName}.${fieldName} type is unknown`);
+      assert.ok(field.evidence, `${id}: ${label} ${modelName}.${fieldName} lacks evidence`);
+    }
+  };
+
+  if (response.kind !== "ignored") {
+    compareFields(response.model, response.fields, "response");
+    for (const nested of response.nested ?? []) {
+      assert.ok(nested.model, `${id}: nested response entry lacks a model name`);
+      compareFields(nested.model, nested.fields, "nested");
+    }
+  }
+
+  // The declared response kind must match the compiled response schema.
+  const compiled = responses.flatMap((item) => Object.values(item.content ?? {}).map((media) => media.schema));
+  if (response.kind === "array") {
+    const arraySchema = compiled.find((schema) => schema?.type === "array");
+    assert.ok(arraySchema, `${id}: response.kind is array but the compiled schema is not an array`);
+    assert.equal(refName(arraySchema.items), response.model, `${id}: array items do not reference ${response.model}`);
+  } else {
+    const match = compiled.find((schema) => refName(schema) === response.model);
+    assert.ok(match, `${id}: compiled response does not reference ${response.model}`);
+  }
+
+  // Request body and query fields must be typed.
+  for (const [fieldName, field] of Object.entries(entry.request?.body?.fields ?? {})) {
+    assert.ok(field.type, `${id}: request body field ${fieldName} lacks a type`);
+    assert.notEqual(field.type, "unknown", `${id}: request body field ${fieldName} type is unknown`);
+  }
+  for (const parameter of entry.request?.query ?? []) {
+    assert.ok(parameter.name, `${id}: query parameter lacks a name`);
+    assert.ok(parameter.type, `${id}: query parameter ${parameter.name} lacks a type`);
+    assert.notEqual(parameter.type, "unknown", `${id}: query parameter ${parameter.name} type is unknown`);
+  }
+
+  const bodySchema = refName(actual.operation.requestBody?.content?.["application/json"]?.schema);
+  if (bodySchema) {
+    assert.deepEqual(
+      Object.keys(schemas[bodySchema]?.properties ?? {}).sort(),
+      Object.keys(entry.request?.body?.fields ?? {}).sort(),
+      `${id}: request body fields differ between the catalog and ${bodySchema}`,
+    );
+  }
+}
+
 // --- schema openness -------------------------------------------------------
 for (const [name, schema] of Object.entries(document.components?.schemas ?? {})) {
   assert.deepEqual(schema.required ?? [], [], `${name}: component schema must not claim required properties`);
@@ -238,6 +324,21 @@ for (const target of targets) {
   assert.ok(target.caller?.addr, `${target.id}: missing caller.addr`);
   assert.ok(target.body?.kind, `${target.id}: missing body description`);
   assert.ok(target.evidence, `${target.id}: missing evidence`);
+
+  assert.ok(
+    target.body.fields && typeof target.body.fields === "object" && !Array.isArray(target.body.fields),
+    `${target.id}: typed body fields must be an object map`,
+  );
+  for (const [fieldName, field] of Object.entries(target.body.fields)) {
+    assert.ok(field.type, `${target.id}: body field ${fieldName} lacks a type`);
+    assert.notEqual(field.type, "unknown", `${target.id}: body field ${fieldName} type is unknown`);
+    assert.ok(field.evidence, `${target.id}: body field ${fieldName} lacks evidence`);
+    for (const [itemName, item] of Object.entries(field.itemFields ?? {})) {
+      assert.ok(item.type, `${target.id}: body field ${fieldName}[].${itemName} lacks a type`);
+      assert.notEqual(item.type, "unknown", `${target.id}: body field ${fieldName}[].${itemName} type is unknown`);
+      assert.ok(item.evidence, `${target.id}: body field ${fieldName}[].${itemName} lacks evidence`);
+    }
+  }
 
   assert.ok(gatewayDoc.includes(target.path), `${target.id}: ${target.path} is not documented in GATEWAY.md`);
   assert.ok(gatewayDoc.includes(target.id), `${target.id}: target id is not documented in GATEWAY.md`);

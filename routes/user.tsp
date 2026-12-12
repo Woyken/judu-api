@@ -22,7 +22,7 @@ namespace Judu;
   Dio instance, but an empty-body probe returned 400 rather than a 401 challenge,
   so the server-side auth requirement stays unknown and no @useAuth is claimed.
   """)
-op AddFcmToken(@body body?: AddFcmTokenRequest): UnresolvedResponse;
+op AddFcmToken(@body body?: AddFcmTokenRequest): IgnoredResponse;
 
 @route("/api/app-updated-user-data")
 @patch
@@ -40,7 +40,7 @@ op AddFcmToken(@body body?: AddFcmTokenRequest): UnresolvedResponse;
   }
 )
 @doc("Request body is UserUpdateRequest.toJson, built by the update-details and profile pages.")
-op UpdateUserData(@body body?: UserUpdateRequest): UnresolvedResponse;
+op UpdateUserData(@body body?: UserUpdateRequest): IgnoredResponse;
 
 @route("/api/user-car/user-vehicles")
 @get
@@ -58,7 +58,7 @@ op UpdateUserData(@body body?: UserUpdateRequest): UnresolvedResponse;
   }
 )
 @doc("The response field vehicles is consumed by LicensePlatesProvider.")
-op ListUserVehicles(): UserVehiclesResponse | UnresolvedResponse;
+op ListUserVehicles(): UserVehiclesResponse;
 
 @route("/api/user-car/create-from-app")
 @post
@@ -76,7 +76,7 @@ op ListUserVehicles(): UserVehiclesResponse | UnresolvedResponse;
   }
 )
 @doc("Request body contains the licence plate and vehicle type selected by the user.")
-op CreateUserVehicle(@body body?: CreateUserVehicleRequest): UnresolvedResponse;
+op CreateUserVehicle(@body body?: CreateUserVehicleRequest): IgnoredResponse;
 
 @route("/api/user-car/remove")
 @delete
@@ -94,7 +94,7 @@ op CreateUserVehicle(@body body?: CreateUserVehicleRequest): UnresolvedResponse;
   }
 )
 @doc("Request body contains the licence plate to remove.")
-op RemoveUserVehicle(@body body?: RemoveUserVehicleRequest): UnresolvedResponse;
+op RemoveUserVehicle(@body body?: RemoveUserVehicleRequest): IgnoredResponse;
 
 @route("/api/mtis-user-data")
 @post
@@ -112,4 +112,4 @@ op RemoveUserVehicle(@body body?: RemoveUserVehicleRequest): UnresolvedResponse;
   }
 )
 @doc("Request body contains DeviceId. The response is decoded by User.fromJson.")
-op GetMtisUserData(@body body?: MtisUserDataRequest): UnresolvedResponse;
+op GetMtisUserData(@body body?: MtisUserDataRequest): User;
