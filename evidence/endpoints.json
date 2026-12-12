@@ -1,0 +1,782 @@
+{
+  "application": {
+    "package": "com.judu",
+    "versionName": "1.10.0",
+    "versionCode": 148
+  },
+  "operations": [
+    {
+      "operationId": "ApplicationLogin",
+      "method": "post",
+      "path": "/api/application-login",
+      "tag": "Authentication",
+      "summary": "Log in with email and password",
+      "auth": "none",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiLogin"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiLogin; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GoogleMobileLogin",
+      "method": "post",
+      "path": "/api/auth/google/mobile",
+      "tag": "Authentication",
+      "summary": "Log in with a Google mobile credential",
+      "auth": "none",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGoogleLogin"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGoogleLogin; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "RequestPasswordReset",
+      "method": "post",
+      "path": "/api/app-password-reset",
+      "tag": "Authentication",
+      "summary": "Request a password reset verification code",
+      "auth": "none",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiRequestPasswordReset"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiRequestPasswordReset; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "CheckPasswordResetCode",
+      "method": "post",
+      "path": "/api/app-password-reset-check-code",
+      "tag": "Authentication",
+      "summary": "Check a password reset verification code",
+      "auth": "none",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiCheckResetCode"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiCheckResetCode; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "CompletePasswordReset",
+      "method": "post",
+      "path": "/api/app-password-reset-verification",
+      "tag": "Authentication",
+      "summary": "Set a new password after reset verification",
+      "auth": "none",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiSetNewPassword"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiSetNewPassword; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "RefreshToken",
+      "method": "post",
+      "path": "/api/token/refresh",
+      "tag": "Authentication",
+      "summary": "Refresh an expired access token",
+      "auth": "unknown",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "refreshToken"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart refreshToken; runtime probe: OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 401; POST empty body -> 401 Missing JWT Refresh Token"
+      }
+    },
+    {
+      "operationId": "AddFcmToken",
+      "method": "post",
+      "path": "/api/add-fcm-token",
+      "tag": "User",
+      "summary": "Register a Firebase Cloud Messaging token",
+      "auth": "unknown",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiAddFcmToken"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiAddFcmToken; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 400 Invalid data (no auth challenge observed)"
+      }
+    },
+    {
+      "operationId": "UpdateUserData",
+      "method": "patch",
+      "path": "/api/app-updated-user-data",
+      "tag": "User",
+      "summary": "Update the current user profile",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiUpdateUserData"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiUpdateUserData; runtime probe: OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: PATCH; PATCH empty body -> 401"
+      }
+    },
+    {
+      "operationId": "ListUserVehicles",
+      "method": "get",
+      "path": "/api/user-car/user-vehicles",
+      "tag": "User",
+      "summary": "List the current user's saved vehicles",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetUserVehicles"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetUserVehicles; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 302 redirect without a session"
+      }
+    },
+    {
+      "operationId": "CreateUserVehicle",
+      "method": "post",
+      "path": "/api/user-car/create-from-app",
+      "tag": "User",
+      "summary": "Create a saved vehicle",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiCreateUserVehicle"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiCreateUserVehicle; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "RemoveUserVehicle",
+      "method": "delete",
+      "path": "/api/user-car/remove",
+      "tag": "User",
+      "summary": "Remove a saved vehicle",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiRemoveUserVehicle"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiRemoveUserVehicle; runtime probe: OPTIONS -> 405 Allow: DELETE",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: DELETE"
+      }
+    },
+    {
+      "operationId": "GetMtisUserData",
+      "method": "post",
+      "path": "/api/mtis-user-data",
+      "tag": "User",
+      "summary": "Fetch MTIS account linkage data for the current user",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetMtisUserData"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetMtisUserData; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetDisabledParking",
+      "method": "get",
+      "path": "/api/disabled-parking",
+      "tag": "Mobility",
+      "summary": "Fetch disabled-person parking locations",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetDisabledParking"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetDisabledParking; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "ListShelters",
+      "method": "get",
+      "path": "/api/shelters",
+      "tag": "Mobility",
+      "summary": "Fetch public transport shelters",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/api_actions.dart",
+        "symbol": "apiGetShelters"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/api_actions.dart apiGetShelters; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "AppCurlGateway",
+      "method": "post",
+      "path": "/api/app-curl-gateway",
+      "tag": "Gateway",
+      "summary": "Proxy a partner API request through the application gateway",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/mtis_api_gateway.dart",
+        "symbol": "_makeGatewayRequest"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/mtis_api_gateway.dart _makeGatewayRequest; runtime probe: OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST, GET, PUT, PATCH; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetBusStops",
+      "method": "post",
+      "path": "/api-algo/get-stops",
+      "tag": "Mobility",
+      "summary": "Fetch bus stops near a location",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetStops"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStops; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetBusList",
+      "method": "post",
+      "path": "/api-algo/get-bus-list",
+      "tag": "Mobility",
+      "summary": "Fetch the list of buses for a stop",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetBusList"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetBusList; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetBikeLockers",
+      "method": "get",
+      "path": "/api-algo/bike-lockers",
+      "tag": "Mobility",
+      "summary": "Fetch bike locker locations",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetBikeLockers"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetBikeLockers; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "GetParkAndRide",
+      "method": "get",
+      "path": "/api-algo/park-and-ride",
+      "tag": "Mobility",
+      "summary": "Fetch park-and-ride lots",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetParkAndRide"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetParkAndRide; runtime probe: OPTIONS -> 405 Allow: GET; GET -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: GET; GET -> 401"
+      }
+    },
+    {
+      "operationId": "SearchAddress",
+      "method": "post",
+      "path": "/api-algo/search-address",
+      "tag": "Mobility",
+      "summary": "Search addresses by text",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiSearchAddress"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiSearchAddress; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "SearchRoute",
+      "method": "post",
+      "path": "/api-algo/search-route",
+      "tag": "Mobility",
+      "summary": "Plan a public transport route",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiSearchRoute"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiSearchRoute; runtime probe: OPTIONS -> 405 Allow: POST; POST empty body -> 401",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST; POST empty body -> 401"
+      }
+    },
+    {
+      "operationId": "GetStopBoard",
+      "method": "post",
+      "path": "/api-algo/stop-board",
+      "tag": "Mobility",
+      "summary": "Fetch the departure board for a stop",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetStopBoard"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStopBoard; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetLocationAddress",
+      "method": "post",
+      "path": "/api-algo/get-location-address",
+      "tag": "Mobility",
+      "summary": "Reverse-geocode a coordinate to an address",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetClosestAdressByCoordinates"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetClosestAdressByCoordinates; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetRoutes",
+      "method": "post",
+      "path": "/api-algo/get-routes",
+      "tag": "Mobility",
+      "summary": "Fetch available transport routes",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetRoutes"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetRoutes; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetSingleRoute",
+      "method": "post",
+      "path": "/api-algo/get-single-route",
+      "tag": "Mobility",
+      "summary": "Fetch a single transport route",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetSingleRoute"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetSingleRoute; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetStopSchedule",
+      "method": "post",
+      "path": "/api-algo/stop-schedule",
+      "tag": "Mobility",
+      "summary": "Fetch a stop timetable",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetStopBusScheduleByDay"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetStopBusScheduleByDay; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    },
+    {
+      "operationId": "GetTripSchedule",
+      "method": "post",
+      "path": "/api-algo/trip-schedule",
+      "tag": "Mobility",
+      "summary": "Fetch a trip timetable",
+      "auth": "bearer",
+      "source": {
+        "file": "package:judu/data/api/algo_api.dart",
+        "symbol": "apiGetTripSchedule"
+      },
+      "evidence": "Path literal in libapp.so; caller package:judu/data/api/algo_api.dart apiGetTripSchedule; runtime probe: OPTIONS -> 405 Allow: POST",
+      "request": {
+        "pathParams": [],
+        "query": [],
+        "body": {
+          "kind": "unknown",
+          "evidence": "Request construction not yet traced in disassembly."
+        }
+      },
+      "response": {
+        "kind": "unknown",
+        "evidence": "Response body and status not established by the current evidence."
+      },
+      "runtime": {
+        "probe": "OPTIONS -> 405 Allow: POST"
+      }
+    }
+  ],
+  "channels": [
+    {
+      "name": "LiveVehiclePositions",
+      "protocol": "websocket",
+      "url": "wss://avl.judu.lt:5001/ws/vehicles",
+      "tag": "Realtime",
+      "source": {
+        "file": "package:judu/logic/services/bus_websocket_service.dart",
+        "symbol": "BusWebSocketService"
+      },
+      "evidence": "WebSocket URL literal in libapp.so; consumed by BusWebSocketService with protobuf messages.",
+      "messages": {
+        "kind": "unknown",
+        "evidence": "Protobuf message schema not yet traced."
+      }
+    }
+  ]
+}
