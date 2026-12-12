@@ -893,54 +893,104 @@
       "evidence": "Fields read by TicketOrder.fromJson/fromMap in the client model."
     },
     "ParkingOrder": {
+      "open": false,
+      "evidence": "Authenticated read-only sample; parking order fields.",
       "fields": {
         "id": {
           "type": "integer",
-          "evidence": "Key 'id' read with int check in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "zone": {
           "type": "string",
-          "evidence": "Key 'zone' read in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "autoNumber": {
           "type": "string",
-          "evidence": "Key 'autoNumber' read in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "startTime": {
           "type": "string",
-          "evidence": "Key 'startTime' read in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "startPayTime": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "endPayTime": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paymentTimeSum": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "paymentCostSum": {
           "type": "float64",
-          "evidence": "Key 'paymentCostSum' read with num check in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "currency": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paymentType": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "status": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "startedBySms": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "invoice": {
           "type": "string",
-          "evidence": "Key 'invoice' read in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "zoneCode": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "zoneColor": {
           "type": "string",
-          "evidence": "Key 'zoneColor' read in ParkingOrder."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by ParkingOrder.fromJson/fromMap in the client model."
+      }
     },
     "TransferableTicket": {
+      "open": false,
+      "evidence": "Authenticated read-only sample; transferable-ticket fields.",
       "fields": {
         "productId": {
           "type": "integer",
-          "evidence": "Key 'productId' read with int check in TransferableTicket."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "title": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "discountId": {
           "type": "integer",
-          "evidence": "Key 'discountId' read with int check in TransferableTicket."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "quantity": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "allowedQuantity": {
           "type": "integer",
-          "evidence": "Key 'allowedQuantity' read with int check in TransferableTicket."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "status": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by TransferableTicket.fromJson/fromMap in the client model."
+      }
     },
     "ActiveParking": {
       "fields": {
@@ -988,25 +1038,46 @@
       "evidence": "Fields read by ActiveParking.fromJson/fromMap in the client model."
     },
     "ClosedTicket": {
+      "open": false,
+      "evidence": "Authenticated read-only sample; closed-ticket fields.",
       "fields": {
         "id": {
-          "type": "float64",
-          "evidence": "Key 'id' read with num check in ClosedTicket."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "productId": {
-          "type": "float64",
-          "evidence": "Key 'productId' read with num check in ClosedTicket."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "title": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "subTitle": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "discountId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "price": {
           "type": "float64",
-          "evidence": "Key 'discountId' read with num check in ClosedTicket."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "status": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "date": {
           "type": "string",
-          "evidence": "Key 'date' read in ClosedTicket."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "activateTime": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by ClosedTicket.fromJson/fromMap in the client model."
+      }
     },
     "PhoneLinkageStatus": {
       "fields": {
@@ -1035,46 +1106,92 @@
       "evidence": "Fields read by VerifyPhoneResponse.fromJson/fromMap in the client model."
     },
     "PartnerTicketResponse": {
+      "open": false,
+      "evidence": "Authenticated read-only sample; ticket/account envelope.",
       "fields": {
         "currentTime": {
           "type": "string",
-          "evidence": "Key 'currentTime' read in PartnerTicketResponse."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "productVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paymentVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceAgreementVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "infoVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "websiteVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "currency": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationVersion": {
+          "type": "string | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownersVersion": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "systemTransferLimit": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "paidTickets": {
           "type": "array<PaidTicket>",
-          "evidence": "Key 'paidTickets' read as List in PartnerTicketResponse."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "activeTickets": {
           "type": "array<ActiveTicket>",
-          "evidence": "Key 'activeTickets' read as List in PartnerTicketResponse."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "closedTickets": {
-          "type": "array<ClosedTicket>",
-          "evidence": "Key 'closedTickets' read as List in PartnerTicketResponse."
+          "type": "array<ClosedTicket> | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "expireSoonTickets": {
           "type": "array<ExpireSoonTicket>",
-          "evidence": "Key 'expireSoonTickets' read as List in PartnerTicketResponse."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by PartnerTicketResponse.fromJson/fromMap in the client model."
+      }
     },
     "PaidTicket": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
       "fields": {
         "productId": {
-          "type": "float64",
-          "evidence": "Key 'productId' read with num check in PaidTicket."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "discountId": {
-          "type": "float64",
-          "evidence": "Key 'discountId' read with num check in PaidTicket."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "count": {
-          "type": "float64",
-          "evidence": "Key 'count' read with num check in PaidTicket."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by PaidTicket.fromJson/fromMap in the client model."
+      }
     },
     "ActiveTicket": {
       "fields": {
@@ -1145,47 +1262,107 @@
     },
     "Product": {
       "open": false,
-      "evidence": "Product.fromJson at 0x99daa0; invoked for TicketsAndDiscountsResponse.products at 0x99da88.",
+      "evidence": "Product.fromJson at 0x99daa0; authenticated read-only sample supplied the complete product fields.",
       "fields": {
         "id": {
           "type": "integer",
-          "evidence": "Key 'id' checked as int at 0x99db08."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "discountTypeId": {
           "type": "integer",
-          "evidence": "Key 'discountTypeId' checked as int at 0x99db64."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "price": {
           "type": "float64",
-          "evidence": "Key 'price' checked as num at 0x99dbc0."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "title": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "subTitle": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "maxLimit": {
           "type": "integer",
-          "evidence": "Key 'maxLimit' checked as int at 0x99dc4c."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
-        "juduAppTitle_LT": {
-          "type": "string",
-          "evidence": "Key 'juduAppTitle_LT' checked as String? at 0x99dcac."
-        },
-        "juduAppSubTitle_LT": {
-          "type": "string",
-          "evidence": "Key 'juduAppSubTitle_LT' checked as String? at 0x99dd0c."
-        },
-        "juduAppTitle_EN": {
-          "type": "string",
-          "evidence": "Key 'juduAppTitle_EN' checked as String? at 0x99dd6c."
-        },
-        "juduAppSubTitle_EN": {
-          "type": "string",
-          "evidence": "Key 'juduAppSubTitle_EN' checked as String? at 0x99ddcc."
+        "sort": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "validFrom": {
           "type": "string",
-          "evidence": "Key 'validFrom' checked as String and parsed with DateTime.parse at 0x99de6c."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "validTo": {
+          "type": "string | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "status": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "quickActivation": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerName": {
           "type": "string",
-          "evidence": "Key 'validTo' checked as String and parsed with DateTime.parse at 0x99df0c."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "minutes": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "weekends": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "vatPercent": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "days": {
+          "type": "integer | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "category": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "juduAppTitle_LT": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "juduAppSubTitle_LT": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "juduAppTitle_EN": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "juduAppSubTitle_EN": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "showInShoppingCart": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
@@ -1256,17 +1433,50 @@
       "evidence": "Fields read by TicketType.fromJson/fromMap in the client model."
     },
     "DiscountType": {
+      "open": false,
+      "evidence": "Authenticated read-only sample; discount type fields.",
       "fields": {
         "id": {
-          "type": "float64",
-          "evidence": "Key 'id' read with num check in DiscountType."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "title": {
           "type": "string",
-          "evidence": "Key 'title' read in DiscountType."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "description": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "percent": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "valid": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "sort": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
-      },
-      "evidence": "Fields read by DiscountType.fromJson/fromMap in the client model."
+      }
     },
     "ParkingConfig": {
       "fields": {
@@ -1318,20 +1528,46 @@
       "evidence": "Fields read by ParkingConfig.fromJson/fromMap in the client model."
     },
     "TicketsHistoryResponse": {
-      "evidence": "gatewayTicketsHistory reads key ticketOrders at 0x96fc70.",
+      "open": false,
+      "evidence": "Authenticated read-only sample; paged ticket-order envelope.",
       "fields": {
+        "totalCount": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "skip": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "take": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
         "ticketOrders": {
           "type": "array<TicketOrder>",
-          "evidence": "Key 'ticketOrders' read as a List at 0x96fc70."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
     "ParkingsHistoryResponse": {
-      "evidence": "gatewayParkingsHistory reads key parkings at 0x970b64.",
+      "open": false,
+      "evidence": "Authenticated read-only sample; paged parking-order envelope.",
       "fields": {
+        "totalCount": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "skip": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "take": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
         "parkings": {
           "type": "array<ParkingOrder>",
-          "evidence": "Key 'parkings' read as a List at 0x970b64."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
@@ -1345,24 +1581,86 @@
       }
     },
     "ActiveParkingsResponse": {
-      "evidence": "gatewayGetActiveParkings reads parkingResponses and dateTime at 0xba6ca4-0xba7048.",
+      "open": false,
+      "evidence": "Authenticated read-only sample; active-parking envelope.",
       "fields": {
-        "parkingResponses": {
-          "type": "array<ActiveParking>",
-          "evidence": "Key 'parkingResponses' read as a List at 0xba6ca4."
-        },
         "dateTime": {
           "type": "string",
-          "evidence": "Key 'dateTime' read as String and parsed with DateTime.parse at 0xba6fe4-0xba7048."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "mapVersion": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceTimestampMaxDayLimit": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceZoneVersion": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "currency": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceAppVersion": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceAgreementVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceInfoNumberVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "selfServiceUrlVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "parkingResponses": {
+          "type": "array<ActiveParking>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "activeParkingsCount": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
     "PartnerTicketExpiredResponse": {
-      "evidence": "partner_ticket_expired_response.dart reads closedTickets.",
+      "open": false,
+      "evidence": "Authenticated read-only sample; paged expired-ticket envelope.",
       "fields": {
+        "totalCount": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "skip": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "take": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
         "closedTickets": {
           "type": "array<ClosedTicket>",
-          "evidence": "Key 'closedTickets' read as a List in PartnerTicketExpiredResponse.fromJson."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paidTickets": {
+          "type": "array<PaidTicket> | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "activeTickets": {
+          "type": "array<ActiveTicket> | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "expireSoonTickets": {
+          "type": "array<ExpireSoonTicket> | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
@@ -1385,60 +1683,490 @@
       }
     },
     "ParsedResponse": {
-      "evidence": "ParsedResponse.fromJson parses the api/partner/parking/config gateway reply at 0xbbb92c. Its map.mapUrl points to a ZIP parking-zone database fetched by _fetchParkingZonesFromUrl 0xbbd784 and decoded with ZipDecoder at 0xbbd868.",
+      "open": false,
+      "evidence": "ParsedResponse.fromJson parses the api/partner/parking/config gateway reply at 0xbbb92c; authenticated read-only sample supplied the field set. Its map.mapUrl points to a ZIP parking-zone database fetched at 0xbbd784 and decoded with ZipDecoder at 0xbbd868.",
       "fields": {
         "zones": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'zones' read as Map<String,dynamic> by ParsedResponse.fromJson."
+          "type": "Zones",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "apps": {
           "type": "array<Record<unknown>>",
-          "evidence": "Key 'apps' read as List by ParsedResponse.fromJson."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "info": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'info' read as Map<String,dynamic> by ParsedResponse.fromJson."
+          "type": "Info",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "map": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'map' read as Map<String,dynamic> by ParsedResponse.fromJson."
+          "type": "MapData",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "vehicleTypes": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'vehicleTypes' read as Map<String,dynamic> by ParsedResponse.fromJson."
+          "type": "VehicleTypes",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "locations": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'locations' read as Map<String,dynamic> by ParsedResponse.fromJson."
+          "type": "Locations",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "owners": {
-          "type": "array<Record<unknown>>",
-          "evidence": "Key 'owners' read as List by ParsedResponse.fromJson."
+          "type": "array<Owner>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "termsAndConditionsVersion": {
-          "type": "float64",
-          "evidence": "Key 'termsAndConditionsVersion' read with a num check by ParsedResponse.fromJson."
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "showBanner": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     },
     "PartnerUserConfigResponse": {
-      "evidence": "payment_method_provider reads mobile, operatorName, phoneNumber and bankCards from the api/partner/user/config reply.",
+      "open": false,
+      "evidence": "Authenticated read-only sample; partner user config.",
       "fields": {
-        "mobile": {
-          "type": "Record<unknown>",
-          "evidence": "Key 'mobile' read as Map at 0x98e9cc."
+        "bankCards": {
+          "type": "array<BankCard>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
-        "operatorName": {
+        "banks": {
+          "type": "array<Bank>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "mobile": {
           "type": "string",
-          "evidence": "Key 'operatorName' read as String at 0x98ea50."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "mobileRevalidateRequired": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
         "phoneNumber": {
           "type": "string",
-          "evidence": "Key 'phoneNumber' read as String at 0x98eab0."
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         },
-        "bankCards": {
-          "type": "array<Record<unknown>>",
-          "evidence": "Key 'bankCards' read at 0x98eba0."
+        "ticketPaymentTypes": {
+          "type": "array<PaymentTypeSelection>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "parkingPaymentTypes": {
+          "type": "array<PaymentTypeSelection>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "termsAndConditionsVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "oldUserAccountIsMerged": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "user": {
+          "type": "UserAccount",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "BankCard": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "cardName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "expiryDate": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "pan": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "scheme": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paymentTypeId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Bank": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "logoUrl": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "description": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "selected": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "paymentTypeId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "PaymentTypeSelection": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "paymentTypeId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "selected": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "selectedId": {
+          "type": "integer | null",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "UserAccount": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "userId": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "email": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "firstName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "lastName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "legal": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "legalName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "registryNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "vatNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "address": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "city": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "country": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "selfEmployedCertificateNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locale": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "hasLegacyUserId": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "legacyPhoneNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "newsletter1": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "personalizedAds": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Zones": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "version": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "zones": {
+          "type": "array<Zone>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Zone": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "confidentialName": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "description": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "price": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "timeStart": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "timeEnd": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "workDays": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "payTimeLimit": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "color": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "sort": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locationId": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "ownerId": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "maxParkingDays": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "isOpenLot": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "orderInitializationType": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "descriptionFull": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "payTypes": {
+          "type": "array<PayType>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "PayType": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "id": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Info": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "serviceAgreementVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "serviceAgreement": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "infoVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "infoNumber": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "websiteVersion": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "website": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "MapData": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "version": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "mapUrl": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Locations": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "version": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locations": {
+          "type": "array<Location>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Location": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "valid": {
+          "type": "boolean",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "latitude": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "longitude": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "latitudeDelta": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "longitudeDelta": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "VehicleTypes": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "version": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "items": {
+          "type": "array<VehicleTypeItem>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "VehicleTypeItem": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "float64",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        }
+      }
+    },
+    "Owner": {
+      "open": false,
+      "evidence": "Authenticated read-only sample.",
+      "fields": {
+        "id": {
+          "type": "integer",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "name": {
+          "type": "string",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
+        },
+        "locations": {
+          "type": "array<int64>",
+          "evidence": "Observed in an authenticated read-only JUDU gateway response on 2026-12-12; field name and wire type from the JSON body."
         }
       }
     }

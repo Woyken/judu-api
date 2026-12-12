@@ -121,6 +121,14 @@ Confirmed by string literals and runtime probes:
 6. Run `npm run check`.
 7. Commit with a message listing the operations added.
 
+## Authorized authenticated validation
+
+The project owner may supply account credentials for deeper validation. Use them
+only for read-only calls (no purchases, activation/transfer, parking sessions,
+profile/account mutations). Keep credentials and tokens in owner-only temporary
+files outside the repository; never print, commit, or quote them. Store only
+field names, wire types, and redacted shape observations in `evidence/`.
+
 ## Quality bar
 
 - `npm run check` must pass before an iteration is considered done.
